@@ -5,10 +5,10 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@arkitektum/altinn-studio-custom-components-utils@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "@arkitektum/altinn-studio-custom-components-utils@npm:2.1.0"
-  checksum: 10c0/10275365884988a8398e051986299331c170fa6553b08ea1e4638a75471dda7bdef4a4aaf069e8d0e25ee3bd8c650fec1d45e700c039060a2e48943a63122c4c
+"@arkitektum/altinn-studio-custom-components-utils@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "@arkitektum/altinn-studio-custom-components-utils@npm:2.1.1"
+  checksum: 10c0/9bdb4ab0a066a2616dd65d61377a5ccfd60576d1e5433ec3dbb5f25b6022cdbaf45129b793589f0431209d4eb93a82f632ce4142d6a05d2c25c43b5990e0c692
   languageName: node
   linkType: hard
 
@@ -16,7 +16,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@arkitektum/altinn-studio-custom-components@workspace:."
   dependencies:
-    "@arkitektum/altinn-studio-custom-components-utils": "npm:^2.1.0"
+    "@arkitektum/altinn-studio-custom-components-utils": "npm:^2.1.1"
     "@arkitektum/client-logger": "npm:^1.2.2"
     "@babel/core": "npm:^8.1.3"
     "@babel/preset-env": "npm:^8.0.7"
