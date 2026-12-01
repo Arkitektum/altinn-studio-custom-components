@@ -77,6 +77,28 @@ describe("renderDefaultTextResourceListItem", () => {
         expect(partlyEl.querySelectorAll(".app-usage-summary-title .indicator-overridden")).toHaveLength(1);
     });
 
+    it("marks a resource an app has a copy of with the same value, and each such app", () => {
+        const appUsage = (appName: string, sameValue?: boolean) => ({
+            appOwner: "owner",
+            appName,
+            overridden: true,
+            ...(sameValue ? { sameValue } : {}),
+            layouts: [{ layoutName: "DisplayLayout", componentsUsingResource: [{ id: "comp1", tagName: "custom-field" }] }]
+        });
+        const repeated = {
+            usage: [appUsage("app1", true), appUsage("app2")],
+            resource: { id: "repeated", values: { nb: "Gjentatt" } },
+            overriddenWithSameValue: true
+        };
+        const el = renderDefaultTextResourceListItem(repeated, [repeated]);
+        expect(el.querySelector(".resource-id .indicator-same-value")!.textContent).toBe("Same value");
+        expect(el.querySelectorAll(".app-usage-summary-title .indicator-same-value")).toHaveLength(1);
+
+        const own = { ...repeated, usage: [appUsage("app1"), appUsage("app2")], overriddenWithSameValue: false };
+        const ownEl = renderDefaultTextResourceListItem(own, [own]);
+        expect(ownEl.querySelector(".indicator-same-value")).toBeNull();
+    });
+
     it("renders presence indicator if present", () => {
         const textResource = {
             usage: [],
@@ -161,6 +183,26 @@ describe("renderUsageFilterForTextResourcesList", () => {
         select.dispatchEvent(new Event("change"));
         const ids = Array.from(container.querySelectorAll("#default-text-resources-list .resource-id")).map((el) => el.firstChild!.textContent);
         expect(ids).toEqual(["overridden"]);
+    });
+
+    it("offers the resources an app overrides with the same value, and lists only those when chosen", () => {
+        globalThis.selectedFilter = "all";
+        const textResources = [
+            {
+                resource: { id: "repeated", values: { nb: "Gjentatt" } },
+                usage: [{ appOwner: "o", appName: "a", sameValue: true }],
+                overriddenWithSameValue: true
+            },
+            { resource: { id: "own", values: { nb: "Egen" } }, usage: [{ appOwner: "o", appName: "a" }], overriddenWithSameValue: false }
+        ];
+        const container = document.createElement("div");
+        const select = renderUsageFilterForTextResourcesList(container, textResources).querySelector("select")!;
+        expect(select.querySelector('option[value="overridden-with-same-value"]')!.textContent).toBe("Overridden with same value");
+
+        select.value = "overridden-with-same-value";
+        select.dispatchEvent(new Event("change"));
+        const ids = Array.from(container.querySelectorAll("#default-text-resources-list .resource-id")).map((el) => el.firstChild!.textContent);
+        expect(ids).toEqual(["repeated"]);
     });
 });
 

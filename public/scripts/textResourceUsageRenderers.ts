@@ -106,6 +106,7 @@ function renderLayoutUsageDetailsListItem(layoutUsage: ApiValue) {
  * @param {string} [appUsage.appName] - The name of the application.
  * @param {Array<Object>} [appUsage.layouts] - Per display layout usage, each with a `layoutName` and `componentsUsingResource`.
  * @param {boolean} [appUsage.overridden] - Whether the app's own texts replace the resource, which adds an "Overridden" marker.
+ * @param {boolean} [appUsage.sameValue] - Whether the app's own copy repeats the package's text, which adds a "Same value" marker.
  * @returns {HTMLElement} The constructed <details> element containing the app usage information.
  */
 function renderAppUsageDetailsListItem(appUsage: ApiValue) {
@@ -133,6 +134,13 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
         overriddenIndicatorElement.title = "This app has its own text with this id in each of its languages";
         overriddenIndicatorElement.innerHTML = "Overridden";
         appUsageSummaryTitleElement.appendChild(overriddenIndicatorElement);
+    }
+    if (appUsage?.sameValue === true) {
+        const sameValueIndicatorElement = document.createElement("span");
+        sameValueIndicatorElement.classList.add("indicator", "indicator-same-value");
+        sameValueIndicatorElement.title = "This app has its own copy of this resource with the same text, which it can remove";
+        sameValueIndicatorElement.innerHTML = "Same value";
+        appUsageSummaryTitleElement.appendChild(sameValueIndicatorElement);
     }
 
     appUsageSummaryElement.appendChild(appUsageSummaryTitleElement);
@@ -255,6 +263,13 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
         overriddenIndicatorElement.title = "Every app using this resource has its own text with this id in each of its languages";
         overriddenIndicatorElement.innerHTML = "Overridden";
         resourceIdElement.appendChild(overriddenIndicatorElement);
+    }
+    if (textResource?.overriddenWithSameValue === true) {
+        const sameValueIndicatorElement = document.createElement("span");
+        sameValueIndicatorElement.classList.add("indicator", "indicator-same-value");
+        sameValueIndicatorElement.title = "An app using this resource has its own copy of it with the same text";
+        sameValueIndicatorElement.innerHTML = "Same value";
+        resourceIdElement.appendChild(sameValueIndicatorElement);
     }
     if (textResource?.resource?.replacedWithId?.length > 0) {
         const deprecatedIndicatorElement = document.createElement("span");
@@ -410,6 +425,7 @@ export function renderUsageFilterForTextResourcesList(containerElement: HTMLElem
             { value: "all", text: "All" },
             { value: "unused", text: "Unused" },
             { value: "overridden", text: "Overridden everywhere" },
+            { value: "overridden-with-same-value", text: "Overridden with same value" },
             { value: "used-once", text: "Used once" },
             { value: "with-duplicates", text: "With duplicates" },
             { value: "deprecated", text: "Deprecated" },

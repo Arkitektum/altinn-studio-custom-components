@@ -55,6 +55,11 @@ describe("filterResources", () => {
         expect(filterResources(withOverridden, "overridden").map((r: ApiValue) => r.resource.id)).toEqual(["id8"]);
     });
 
+    it("filters resources some app overrides with the same value", () => {
+        const withSameValue = [...resources, { ...resources[1], overriddenWithSameValue: true, resource: { values: { nb: "Hallo" }, id: "id9" } }];
+        expect(filterResources(withSameValue, "overridden-with-same-value").map((r: ApiValue) => r.resource.id)).toEqual(["id9"]);
+    });
+
     it("filters used-once resources", () => {
         const result = filterResources(resources, "used-once");
         expect(result.some((r: ApiValue) => r.resource.id === "id2")).toBe(true);

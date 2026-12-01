@@ -273,6 +273,52 @@ describe("getUsageForResources marking overridden usage", () => {
     });
 });
 
+describe("appRepeatsResourceValue", () => {
+    const resource = { id: "id1", values: { nb: "Hei", nn: "Hei", en: "Hi" } };
+    const appTexts = (values: Record<string, string>) =>
+        validators.getAppTextsByApp([{ appOwner: "o", appName: "a", resourceValues: [{ id: "id1", values }] }]).get("o/a");
+
+    it("is true when every value the app gives the id is the package's", () => {
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei", nn: "Hei", en: "Hi" }), resource)).toBe(true);
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei" }), resource)).toBe(true);
+    });
+
+    it("is false when one of the app's values differs", () => {
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei", nn: "Hallo" }), resource)).toBe(false);
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei " }), resource)).toBe(false);
+    });
+
+    it("is false for a language the package has no value in", () => {
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei", se: "Hei" }), resource)).toBe(false);
+    });
+
+    it("is false when the app has no values for the id, or no copy of it", () => {
+        expect(validators.appRepeatsResourceValue(appTexts({}), resource)).toBe(false);
+        expect(validators.appRepeatsResourceValue(appTexts({ nb: "Hei" }), { id: "id2", values: { nb: "Hei" } })).toBe(false);
+    });
+});
+
+describe("getUsageForResources marking copies with the same value", () => {
+    const usingId1 = { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }] } };
+    const layouts = [
+        { appOwner: "o", appName: "a", layoutName: "DisplayLayout", layout: usingId1 },
+        { appOwner: "o", appName: "b", layoutName: "DisplayLayout", layout: usingId1 }
+    ];
+    const copy = (appName: string, nb: string) => ({ appOwner: "o", appName, resourceValues: [{ id: "id1", values: { nb } }] });
+    const resources = [{ id: "id1", values: { nb: "Hei" } }];
+
+    it("marks the apps whose copy repeats the package's text, and the resource when any app does", () => {
+        const [entry] = validators.getUsageForResources(layouts, resources, [copy("a", "Hei"), copy("b", "Egen")]);
+        expect(entry.usage.map((appUsage: ApiValue) => appUsage.sameValue)).toEqual([true, undefined]);
+        expect(entry.overriddenWithSameValue).toBe(true);
+    });
+
+    it("does not mark the resource when every copy has its own text", () => {
+        const [entry] = validators.getUsageForResources(layouts, resources, [copy("a", "Egen"), copy("b", "Annen")]);
+        expect(entry.overriddenWithSameValue).toBe(false);
+    });
+});
+
 describe("getUsageForMissingResources", () => {
     it("returns missing usages and with local value", () => {
         const layouts = [

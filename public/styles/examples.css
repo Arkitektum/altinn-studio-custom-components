@@ -1109,7 +1109,8 @@ svg.icon {
                         background-color: var(--color-error-muted);
                         color: var(--color-error-default);
                     }
-                    &.indicator-localValue {
+                    &.indicator-localValue,
+                    &.indicator-same-value {
                         background-color: var(--color-info-muted);
                         color: var(--color-info-default);
                     }

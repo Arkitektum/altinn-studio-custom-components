@@ -466,28 +466,53 @@ export function appOverridesResource(appTexts: AppTexts | undefined, resourceId:
 }
 
 /**
+ * Whether an app's own copy of a package text resource repeats the package's text, so removing the copy from the app
+ * changes nothing it shows. That holds when the app has the id in at least one language, and in each language it has
+ * it in, its value is exactly the package's value in that language.
+ *
+ * @param {AppTexts|undefined} appTexts - The app's own texts, from getAppTextsByApp.
+ * @param {Object} resource - The package text resource: { id, values }.
+ * @returns {boolean} True when every value the app gives the id is the package's value.
+ */
+export function appRepeatsResourceValue(appTexts: AppTexts | undefined, resource: ApiValue) {
+    const values = appTexts?.valuesById.get(resource?.id);
+    const packageValues = resource?.values;
+    if (!values || typeof packageValues !== "object" || packageValues === null) {
+        return false;
+    }
+    const languages = Object.keys(values);
+    return languages.length > 0 && languages.every((language) => values[language] === packageValues[language]);
+}
+
+/**
  * Returns an array describing the usage of each resource within the provided layouts.
  *
  * Each app usage is marked `overridden` when the app's own texts replace the resource, and a resource whose every
- * app usage is overridden is marked `overriddenEverywhere`: no app shows its value.
+ * app usage is overridden is marked `overriddenEverywhere`: no app shows its value. Each app usage is marked
+ * `sameValue` when the app's own copy repeats the package's text, and a resource with any such app usage is marked
+ * `overriddenWithSameValue`.
  *
  * @param {Object} layouts - The layout definitions to search for resource usage.
  * @param {Array} resources - An array of resource identifiers to check usage for.
  * @param {Array<Object>} [appResourceValues] - Each app's own text resources: { appOwner, appName, resourceValues: [{ id, values }] }.
- * @returns {Array<Object>} An array of objects, each containing a `resource`, its `usage` and `overriddenEverywhere`.
+ * @returns {Array<Object>} An array of objects, each containing a `resource`, its `usage`, `overriddenEverywhere` and `overriddenWithSameValue`.
  */
 export function getUsageForResources(layouts: ApiValue, resources: ApiValue, appResourceValues: ApiValue = []) {
     const appTextsByApp = getAppTextsByApp(appResourceValues);
     return resources.map((resource: ApiValue) => {
-        const usage = getResourceUsage(layouts, resource).map((appUsage: ApiValue) =>
-            appOverridesResource(appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`), resource?.id)
-                ? { ...appUsage, overridden: true }
-                : appUsage
-        );
+        const usage = getResourceUsage(layouts, resource).map((appUsage: ApiValue) => {
+            const appTexts = appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`);
+            return {
+                ...appUsage,
+                ...(appOverridesResource(appTexts, resource?.id) ? { overridden: true } : {}),
+                ...(appRepeatsResourceValue(appTexts, resource) ? { sameValue: true } : {})
+            };
+        });
         return {
             resource,
             usage,
-            overriddenEverywhere: usage.length > 0 && usage.every((appUsage: ApiValue) => appUsage.overridden === true)
+            overriddenEverywhere: usage.length > 0 && usage.every((appUsage: ApiValue) => appUsage.overridden === true),
+            overriddenWithSameValue: usage.some((appUsage: ApiValue) => appUsage.sameValue === true)
         };
     });
 }
