@@ -1,6 +1,7 @@
 import type { DisplayLayoutEntry } from "../types.ts";
 
 import { getAllTextResourceUsage, getMissingResourceBindingsWithUsage } from "./index.ts";
+import { getUsageForResources } from "../validators.ts";
 
 jest.mock("../validators.ts", () => ({
     getResourceBindingsWithUsageFromApplications: jest.fn(() => new Set(["foo"])),
@@ -28,5 +29,6 @@ describe("getAllTextResourceUsage", () => {
         const defaultTextResources = [3];
         const result = getAllTextResourceUsage(displayLayouts as unknown as DisplayLayoutEntry[], appResourceValues, defaultTextResources);
         expect(result).toEqual([10, 1, 2]);
+        expect(getUsageForResources).toHaveBeenCalledWith(displayLayouts, defaultTextResources, appResourceValues);
     });
 });

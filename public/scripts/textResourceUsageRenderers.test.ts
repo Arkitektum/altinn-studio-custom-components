@@ -55,6 +55,28 @@ describe("renderDefaultTextResourceListItem", () => {
         expect(el.textContent).toContain("Unused");
     });
 
+    it("marks a resource every app overrides, and each app that overrides it", () => {
+        const appUsage = (appName: string, overridden?: boolean) => ({
+            appOwner: "owner",
+            appName,
+            ...(overridden ? { overridden } : {}),
+            layouts: [{ layoutName: "DisplayLayout", componentsUsingResource: [{ id: "comp1", tagName: "custom-field" }] }]
+        });
+        const overridden = {
+            usage: [appUsage("app1", true), appUsage("app2", true)],
+            resource: { id: "overridden", values: { nb: "Overstyrt" } },
+            overriddenEverywhere: true
+        };
+        const el = renderDefaultTextResourceListItem(overridden, [overridden]);
+        expect(el.querySelector(".resource-id .indicator-overridden")!.textContent).toBe("Overridden");
+        expect(el.querySelectorAll(".app-usage-summary-title .indicator-overridden")).toHaveLength(2);
+
+        const partly = { ...overridden, usage: [appUsage("app1", true), appUsage("app2")], overriddenEverywhere: false };
+        const partlyEl = renderDefaultTextResourceListItem(partly, [partly]);
+        expect(partlyEl.querySelector(".resource-id .indicator-overridden")).toBeNull();
+        expect(partlyEl.querySelectorAll(".app-usage-summary-title .indicator-overridden")).toHaveLength(1);
+    });
+
     it("renders presence indicator if present", () => {
         const textResource = {
             usage: [],
@@ -119,6 +141,26 @@ describe("renderUsageFilterForTextResourcesList", () => {
         expect(el).toBeInstanceOf(HTMLElement);
         expect(el.querySelector("select")).not.toBeNull();
         expect(el.querySelector('option[value="all"]')).not.toBeNull();
+    });
+
+    it("offers the resources every app overrides, and lists only those when chosen", () => {
+        globalThis.selectedFilter = "all";
+        const textResources = [
+            {
+                resource: { id: "overridden", values: { nb: "Overstyrt" } },
+                usage: [{ appOwner: "o", appName: "a", overridden: true }],
+                overriddenEverywhere: true
+            },
+            { resource: { id: "shown", values: { nb: "Vist" } }, usage: [{ appOwner: "o", appName: "a" }], overriddenEverywhere: false }
+        ];
+        const container = document.createElement("div");
+        const select = renderUsageFilterForTextResourcesList(container, textResources).querySelector("select")!;
+        expect(select.querySelector('option[value="overridden"]')!.textContent).toBe("Overridden everywhere");
+
+        select.value = "overridden";
+        select.dispatchEvent(new Event("change"));
+        const ids = Array.from(container.querySelectorAll("#default-text-resources-list .resource-id")).map((el) => el.firstChild!.textContent);
+        expect(ids).toEqual(["overridden"]);
     });
 });
 

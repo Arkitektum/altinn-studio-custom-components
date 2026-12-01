@@ -208,6 +208,71 @@ describe("getUsageForResources", () => {
     });
 });
 
+describe("appOverridesResource", () => {
+    const appResourceValues = [
+        {
+            appOwner: "o",
+            appName: "nb-and-nn",
+            resourceValues: [
+                { id: "both", values: { nb: "Begge", nn: "Begge" } },
+                { id: "nb-only", values: { nb: "Bare bokmål" } },
+                { id: "empty", values: { nb: "", nn: "" } }
+            ]
+        },
+        { appOwner: "o", appName: "nb", resourceValues: [{ id: "both", values: { nb: "Bokmål" } }] }
+    ];
+    const appTextsByApp = validators.getAppTextsByApp(appResourceValues);
+
+    it("is true when the app has the id in every language it has texts in", () => {
+        expect(validators.appOverridesResource(appTextsByApp.get("o/nb-and-nn"), "both")).toBe(true);
+        expect(validators.appOverridesResource(appTextsByApp.get("o/nb"), "both")).toBe(true);
+    });
+
+    it("is false when one of the app's languages falls back to the package's value", () => {
+        expect(validators.appOverridesResource(appTextsByApp.get("o/nb-and-nn"), "nb-only")).toBe(false);
+    });
+
+    it("counts an empty value as the app's own text", () => {
+        expect(validators.appOverridesResource(appTextsByApp.get("o/nb-and-nn"), "empty")).toBe(true);
+    });
+
+    it("is false when the app lacks the id, or its texts are unknown", () => {
+        expect(validators.appOverridesResource(appTextsByApp.get("o/nb"), "nb-only")).toBe(false);
+        expect(validators.appOverridesResource(appTextsByApp.get("o/missing-app"), "both")).toBe(false);
+    });
+
+    it("keys apps by owner as well as name", () => {
+        expect(validators.getAppTextsByApp([{ appOwner: "x", appName: "nb", resourceValues: [] }]).has("o/nb")).toBe(false);
+    });
+});
+
+describe("getUsageForResources marking overridden usage", () => {
+    const usingId1 = { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }] } };
+    const layouts = [
+        { appOwner: "o", appName: "a", layoutName: "DisplayLayout", layout: usingId1 },
+        { appOwner: "o", appName: "b", layoutName: "DisplayLayout", layout: usingId1 }
+    ];
+    const overriding = (appName: string) => ({ appOwner: "o", appName, resourceValues: [{ id: "id1", values: { nb: "Egen" } }] });
+
+    it("marks the apps whose own texts replace the resource, and the resource when every app does", () => {
+        const [entry] = validators.getUsageForResources(layouts, [{ id: "id1" }], [overriding("a"), overriding("b")]);
+        expect(entry.usage.map((appUsage: ApiValue) => appUsage.overridden)).toEqual([true, true]);
+        expect(entry.overriddenEverywhere).toBe(true);
+    });
+
+    it("does not mark the resource when one app still shows the package's value", () => {
+        const [entry] = validators.getUsageForResources(layouts, [{ id: "id1" }], [overriding("a")]);
+        expect(entry.usage.map((appUsage: ApiValue) => appUsage.overridden)).toEqual([true, undefined]);
+        expect(entry.overriddenEverywhere).toBe(false);
+    });
+
+    it("does not mark an unused resource", () => {
+        const [entry] = validators.getUsageForResources(layouts, [{ id: "id2" }], [overriding("a"), overriding("b")]);
+        expect(entry.usage).toEqual([]);
+        expect(entry.overriddenEverywhere).toBe(false);
+    });
+});
+
 describe("getUsageForMissingResources", () => {
     it("returns missing usages and with local value", () => {
         const layouts = [

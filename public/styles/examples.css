@@ -1098,6 +1098,29 @@ svg.icon {
                     border-bottom: 1px solid var(--color-border-dark-highlight);
                 }
 
+                /* A resource or component row and each app in its usage list can carry these. */
+                & .indicator {
+                    display: inline-block;
+                    margin-left: 8px;
+                    padding: 2px 6px;
+                    font-size: 12px;
+                    border-radius: 4px;
+                    &.indicator-missing {
+                        background-color: var(--color-error-muted);
+                        color: var(--color-error-default);
+                    }
+                    &.indicator-localValue {
+                        background-color: var(--color-info-muted);
+                        color: var(--color-info-default);
+                    }
+                    &.indicator-unused,
+                    &.indicator-overridden,
+                    &.indicator-deprecated {
+                        background-color: var(--color-warning-muted);
+                        color: var(--color-warning-default);
+                    }
+                }
+
                 & summary {
                     display: flex;
                     align-items: center;
@@ -1121,26 +1144,6 @@ svg.icon {
                             font-weight: 600;
                             color: var(--color-text-white);
                             line-break: anywhere;
-                            & .indicator {
-                                display: inline-block;
-                                margin-left: 8px;
-                                padding: 2px 6px;
-                                font-size: 12px;
-                                border-radius: 4px;
-                                &.indicator-missing {
-                                    background-color: var(--color-error-muted);
-                                    color: var(--color-error-default);
-                                }
-                                &.indicator-localValue {
-                                    background-color: var(--color-info-muted);
-                                    color: var(--color-info-default);
-                                }
-                                &.indicator-unused,
-                                &.indicator-deprecated {
-                                    background-color: var(--color-warning-muted);
-                                    color: var(--color-warning-default);
-                                }
-                            }
                         }
                         & dl.resource-values-list {
                             margin: 4px 8px 0 0;

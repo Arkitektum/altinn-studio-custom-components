@@ -50,6 +50,11 @@ describe("filterResources", () => {
         expect(result[0].resource.id).toBe("id1");
     });
 
+    it("filters resources overridden everywhere", () => {
+        const withOverridden = [...resources, { ...resources[1], overriddenEverywhere: true, resource: { values: { nb: "Egen" }, id: "id8" } }];
+        expect(filterResources(withOverridden, "overridden").map((r: ApiValue) => r.resource.id)).toEqual(["id8"]);
+    });
+
     it("filters used-once resources", () => {
         const result = filterResources(resources, "used-once");
         expect(result.some((r: ApiValue) => r.resource.id === "id2")).toBe(true);

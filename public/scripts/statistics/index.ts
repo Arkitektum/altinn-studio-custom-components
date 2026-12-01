@@ -80,7 +80,7 @@ export function getAllTextResourceUsage(
     appResourceValues: ApiValue,
     defaultTextResources: ApiValue
 ) {
-    const textResourceUsage = getUsageForResources(displayLayouts, defaultTextResources);
+    const textResourceUsage = getUsageForResources(displayLayouts, defaultTextResources, appResourceValues);
     const { missingResourcesUsage, missingResourcesWithLocalValueUsage } = getMissingResourceBindingsWithUsage(
         displayLayouts,
         appResourceValues,

@@ -417,18 +417,79 @@ export function getResourceUsage(layouts: ApiValue, resource: ApiValue) {
     return Object.values(appUsageMap);
 }
 
+/** An app's own text resources by id, and the languages the app has texts in. */
+type AppTexts = { languages: string[]; valuesById: Map<string, Record<string, unknown>> };
+
+/**
+ * Indexes each app's own text resources by app and id. An app's languages are every language any of its own text
+ * resources has a value in, which are the resource.<lang>.json files it ships.
+ *
+ * @param {Array<Object>} appResourceValues - Each app's own text resources: { appOwner, appName, resourceValues: [{ id, values }] }.
+ * @returns {Map<string, AppTexts>} The texts of each app, keyed by "appOwner/appName".
+ */
+export function getAppTextsByApp(appResourceValues: ApiValue) {
+    const appTextsByApp: Map<string, AppTexts> = new Map();
+    if (!Array.isArray(appResourceValues)) {
+        return appTextsByApp;
+    }
+    appResourceValues.forEach((app: ApiValue) => {
+        const languages: Set<string> = new Set();
+        const valuesById: Map<string, Record<string, unknown>> = new Map();
+        (Array.isArray(app?.resourceValues) ? app.resourceValues : []).forEach((resource: ApiValue) => {
+            if (!resource?.id || typeof resource.values !== "object" || resource.values === null) {
+                return;
+            }
+            Object.keys(resource.values).forEach((language) => languages.add(language));
+            valuesById.set(resource.id, resource.values);
+        });
+        appTextsByApp.set(`${app?.appOwner}/${app?.appName}`, { languages: [...languages], valuesById });
+    });
+    return appTextsByApp;
+}
+
+/**
+ * Whether an app's own texts replace a package text resource, so the app never shows the package's value.
+ * The app's own resource with the same id wins in -components, even with an empty value, so a resource is
+ * replaced when the app has it in every language the app has texts in. A language the app lacks it in falls
+ * back to the package's value.
+ *
+ * @param {AppTexts|undefined} appTexts - The app's own texts, from getAppTextsByApp.
+ * @param {string} resourceId - The id of the package text resource.
+ * @returns {boolean} True when the app has its own value for the id in each of its languages.
+ */
+export function appOverridesResource(appTexts: AppTexts | undefined, resourceId: string) {
+    const values = appTexts?.valuesById.get(resourceId);
+    if (!appTexts || !values || appTexts.languages.length === 0) {
+        return false;
+    }
+    return appTexts.languages.every((language) => Object.prototype.hasOwnProperty.call(values, language));
+}
+
 /**
  * Returns an array describing the usage of each resource within the provided layouts.
  *
+ * Each app usage is marked `overridden` when the app's own texts replace the resource, and a resource whose every
+ * app usage is overridden is marked `overriddenEverywhere`: no app shows its value.
+ *
  * @param {Object} layouts - The layout definitions to search for resource usage.
  * @param {Array} resources - An array of resource identifiers to check usage for.
- * @returns {Array<Object>} An array of objects, each containing a `resource` and its corresponding `usage`.
+ * @param {Array<Object>} [appResourceValues] - Each app's own text resources: { appOwner, appName, resourceValues: [{ id, values }] }.
+ * @returns {Array<Object>} An array of objects, each containing a `resource`, its `usage` and `overriddenEverywhere`.
  */
-export function getUsageForResources(layouts: ApiValue, resources: ApiValue) {
-    return resources.map((resource: ApiValue) => ({
-        resource,
-        usage: getResourceUsage(layouts, resource)
-    }));
+export function getUsageForResources(layouts: ApiValue, resources: ApiValue, appResourceValues: ApiValue = []) {
+    const appTextsByApp = getAppTextsByApp(appResourceValues);
+    return resources.map((resource: ApiValue) => {
+        const usage = getResourceUsage(layouts, resource).map((appUsage: ApiValue) =>
+            appOverridesResource(appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`), resource?.id)
+                ? { ...appUsage, overridden: true }
+                : appUsage
+        );
+        return {
+            resource,
+            usage,
+            overriddenEverywhere: usage.length > 0 && usage.every((appUsage: ApiValue) => appUsage.overridden === true)
+        };
+    });
 }
 
 /**

@@ -105,6 +105,7 @@ function renderLayoutUsageDetailsListItem(layoutUsage: ApiValue) {
  * @param {Object} appUsage - The usage details for an application.
  * @param {string} [appUsage.appName] - The name of the application.
  * @param {Array<Object>} [appUsage.layouts] - Per display layout usage, each with a `layoutName` and `componentsUsingResource`.
+ * @param {boolean} [appUsage.overridden] - Whether the app's own texts replace the resource, which adds an "Overridden" marker.
  * @returns {HTMLElement} The constructed <details> element containing the app usage information.
  */
 function renderAppUsageDetailsListItem(appUsage: ApiValue) {
@@ -125,6 +126,14 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
     const appUsageSummaryCountElement = document.createElement("span");
     appUsageSummaryCountElement.classList.add("app-usage-summary-count");
     appUsageSummaryCountElement.innerHTML = `Components: ${componentUsageNumber}`;
+
+    if (appUsage?.overridden === true) {
+        const overriddenIndicatorElement = document.createElement("span");
+        overriddenIndicatorElement.classList.add("indicator", "indicator-overridden");
+        overriddenIndicatorElement.title = "This app has its own text with this id in each of its languages";
+        overriddenIndicatorElement.innerHTML = "Overridden";
+        appUsageSummaryTitleElement.appendChild(overriddenIndicatorElement);
+    }
 
     appUsageSummaryElement.appendChild(appUsageSummaryTitleElement);
     appUsageSummaryElement.appendChild(appUsageSummaryCountElement);
@@ -239,6 +248,13 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
         unusedIndicatorElement.classList.add("indicator", "indicator-unused");
         unusedIndicatorElement.innerHTML = "Unused";
         resourceIdElement.appendChild(unusedIndicatorElement);
+    }
+    if (textResource?.overriddenEverywhere === true) {
+        const overriddenIndicatorElement = document.createElement("span");
+        overriddenIndicatorElement.classList.add("indicator", "indicator-overridden");
+        overriddenIndicatorElement.title = "Every app using this resource has its own text with this id in each of its languages";
+        overriddenIndicatorElement.innerHTML = "Overridden";
+        resourceIdElement.appendChild(overriddenIndicatorElement);
     }
     if (textResource?.resource?.replacedWithId?.length > 0) {
         const deprecatedIndicatorElement = document.createElement("span");
@@ -393,6 +409,7 @@ export function renderUsageFilterForTextResourcesList(containerElement: HTMLElem
         [
             { value: "all", text: "All" },
             { value: "unused", text: "Unused" },
+            { value: "overridden", text: "Overridden everywhere" },
             { value: "used-once", text: "Used once" },
             { value: "with-duplicates", text: "With duplicates" },
             { value: "deprecated", text: "Deprecated" },
