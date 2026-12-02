@@ -13,8 +13,7 @@ describe("CustomEndringAvRolleIByggesaken", () => {
                 {
                     aktoer: { navn: "Kari Nordmann AS", organisasjonsnummer: "123456789" },
                     aktoertype: { kodeverdi: "AnsvarligSoeker", kodebeskrivelse: "Ansvarlig søker" },
-                    aktoerendring: { kodeverdi: "ny", kodebeskrivelse: "Ny" },
-                    erRolleendringErklaert: true
+                    aktoerendring: { kodeverdi: "ny", kodebeskrivelse: "Ny" }
                 }
             ]
         }
@@ -36,11 +35,6 @@ describe("CustomEndringAvRolleIByggesaken", () => {
     it("has a default for every resource binding, each one defined in resources.json", () => {
         const instance = new CustomEndringAvRolleIByggesaken({ formData });
         expect(instance.resourceBindings.endringAvRolleIByggesaken?.title).toBe("resource.endringAvRolleIByggesaken.title");
-        expect(instance.resourceBindings.rolleendringErRolleendringErklaert).toEqual({
-            title: "resource.rolleendringer.rolleendring.erRolleendringErklaert.title",
-            trueText: "resource.trueText.default",
-            falseText: "resource.falseText.default"
-        });
         const resourceIds = new Set(resources.map((resource) => resource.id));
         const defaultIds = Object.values(instance.resourceBindings).flatMap((group) => Object.values(group ?? {}));
         expect(defaultIds.filter((id) => !resourceIds.has(id as string))).toEqual([]);

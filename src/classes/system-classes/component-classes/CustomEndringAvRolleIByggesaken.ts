@@ -27,7 +27,7 @@ import { hasValidationMessages } from "../../../functions/validations.ts";
  */
 export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
     static dataModelBindingKeys: DataModelBindingKeys = {
-        expected: ["eiendomByggested", "endringMeldtAv", "gjelderFraDato", "kommunensSaksnummer", "rolleendringer", "soeknadGjelder"],
+        expected: ["endringMeldtAv", "gjelderFraDato", "kommunensSaksnummer", "rolleendringer", "soeknadGjelder"],
         deprecated: {}
     };
 
@@ -84,37 +84,6 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
             soeknadGjelderHeader: {
                 title: props?.resourceBindings?.soeknadGjelderHeader?.title || "resource.soeknadGjelder.title"
             },
-            eiendomByggested: {
-                title: props?.resourceBindings?.eiendomByggested?.title || "resource.eiendomByggested.eiendom.title"
-            },
-            adresse: {
-                title: props?.resourceBindings?.adresse?.title || "resource.adresse.title",
-                emptyFieldText: props?.resourceBindings?.adresse?.emptyFieldText || "resource.emptyFieldText.address"
-            },
-            eiendomsidentifikasjonGaardsnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonGaardsnummer?.title || "resource.eiendom.gaardsnummer.title",
-                emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonGaardsnummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            eiendomsidentifikasjonBruksnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonBruksnummer?.title || "resource.eiendom.bruksnummer.title",
-                emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonBruksnummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            eiendomsidentifikasjonSeksjonsnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer?.title || "resource.eiendom.seksjonsnummer.title",
-                emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            eiendomsidentifikasjonFestenummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonFestenummer?.title || "resource.eiendom.festenummer.title",
-                emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonFestenummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            bolignummer: {
-                title: props?.resourceBindings?.bolignummer?.title || "resource.eiendom.bolignummer.title",
-                emptyFieldText: props?.resourceBindings?.bolignummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            bygningsnummer: {
-                title: props?.resourceBindings?.bygningsnummer?.title || "resource.eiendom.bygningsnummer.title",
-                emptyFieldText: props?.resourceBindings?.bygningsnummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
             soeknadGjelderType: {
                 title: props?.resourceBindings?.soeknadGjelderType?.title || "resource.soeknadGjelder.type.kode.kodebeskrivelse",
                 emptyFieldText: props?.resourceBindings?.soeknadGjelderType?.emptyFieldText || "resource.emptyFieldText.default"
@@ -143,13 +112,6 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
             rolleendringAktoerOrganisasjonsnummer: {
                 title: props?.resourceBindings?.rolleendringAktoerOrganisasjonsnummer?.title || "resource.organisasjonsnummer.title",
                 emptyFieldText: props?.resourceBindings?.rolleendringAktoerOrganisasjonsnummer?.emptyFieldText || "resource.emptyFieldText.default"
-            },
-            rolleendringErRolleendringErklaert: {
-                title:
-                    props?.resourceBindings?.rolleendringErRolleendringErklaert?.title ||
-                    "resource.rolleendringer.rolleendring.erRolleendringErklaert.title",
-                trueText: props?.resourceBindings?.rolleendringErRolleendringErklaert?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.rolleendringErRolleendringErklaert?.falseText || "resource.falseText.default"
             },
             endringMeldtAv: {
                 title: props?.resourceBindings?.endringMeldtAv?.title || "resource.endringMeldtAv.title"
@@ -196,13 +158,11 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
         return [
             "custom-feedbacklist-validation-messages",
             "custom-field-adresse",
-            "custom-field-boolean-text",
             "custom-field-data",
             "custom-field-kommunens-saksnummer",
             "custom-header-text",
             "custom-list-data",
             "custom-table-data",
-            "custom-table-eiendom",
             "custom-table-part"
         ];
     }

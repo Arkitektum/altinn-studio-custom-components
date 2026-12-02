@@ -1984,14 +1984,6 @@
         }
     },
     {
-        "id": "resource.rolleendringer.rolleendring.erRolleendringErklaert.title",
-        "values": {
-            "nb": "Erklært",
-            "nn": "Erklært",
-            "en": "Declared"
-        }
-    },
-    {
         "id": "resource.rolleendringer.title",
         "values": {
             "nb": "Rolleendringer",

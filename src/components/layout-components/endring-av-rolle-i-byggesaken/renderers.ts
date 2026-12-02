@@ -89,36 +89,6 @@ export function renderSoeknadGjelderHeader(component: InstantiatedComponent | nu
 }
 
 /**
- * Renders a custom element representing property and building site information.
- *
- * @param {Object} component - The component object containing resource values and bindings.
- * @returns {HTMLElement} The custom element representing the property/building site.
- */
-export function renderEiendomByggestedElement(component?: InstantiatedComponent | null) {
-    // Drawn only on the non-empty branch, where the data is the model rather than the empty-field text.
-    const data = component?.resourceValues?.data as EndringAvRolleIByggesaken | undefined;
-    const htmlAttributes = new CustomElementHtmlAttributes({
-        isChildComponent: true,
-        hideIfEmpty: true,
-        size: "h3",
-        resourceBindings: {
-            title: component?.resourceBindings?.eiendomByggested?.title,
-            adresse: component?.resourceBindings?.adresse,
-            eiendomsidentifikasjonGaardsnummer: component?.resourceBindings?.eiendomsidentifikasjonGaardsnummer,
-            eiendomsidentifikasjonBruksnummer: component?.resourceBindings?.eiendomsidentifikasjonBruksnummer,
-            eiendomsidentifikasjonSeksjonsnummer: component?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer,
-            eiendomsidentifikasjonFestenummer: component?.resourceBindings?.eiendomsidentifikasjonFestenummer,
-            bolignummer: component?.resourceBindings?.bolignummer,
-            bygningsnummer: component?.resourceBindings?.bygningsnummer
-        },
-        resourceValues: {
-            data: data?.eiendomByggested?.eiendom
-        }
-    });
-    return createCustomElement("custom-table-eiendom", htmlAttributes);
-}
-
-/**
  * Renders a custom element listing the types of the application by their descriptions.
  *
  * @param {Object} component - The component object containing resource values and bindings.
@@ -193,11 +163,6 @@ export function renderRolleendringerElement(component?: InstantiatedComponent | 
             dataKey: "aktoer.organisasjonsnummer",
             tagName: "custom-field-data",
             resourceBindings: component?.resourceBindings?.rolleendringAktoerOrganisasjonsnummer
-        },
-        {
-            dataKey: "erRolleendringErklaert",
-            tagName: "custom-field-boolean-text",
-            resourceBindings: component?.resourceBindings?.rolleendringErRolleendringErklaert
         }
     ];
     const htmlAttributes = new CustomElementHtmlAttributes({

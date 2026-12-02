@@ -994,10 +994,6 @@
             "value": "Role"
         },
         {
-            "id": "resource.rolleendringer.rolleendring.erRolleendringErklaert.title",
-            "value": "Declared"
-        },
-        {
             "id": "resource.rolleendringer.title",
             "value": "Role changes"
         },

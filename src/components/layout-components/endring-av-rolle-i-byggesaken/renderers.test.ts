@@ -6,8 +6,7 @@ const adresse = { adresselinje1: "Testveien 1", postnr: "3750", poststed: "Drang
 const rolleendring = {
     aktoer: { navn: "Kari Nordmann AS", organisasjonsnummer: "123456789" },
     aktoertype: { kodebeskrivelse: "Ansvarlig søker" },
-    aktoerendring: { kodebeskrivelse: "Ny" },
-    erRolleendringErklaert: true
+    aktoerendring: { kodebeskrivelse: "Ny" }
 };
 const component = {
     resourceBindings: {
@@ -15,7 +14,6 @@ const component = {
         kommunensSaksnummer: { title: "Saksnummer" },
         gjelderFraDato: { title: "Gjelder fra" },
         soeknadGjelderHeader: { title: "Søknaden gjelder" },
-        eiendomByggested: { title: "Eiendom" },
         soeknadGjelderType: { title: "Type" },
         soeknadGjelderBrukTiltaksformaal: { title: "Formål" },
         rolleendringer: { title: "Rolleendringer" },
@@ -23,7 +21,6 @@ const component = {
         rolleendringAktoerendring: { title: "Endring" },
         rolleendringAktoerNavn: { title: "Navn" },
         rolleendringAktoerOrganisasjonsnummer: { title: "Orgnr" },
-        rolleendringErRolleendringErklaert: { title: "Erklært", trueText: "Ja", falseText: "Nei" },
         endringMeldtAv: { title: "Meldt av" },
         endringMeldtAvNavn: { title: "Navn" },
         endringMeldtAvAdresse: { title: "Adresse" },
@@ -33,7 +30,6 @@ const component = {
         data: {
             kommunensSaksnummer: { saksaar: 2024, sakssekvensnummer: 12345 },
             gjelderFraDato: "2026-12-12",
-            eiendomByggested: { eiendom: [{ kommunenavn: "Larvik" }] },
             soeknadGjelder: {
                 type: { kode: [{ kodebeskrivelse: "Nytt bygg" }] },
                 bruk: { tiltaksformaal: { kode: [{ kodebeskrivelse: "Bolig" }] } }
@@ -97,14 +93,6 @@ describe("the case number and date", () => {
 });
 
 describe("what the application concerns", () => {
-    it("shows the building site as a table of properties", () => {
-        expect(attributes(renderers.renderEiendomByggestedElement(component))).toMatchObject({
-            tagName: "custom-table-eiendom",
-            size: "h3",
-            resourceValues: { data: [{ kommunenavn: "Larvik" }] }
-        });
-    });
-
     it("lists the types and purposes by their descriptions", () => {
         expect(attributes(renderers.renderSoeknadGjelderTypeElement(component))).toMatchObject({
             tagName: "custom-list-data",
@@ -118,7 +106,7 @@ describe("what the application concerns", () => {
 });
 
 describe("the changes of role", () => {
-    it("draws one row per change, reading the role, the change, the actor and the declaration", () => {
+    it("draws one row per change, reading the role, the change and the actor", () => {
         const rendered = attributes(renderers.renderRolleendringerElement(component));
         expect(rendered).toMatchObject({
             tagName: "custom-table-data",
@@ -131,13 +119,8 @@ describe("the changes of role", () => {
             "aktoertype.kodebeskrivelse",
             "aktoerendring.kodebeskrivelse",
             "aktoer.navn",
-            "aktoer.organisasjonsnummer",
-            "erRolleendringErklaert"
+            "aktoer.organisasjonsnummer"
         ]);
-        expect(rendered.tableColumns[4]).toMatchObject({
-            tagName: "custom-field-boolean-text",
-            resourceBindings: { title: "Erklært", trueText: "Ja", falseText: "Nei" }
-        });
     });
 });
 

@@ -8,7 +8,6 @@ import { renderLayoutContainerElement } from "../../../functions/helpers.ts";
 
 // Local functions
 import {
-    renderEiendomByggestedElement,
     renderEndringAvRolleIByggesakenHeader,
     renderEndringMeldtAv,
     renderEndringMeldtAvAdresse,
@@ -36,7 +35,6 @@ export default customElements.define(
                     const gjelderFraDatoElement = renderGjelderFraDato(component);
 
                     const soeknadGjelderHeaderElement = renderSoeknadGjelderHeader(component);
-                    const eiendomByggestedElement = renderEiendomByggestedElement(component);
                     const soeknadGjelderTypeElement = renderSoeknadGjelderTypeElement(component);
                     const soeknadGjelderBrukTiltaksformaalElement = renderSoeknadGjelderBrukTiltaksformaalElement(component);
 
@@ -57,7 +55,6 @@ export default customElements.define(
                     // Søknaden gjelder
                     appendChildren(layoutContainerElement, [
                         soeknadGjelderHeaderElement,
-                        eiendomByggestedElement,
                         soeknadGjelderTypeElement,
                         soeknadGjelderBrukTiltaksformaalElement
                     ]);
