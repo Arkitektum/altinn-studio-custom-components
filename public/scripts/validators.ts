@@ -107,6 +107,29 @@ function addTableColumnsResourceBindingsFromCustomComponent(componentProps: ApiV
 }
 
 /**
+ * Adds the text resource id of every ["text", id] expression in a value, at any depth, to a set. app-frontend looks
+ * these up when it evaluates the expression, so they are text resources a component uses, wherever in the component
+ * the expression sits. The form data a component is read with is not looked through.
+ *
+ * @param {unknown} value - The component, or a part of it.
+ * @param {Set<string>} allResourceBindings - The set to add the ids to.
+ */
+function addTextExpressionBindings(value: unknown, allResourceBindings: ApiValue) {
+    if (Array.isArray(value)) {
+        if (value[0] === "text" && typeof value[1] === "string") {
+            allResourceBindings.add(value[1]);
+        }
+        value.forEach((item) => addTextExpressionBindings(item, allResourceBindings));
+    } else if (value && typeof value === "object") {
+        Object.entries(value).forEach(([key, item]) => {
+            if (key !== "formData") {
+                addTextExpressionBindings(item, allResourceBindings);
+            }
+        });
+    }
+}
+
+/**
  * Adds text resource binding values from a component's properties to a set of all resource bindings.
  *
  * Iterates over the `textResourceBindings` property of the given component's props, and adds each string value
@@ -126,11 +149,14 @@ function addResourceBindingsFromAltinnComponent(componentProps: ApiValue, allRes
     }
     if (componentProps?.options?.length) {
         for (const option of componentProps.options) {
-            if (option?.label?.length) {
-                allResourceBindings.add(option.label);
+            for (const text of [option?.label, option?.description, option?.helpText]) {
+                if (typeof text === "string" && text.length) {
+                    allResourceBindings.add(text);
+                }
             }
         }
     }
+    addTextExpressionBindings(componentProps, allResourceBindings);
 }
 
 /**
@@ -390,6 +416,7 @@ export function resourceIsUsedInComponent(component: LayoutComponent | undefined
     const allResourceBindings = new Set();
     if (isCustomComponent) {
         addResourceBindingsFromCustomComponent(component, allResourceBindings);
+        addTextExpressionBindings(component, allResourceBindings);
     } else {
         addResourceBindingsFromAltinnComponent(component, allResourceBindings);
     }
@@ -633,9 +660,9 @@ function getMissingResourceUsage(layouts: ApiValue, resource: ApiValue, appResou
 }
 
 /**
- * The text resource ids Altinn's own components bind that neither the package nor any custom component accounts for.
- * Only bindings that are text resource ids count (see isTextResourceId), and the ids Altinn answers itself, such as
- * appName and app-frontend's own texts, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
+ * The text resource ids Altinn's own components and text expressions bind that neither the package nor any custom
+ * component's resource bindings account for. Only bindings that are text resource ids count (see isTextResourceId),
+ * and the ids Altinn answers itself, such as appName and app-frontend's own texts, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
  *
  * @param {Array<Object>} layouts - The layouts to read, one entry per layout.
  * @param {Array<{id: string}>} defaultTextResources - The package's text resources.
@@ -645,6 +672,14 @@ function getMissingResourceUsage(layouts: ApiValue, resource: ApiValue, appResou
 export function getMissingAltinnResourceBindings(layouts: ApiValue, defaultTextResources: ApiValue, customResourceBindings: Set<unknown>) {
     const packageIds = new Set((Array.isArray(defaultTextResources) ? defaultTextResources : []).map((resource: ApiValue) => resource?.id));
     const altinnResourceBindings = getResourceBindingsWithUsageFromApplications(layouts, "altinn");
+    // A text expression is looked up by app-frontend whatever component it sits on, so a custom component's count too.
+    for (const layout of layouts ?? []) {
+        for (const component of Array.isArray(layout?.layout?.data?.layout) ? layout.layout.data.layout : []) {
+            if (component?.tagName?.length && component?.type === "Custom") {
+                addTextExpressionBindings(component, altinnResourceBindings);
+            }
+        }
+    }
     return [...altinnResourceBindings].filter(
         (binding): binding is string =>
             isTextResourceId(binding) &&

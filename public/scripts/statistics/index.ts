@@ -1,7 +1,7 @@
 import type { ApiData, ApiValue, DisplayLayoutEntry } from "../types.ts";
 // Local functions
 import { fetchDefaultTextResources, getUpdatedApiData } from "./apiHelpers.ts";
-import { flattenAppLayouts, flattenFormLayouts } from "./displayLayoutHelpers.ts";
+import { flattenAppLayouts, flattenFormLayouts, flattenTextSources } from "./displayLayoutHelpers.ts";
 import { getAppResourceValuesForLanguage, getResourcesForLanguage } from "../textResourceGetters.ts";
 import {
     getMissingAltinnResourceBindings,
@@ -141,8 +141,9 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
     const defaultTextResources = getResourcesForLanguage(multilingualDefaultTextResources, "nb");
     const appResourceValues = getAppResourceValuesForLanguage(multilingualAppResourceValues, "nb");
     const flattenedLayouts = flattenAppLayouts(displayLayouts);
-    // The form pages only matter to the text resources: the other pages count custom components, which they do not hold.
-    const textResourceLayouts = [...flattenedLayouts, ...flattenFormLayouts(displayLayouts)];
+    // The form pages, the footer and the option lists only matter to the text resources: the other pages count custom
+    // components, which they do not hold.
+    const textResourceLayouts = [...flattenedLayouts, ...flattenFormLayouts(displayLayouts), ...flattenTextSources(displayLayouts)];
     const allTextResourceUsage = getAllTextResourceUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
     const componentUsage = getComponentUsageTreeForAllLayouts(flattenedLayouts);
     const dataModelBindingDrift = getDataModelBindingDriftForAllLayouts(flattenedLayouts);

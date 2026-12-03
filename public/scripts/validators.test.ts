@@ -122,6 +122,37 @@ describe("resourceIsUsedInComponent", () => {
     });
 });
 
+describe("resourceIsUsedInComponent with text expressions and option texts", () => {
+    const resource = { id: "resource.innspill.frist-1.text" };
+
+    it("finds a text expression on a custom component, at any depth", () => {
+        const component = {
+            id: "innspill-frist",
+            type: "Custom",
+            tagName: "custom-paragraph-text",
+            textResourceBindings: { title: ["concat", ["text", "resource.innspill.frist-1.text"], " ", ["dataModel", "frist"]] }
+        };
+        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
+    });
+    it("finds a text expression on one of Altinn's own components", () => {
+        const component = { id: "p1", type: "Paragraph", hidden: ["equals", ["text", "resource.innspill.frist-1.text"], ""] };
+        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
+    });
+    it("does not look through the form data a component is read with", () => {
+        const component = { id: "p1", type: "Paragraph", formData: { value: ["text", "resource.innspill.frist-1.text"] } };
+        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(false);
+    });
+    it("finds an option's description and help text", () => {
+        const component = {
+            id: "r1",
+            type: "RadioButtons",
+            options: [{ value: "1", label: "Ja", description: "resource.a.description", helpText: "resource.a.help" }]
+        };
+        expect(validators.resourceIsUsedInComponent(component, { id: "resource.a.description" })).toBe(true);
+        expect(validators.resourceIsUsedInComponent(component, { id: "resource.a.help" })).toBe(true);
+    });
+});
+
 describe("isTextResourceId", () => {
     it("is true for ids made of parts joined by dots", () => {
         expect(validators.isTextResourceId("resource.fakturamottaker.title")).toBe(true);
@@ -193,6 +224,26 @@ describe("getMissingAltinnResourceBindings", () => {
         ];
         const result = validators.getMissingAltinnResourceBindings(layouts, [{ id: "resource.in.package" }], new Set());
         expect(result).toEqual(["resource.not.in.package", "resource.lenke.title", "radio.ja"]);
+    });
+
+    it("finds the ids of text expressions, on custom components as well, and nothing in the form data", () => {
+        const layouts = [
+            layoutWith(
+                {
+                    id: "c1",
+                    type: "Custom",
+                    tagName: "custom-paragraph-text",
+                    textResourceBindings: { title: ["concat", ["text", "mottaker.orgnrPre"], ["text", "Prøv igjen"], ["text", ["dataModel", "a"]]] }
+                },
+                {
+                    id: "p1",
+                    type: "Paragraph",
+                    textResourceBindings: { title: ["if", true, ["text", "hoering.start"], "else", ["text", "resource.in.package"]] }
+                }
+            )
+        ];
+        const result = validators.getMissingAltinnResourceBindings(layouts, [{ id: "resource.in.package" }], new Set());
+        expect([...result].sort()).toEqual(["hoering.start", "mottaker.orgnrPre"]);
     });
 
     it("leaves out the ids a custom component binds, and does not read custom components", () => {

@@ -1,3 +1,4 @@
+import { flattenTextSources } from "./displayLayoutHelpers.ts";
 import { getMissingResourceBindingsWithUsage } from "./index.ts";
 
 import type { ApiValue, DisplayLayoutEntry } from "../types.ts";
@@ -51,5 +52,25 @@ describe("getMissingResourceBindingsWithUsage with Altinn's own components", () 
         const result = getMissingResourceBindingsWithUsage(sharedLayouts, [appTexts("c", "resource.shared")], defaultTextResources);
         expect(reported(result.missingResourcesUsage)).toEqual(["resource.shared in a"]);
         expect(reported(result.missingResourcesWithLocalValueUsage)).toEqual(["resource.shared in c"]);
+    });
+});
+
+describe("getMissingResourceBindingsWithUsage with a footer", () => {
+    it("reports a footer id no text has, and neither app-frontend's own keys nor URLs", () => {
+        const entries = [
+            {
+                appOwner: "o",
+                appName: "a",
+                footer: [
+                    { type: "Link", title: "general.accessibility", target: "https://www.altinn.no/om-altinn/tilgjengelighet/" },
+                    { type: "Text", title: "Footer.title" }
+                ]
+            },
+            { appOwner: "o", appName: "b", footer: [{ type: "Text", title: "Footer.title" }] }
+        ];
+        const layouts = flattenTextSources(entries as unknown as DisplayLayoutEntry[]) as unknown as DisplayLayoutEntry[];
+        const result = getMissingResourceBindingsWithUsage(layouts, [appTexts("b", "Footer.title")], []);
+        expect(reported(result.missingResourcesUsage)).toEqual(["Footer.title in a"]);
+        expect(result.missingResourcesWithLocalValueUsage).toEqual([]);
     });
 });

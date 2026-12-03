@@ -54,6 +54,10 @@ export interface DisplayLayoutEntry {
     displayLayouts?: DisplayLayout[];
     /** The app's pages with no custom component, from the same layout sets. */
     formLayouts?: DisplayLayout[];
+    /** The app's static option lists, each named by the file it is in, as a component's optionsId names it. */
+    optionLists?: { id: string; path: string; options: ApiValue[] }[];
+    /** The items of the app's footer, null when it has none. */
+    footer?: ApiValue[] | null;
     [key: string]: ApiValue;
 }
 

@@ -1,6 +1,7 @@
 import {
     flattenAppLayouts,
     flattenFormLayouts,
+    flattenTextSources,
     getAppEntries,
     getFormFilterOptions,
     selectStoredOption,
@@ -35,6 +36,73 @@ describe("flattenFormLayouts", () => {
 
     it("returns an empty array for non-array input", () => {
         expect(flattenFormLayouts(undefined)).toEqual([]);
+    });
+});
+
+describe("flattenTextSources", () => {
+    it("reads an app's footer as one entry whose components are its items, with their titles and targets as bindings", () => {
+        const displayLayouts = [
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                footer: [
+                    { type: "Link", icon: "information", title: "general.accessibility", target: "general.accessibility_url" },
+                    { type: "Text", title: "Footer.title" }
+                ]
+            }
+        ];
+        expect(flattenTextSources(displayLayouts)).toEqual([
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                layoutName: "footer",
+                path: "App/ui/footer.json",
+                layout: {
+                    data: {
+                        layout: [
+                            {
+                                id: "footer-1",
+                                type: "Footer",
+                                textResourceBindings: { title: "general.accessibility", target: "general.accessibility_url" }
+                            },
+                            { id: "footer-2", type: "Footer", textResourceBindings: { title: "Footer.title" } }
+                        ]
+                    }
+                }
+            }
+        ]);
+        const [entry] = flattenTextSources(displayLayouts);
+        expect(Object.keys(entry!.layout!.data!.layout![1]!.textResourceBindings)).toEqual(["title"]);
+    });
+
+    it("reads each option list as one entry holding a component with its options", () => {
+        const options = [{ value: "34", label: "resource.plantype.omraade" }];
+        const displayLayouts = [
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                footer: null,
+                optionLists: [{ id: "plantype", path: "App/options/plantype.json", options }]
+            }
+        ];
+        expect(flattenTextSources(displayLayouts)).toEqual([
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                layoutName: "options/plantype",
+                path: "App/options/plantype.json",
+                layout: { data: { layout: [{ id: "plantype", type: "OptionList", options }] } }
+            }
+        ]);
+    });
+
+    it("answers nothing for an app with neither, or for non-array input", () => {
+        expect(flattenTextSources([{ appOwner: "o", appName: "a", displayLayouts: [] }])).toEqual([]);
+        expect(flattenTextSources(undefined)).toEqual([]);
     });
 });
 

@@ -74,6 +74,47 @@ export function flattenFormLayouts(displayLayouts: DisplayLayoutEntry[] | undefi
 }
 
 /**
+ * Turns the other files of each app that bind text resources into layout entries, so the text resource checks read
+ * them the way they read a page: the footer as one entry whose components are its items, each with its title and
+ * target as text resource bindings, and each option list as one entry holding a single component with its options.
+ *
+ * @param {Array<Object>} displayLayouts - The array of app display layout entries.
+ * @returns {Array<Object>} An array of entries like flattenFormLayouts answers, named "footer" and "options/<id>".
+ */
+export function flattenTextSources(displayLayouts: DisplayLayoutEntry[] | undefined): FlattenedLayout[] {
+    return getAppEntries(displayLayouts).flatMap((entry: ApiValue) => {
+        const app = { appOwner: entry.appOwner, appName: entry.appName, dataType: entry.dataType };
+        const footer = Array.isArray(entry?.footer)
+            ? [
+                  {
+                      ...app,
+                      layoutName: "footer",
+                      path: "App/ui/footer.json",
+                      layout: {
+                          data: {
+                              layout: entry.footer.map((item: ApiValue, index: number) => ({
+                                  id: `footer-${index + 1}`,
+                                  type: "Footer",
+                                  textResourceBindings: Object.fromEntries(
+                                      ["title", "target"].filter((key) => typeof item?.[key] === "string").map((key) => [key, item[key]])
+                                  )
+                              }))
+                          }
+                      }
+                  }
+              ]
+            : [];
+        const optionLists = (Array.isArray(entry?.optionLists) ? entry.optionLists : []).map((optionList: ApiValue) => ({
+            ...app,
+            layoutName: `options/${optionList?.id}`,
+            path: optionList?.path,
+            layout: { data: { layout: [{ id: optionList?.id, type: "OptionList", options: optionList?.options }] } }
+        }));
+        return [...footer, ...optionLists];
+    });
+}
+
+/**
  * The options for a form filter: every form, the main form, and each subform the selected app carries.
  *
  * With no app selected, the subforms are those carried by any app, so a subform can be followed across every app that

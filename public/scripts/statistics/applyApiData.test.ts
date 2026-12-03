@@ -100,6 +100,21 @@ describe("applyApiData", () => {
         expect(entryFor("resource.not.in.the.package").presence).toBe("missing");
     });
 
+    it("reads the option lists and the footer for the text resources", () => {
+        const apiData = apiDataWithComponent("first-v1", "custom-field-data");
+        const optionLists = [{ id: "roller", path: "App/options/roller.json", options: [{ value: "1", label: "resource.fakturamottaker.title" }] }];
+        const footer = [{ type: "Text", title: "footer.not.in.the.package" }];
+        applyApiData(
+            { ...apiData, displayLayouts: apiData.displayLayouts.map((entry) => ({ ...entry, optionLists, footer })) },
+            "2026-10-09T10:00:00.000Z"
+        );
+
+        const entryFor = (id: string) => globalThis.allTextResourceUsage.find((entry: ApiValue) => entry.resource.id === id);
+        expect(entryFor("resource.fakturamottaker.title").usage[0].layouts[0].layoutName).toBe("options/roller");
+        expect(entryFor("footer.not.in.the.package").usage[0].layouts[0].layoutName).toBe("footer");
+        expect(entryFor("footer.not.in.the.package").presence).toBe("missing");
+    });
+
     it("puts the fetched data and when it was fetched on globalThis", () => {
         const apiData = apiDataWithComponent("first-v1", "custom-field-data");
         applyApiData(apiData, "2026-10-09T10:00:00.000Z");
