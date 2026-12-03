@@ -14,7 +14,9 @@ import { hasValidationMessages } from "../../../functions/validations.ts";
 import { SIMPLE_BINDING_OR_DATA } from "../../../constants/dataModelBindingKeys.ts";
 
 /**
- * Initializes a new instance of the CustomGroupAnsvarsrettErklaeringer class.
+ * The declarations of conformity (samsvarserklæringer) in a form, read as one SamsvarAnsvarsomraade per area of
+ * responsibility in the bound list. The component shows the general declaration text, and the text for prosjektering (PRO) or
+ * utførelse (UTF) when an area has that function.
  *
  * @param {Object} props - The properties passed to the component.
  * @param {Object} props.resourceValues - Resource values for the component, including title.
@@ -50,11 +52,11 @@ export default class CustomGroupSamsvarErklaeringer extends CustomComponent {
     }
 
     /**
-     * Retrieves a list of "ansvarsomraade" values from the form data.
+     * Reads the bound list of areas of responsibility from the form data, as SamsvarAnsvarsomraade instances.
      *
      * @param {Object} props - The properties object containing form data and component information.
      * @param {Object} resourceBindings - The resource bindings used to extract specific data.
-     * @returns {Array} The list of "ansvarsomraade" values extracted from the form data.
+     * @returns {SamsvarAnsvarsomraade[]|undefined} The areas of responsibility, or undefined when nothing is bound.
      */
     getValueFromFormData(
         props: ComponentProps,
@@ -66,7 +68,7 @@ export default class CustomGroupSamsvarErklaeringer extends CustomComponent {
     }
 
     /**
-     * Converts input data into a list of AnsvarsrettAnsvarsomraade instances.
+     * Converts input data into a list of SamsvarAnsvarsomraade instances.
      *
      * @param {*} data - The input data, expected to be an array of ansvarsomraade objects.
      * @param {*} resourceBindings - Resource bindings to be passed to each SamsvarAnsvarsomraade instance.

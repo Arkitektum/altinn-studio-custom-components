@@ -15,10 +15,20 @@ import { hasValidationMessages } from "../../../functions/validations.ts";
 import { SIMPLE_BINDING_OR_DATA } from "../../../constants/dataModelBindingKeys.ts";
 
 /**
- * CustomTableEiendom is a specialized component class for handling and displaying property (eiendom) data.
- * It provides methods for extracting, validating, and binding resource texts for property information,
- * including address and identification fields. The class supports dynamic resource bindings and validation
- * message generation based on provided props and text resources.
+ * The fields of an eiendom this table reads, which an Eiendom carries and a caller can name directly.
+ */
+export interface EiendomFields {
+    kommunenavn?: unknown;
+    adresse?: { postnr?: unknown; poststed?: unknown; adresselinje1?: unknown; adresselinje2?: unknown; adresselinje3?: unknown } | null;
+    bolignummer?: unknown;
+    bygningsnummer?: unknown;
+    eiendomsidentifikasjon?: { gaardsnummer?: unknown; bruksnummer?: unknown; seksjonsnummer?: unknown; festenummer?: unknown } | null;
+}
+
+/**
+ * The properties (eiendommer) of neighbours and opposite neighbours (naboer og gjenboere), drawn as the same table as
+ * CustomTableEiendom. The difference is the data: each item in the bound list carries its property under
+ * `matrikkelinformasjon`, and items with neither an address nor an identification number are left out.
  *
  * @extends CustomComponent
  *
@@ -32,19 +42,7 @@ import { SIMPLE_BINDING_OR_DATA } from "../../../constants/dataModelBindingKeys.
  * @property {boolean} hasValidationMessages - Indicates if there are any validation messages.
  * @property {Object} resourceBindings - Resource bindings for address and property identification fields.
  * @property {Object} resourceValues - Resource values for displaying data or empty field text.
- *
  */
-/**
- * The fields of an eiendom this table reads, which an Eiendom carries and a caller can name directly.
- */
-export interface EiendomFields {
-    kommunenavn?: unknown;
-    adresse?: { postnr?: unknown; poststed?: unknown; adresselinje1?: unknown; adresselinje2?: unknown; adresselinje3?: unknown } | null;
-    bolignummer?: unknown;
-    bygningsnummer?: unknown;
-    eiendomsidentifikasjon?: { gaardsnummer?: unknown; bruksnummer?: unknown; seksjonsnummer?: unknown; festenummer?: unknown } | null;
-}
-
 export default class CustomTableNaboGjenboerEiendom extends CustomComponent {
     static dataModelBindingKeys = SIMPLE_BINDING_OR_DATA;
 
