@@ -32,13 +32,14 @@ function renderComponentUsingResourceListItem(component: LayoutComponent | undef
 
     const componentSummaryTitleElement = document.createElement("span");
     componentSummaryTitleElement.classList.add("component-summary-title");
-    componentSummaryTitleElement.innerHTML = `${component?.id} (${component?.tagName})`;
+    // Altinn's own components have no tag name, so their type says what they are.
+    componentSummaryTitleElement.textContent = `${component?.id} (${component?.tagName || component?.type})`;
     componentSummaryElement.appendChild(componentSummaryTitleElement);
 
     componentListItemElement.appendChild(componentSummaryElement);
 
     const componentJsonDataElement = document.createElement("pre");
-    componentJsonDataElement.innerHTML = JSON.stringify(component, null, 2);
+    componentJsonDataElement.textContent = JSON.stringify(component, null, 2);
     componentListItemElement.appendChild(componentJsonDataElement);
     return componentListItemElement;
 }
@@ -78,7 +79,7 @@ function renderLayoutUsageDetailsListItem(layoutUsage: ApiValue) {
 
     const layoutUsageSummaryTitleElement = document.createElement("span");
     layoutUsageSummaryTitleElement.classList.add("layout-usage-summary-title");
-    layoutUsageSummaryTitleElement.innerHTML = layoutName;
+    layoutUsageSummaryTitleElement.textContent = layoutName;
 
     const layoutUsageSummaryCountElement = document.createElement("span");
     layoutUsageSummaryCountElement.classList.add("layout-usage-summary-count");

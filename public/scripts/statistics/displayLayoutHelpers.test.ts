@@ -1,7 +1,42 @@
-import { flattenAppLayouts, getAppEntries, getFormFilterOptions, selectStoredOption, setSelectOptions } from "./displayLayoutHelpers.ts";
+import {
+    flattenAppLayouts,
+    flattenFormLayouts,
+    getAppEntries,
+    getFormFilterOptions,
+    selectStoredOption,
+    setSelectOptions
+} from "./displayLayoutHelpers.ts";
 import { MAIN_FORM_FILTER_VALUE } from "../filters.ts";
 
 import type { ApiValue } from "../types.ts";
+
+describe("flattenFormLayouts", () => {
+    it("expands each app's form pages into one entry per page, named after its layout set", () => {
+        const page = { data: { layout: [{ id: "g1", type: "Group" }] } };
+        const displayLayouts = [
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                displayLayouts: [{ name: "DisplayLayout", path: "p0", layoutSet: "form", layout: { data: { layout: [] } } }],
+                formLayouts: [
+                    { name: "ServiceTaskFailed", path: "p1", layoutSet: "formPdf", layout: page },
+                    { name: "Skjema", path: "p2", layoutSet: null, layout: page }
+                ]
+            },
+            { appOwner: "o", appName: "b", dataType: "DT", displayLayouts: [] }
+        ];
+        const result = flattenFormLayouts(displayLayouts);
+        expect(result).toEqual([
+            { appOwner: "o", appName: "a", dataType: "DT", layoutName: "formPdf/ServiceTaskFailed", path: "p1", layout: page },
+            { appOwner: "o", appName: "a", dataType: "DT", layoutName: "Skjema", path: "p2", layout: page }
+        ]);
+    });
+
+    it("returns an empty array for non-array input", () => {
+        expect(flattenFormLayouts(undefined)).toEqual([]);
+    });
+});
 
 describe("flattenAppLayouts", () => {
     it("expands app entries into one entry per display layout", () => {

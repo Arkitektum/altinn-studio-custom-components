@@ -43,6 +43,30 @@ describe("renderDefaultTextResourceListItem", () => {
         expect(el.querySelector(".component-usage")!.textContent!).toContain("Components: 2");
     });
 
+    it("names Altinn's own components by their type, and shows layout names and component JSON as text", () => {
+        const textResource = {
+            usage: [
+                {
+                    appOwner: "owner",
+                    appName: "app",
+                    layouts: [
+                        {
+                            layoutName: "form/<b>skjema</b>",
+                            componentsUsingResource: [{ id: "g1", type: "Group", textResourceBindings: { title: "<img src=x>" } }]
+                        }
+                    ]
+                }
+            ],
+            resource: { id: "greeting", values: { nb: "Hei" } },
+            presence: ""
+        };
+        const el = renderDefaultTextResourceListItem(textResource, [textResource]);
+        expect(el.querySelector(".component-summary-title")!.textContent).toBe("g1 (Group)");
+        expect(el.querySelector(".layout-usage-summary-title")!.textContent).toBe("form/<b>skjema</b>");
+        expect(el.querySelector("b")).toBeNull();
+        expect(el.querySelector("img")).toBeNull();
+    });
+
     it("renders unused indicator if no usage", () => {
         const textResource = {
             usage: [],

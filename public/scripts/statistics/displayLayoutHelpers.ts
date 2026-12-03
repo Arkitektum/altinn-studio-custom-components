@@ -52,6 +52,28 @@ export function flattenAppLayouts(displayLayouts: DisplayLayoutEntry[] | undefin
 }
 
 /**
+ * Flattens the form pages of app entries into one entry per page, like flattenAppLayouts does for display layouts.
+ *
+ * Form pages are the pages with no custom component, answered in each app entry's `formLayouts`. The same page name
+ * recurs across layout sets (every PDF set has its ServiceTaskFailed), so each is named after its set as well.
+ *
+ * @param {Array<Object>} displayLayouts - The array of app display layout entries.
+ * @returns {Array<Object>} An array of per-page entries, each with `appOwner`, `appName`, `dataType`, `layoutName`, `path` and `layout`.
+ */
+export function flattenFormLayouts(displayLayouts: DisplayLayoutEntry[] | undefined): FlattenedLayout[] {
+    return getAppEntries(displayLayouts).flatMap((entry: ApiValue) =>
+        (Array.isArray(entry?.formLayouts) ? entry.formLayouts : []).map((formLayout: ApiValue) => ({
+            appOwner: entry.appOwner,
+            appName: entry.appName,
+            dataType: entry.dataType,
+            layoutName: formLayout?.layoutSet ? `${formLayout.layoutSet}/${formLayout.name}` : formLayout?.name,
+            path: formLayout?.path,
+            layout: formLayout?.layout
+        }))
+    );
+}
+
+/**
  * The options for a form filter: every form, the main form, and each subform the selected app carries.
  *
  * With no app selected, the subforms are those carried by any app, so a subform can be followed across every app that

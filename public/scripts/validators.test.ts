@@ -105,10 +105,85 @@ describe("resourceIsUsedInComponent", () => {
         const resource = { id: "id1" };
         expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
     });
-    it("returns false for non-custom", () => {
+    it("does not read resourceBindings on Altinn's own components, which use textResourceBindings", () => {
         const component = { tagName: "X", type: "Altinn", resourceBindings: { a: "id1" } };
         const resource = { id: "id1" };
         expect(validators.resourceIsUsedInComponent(component, resource)).toBe(false);
+    });
+    it("returns true for a text resource binding on one of Altinn's own components", () => {
+        const component = { id: "g", type: "Group", textResourceBindings: { title: "resource.fakturamottaker.title" } };
+        expect(validators.resourceIsUsedInComponent(component, { id: "resource.fakturamottaker.title" })).toBe(true);
+        expect(validators.resourceIsUsedInComponent(component, { id: "resource.other.title" })).toBe(false);
+    });
+    it("returns true for an option label on one of Altinn's own components", () => {
+        const component = { id: "r", type: "RadioButtons", options: [{ label: "resource.ja", value: "true" }] };
+        expect(validators.resourceIsUsedInComponent(component, { id: "resource.ja" })).toBe(true);
+    });
+});
+
+describe("isTextResourceId", () => {
+    it("is true for ids made of parts joined by dots", () => {
+        expect(validators.isTextResourceId("resource.fakturamottaker.title")).toBe(true);
+        expect(validators.isTextResourceId("planuttalelse.title")).toBe(true);
+    });
+    it("is false for literal text, which app-frontend shows as it is", () => {
+        expect(validators.isTextResourceId("Signer")).toBe(false);
+        expect(validators.isTextResourceId("Prøv igjen")).toBe(false);
+        expect(validators.isTextResourceId("Det oppsto en feil ved generering av PDF.")).toBe(false);
+        expect(validators.isTextResourceId("resource.a\ttitle")).toBe(false);
+    });
+    it("is false for anything but a string", () => {
+        expect(validators.isTextResourceId(["equals", 1, 1])).toBe(false);
+        expect(validators.isTextResourceId(undefined)).toBe(false);
+    });
+});
+
+describe("getMissingAltinnResourceBindings", () => {
+    const layoutWith = (...components: ApiValue[]) => ({
+        appOwner: "o",
+        appName: "a",
+        layoutName: "skjema",
+        layout: { data: { layout: components } }
+    });
+
+    it("finds the text resource ids Altinn's own components bind that the package does not have", () => {
+        const layouts = [
+            layoutWith(
+                { id: "g1", type: "Group", textResourceBindings: { title: "resource.in.package", description: "resource.not.in.package" } },
+                { id: "b1", type: "Button", textResourceBindings: { title: "Signer" } },
+                { id: "h1", type: "Header", textResourceBindings: { title: "appName" } },
+                { id: "s1", type: "SigningActions", textResourceBindings: { title: "signing.summary.title" } },
+                { id: "p1", type: "Paragraph", textResourceBindings: { title: ["concat", "a", "b"] } },
+                { id: "r1", type: "RadioButtons", options: [{ label: "radio.ja", value: "true" }] }
+            )
+        ];
+        const result = validators.getMissingAltinnResourceBindings(layouts, [{ id: "resource.in.package" }], new Set());
+        expect(result).toEqual(["resource.not.in.package", "radio.ja"]);
+    });
+
+    it("leaves out the ids a custom component binds, and does not read custom components", () => {
+        const layouts = [
+            layoutWith(
+                { id: "g1", type: "Group", textResourceBindings: { title: "resource.shared.title" } },
+                { id: "c1", type: "Custom", tagName: "custom-field-data", resourceBindings: { title: "resource.custom.title" } }
+            )
+        ];
+        const result = validators.getMissingAltinnResourceBindings(layouts, [], new Set(["resource.shared.title"]));
+        expect(result).toEqual([]);
+    });
+});
+
+describe("getUsageForMissingResources for an id Altinn's own components bind", () => {
+    it("separates the apps that have their own text for it from those that have none", () => {
+        const group = { id: "g1", type: "Group", textResourceBindings: { title: "resource.local.title" } };
+        const layouts = [
+            { appOwner: "o", appName: "has-text", layoutName: "form/skjema", layout: { data: { layout: [group] } } },
+            { appOwner: "o", appName: "no-text", layoutName: "form/skjema", layout: { data: { layout: [group] } } }
+        ];
+        const appResourceValues = [{ appOwner: "o", appName: "has-text", resourceValues: [{ id: "resource.local.title", values: { nb: "Lokal" } }] }];
+        const result = validators.getUsageForMissingResources(layouts, ["resource.local.title"], appResourceValues);
+        expect(result.missingResourcesUsage.map((entry: ApiValue) => entry.usage[0].appName)).toEqual(["no-text"]);
+        expect(result.missingResourcesWithLocalValueUsage.map((entry: ApiValue) => entry.usage[0].appName)).toEqual(["has-text"]);
     });
 });
 
@@ -205,6 +280,25 @@ describe("getUsageForResources", () => {
         expect(result.length).toBe(2);
         expect(result[0].resource.id).toBe("id1");
         expect(Array.isArray(result[0].usage)).toBe(true);
+    });
+
+    it("counts a package resource one of Altinn's own components uses, and marks an app copy with the same value", () => {
+        const layouts = [
+            {
+                appOwner: "o",
+                appName: "a",
+                layoutName: "hovedskjema/oversendelsesbrev",
+                layout: { data: { layout: [{ id: "g1", type: "Group", textResourceBindings: { title: "resource.fakturamottaker.title" } }] } }
+            }
+        ];
+        const resources = [{ id: "resource.fakturamottaker.title", values: { nb: "Fakturamottaker" } }];
+        const appResourceValues = [
+            { appOwner: "o", appName: "a", resourceValues: [{ id: "resource.fakturamottaker.title", values: { nb: "Fakturamottaker" } }] }
+        ];
+        const [result] = validators.getUsageForResources(layouts, resources, appResourceValues);
+        expect(result.usage).toHaveLength(1);
+        expect(result.usage[0].layouts[0].layoutName).toBe("hovedskjema/oversendelsesbrev");
+        expect(result.overriddenWithSameValue).toBe(true);
     });
 });
 

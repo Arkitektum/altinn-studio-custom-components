@@ -76,6 +76,30 @@ describe("applyApiData", () => {
         ]);
     });
 
+    it("reads the form pages for the text resources", () => {
+        const apiData = apiDataWithComponent("first-v1", "custom-field-data");
+        const formLayouts = [
+            {
+                name: "oversendelsesbrev",
+                path: "App/ui/form/layouts/oversendelsesbrev.json",
+                layoutSet: "form",
+                layout: {
+                    data: {
+                        layout: [
+                            { id: "g1", type: "Group", textResourceBindings: { title: "resource.fakturamottaker.title" } },
+                            { id: "g2", type: "Group", textResourceBindings: { title: "resource.not.in.the.package" } }
+                        ]
+                    }
+                }
+            }
+        ];
+        applyApiData({ ...apiData, displayLayouts: apiData.displayLayouts.map((entry) => ({ ...entry, formLayouts })) }, "2026-10-09T10:00:00.000Z");
+
+        const entryFor = (id: string) => globalThis.allTextResourceUsage.find((entry: ApiValue) => entry.resource.id === id);
+        expect(entryFor("resource.fakturamottaker.title").usage[0].layouts[0].layoutName).toBe("form/oversendelsesbrev");
+        expect(entryFor("resource.not.in.the.package").presence).toBe("missing");
+    });
+
     it("puts the fetched data and when it was fetched on globalThis", () => {
         const apiData = apiDataWithComponent("first-v1", "custom-field-data");
         applyApiData(apiData, "2026-10-09T10:00:00.000Z");

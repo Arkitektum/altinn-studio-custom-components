@@ -23,6 +23,18 @@ const ALTINN_RESOURCE_BINDINGS = [
 ];
 
 /**
+ * Whether a binding on one of Altinn's own components names a text resource rather than being the text itself.
+ * app-frontend shows a binding it finds no text resource for as it is, so "Signer" or "Prøv igjen" is literal text. A
+ * text resource id has no whitespace and is made of parts joined by dots, like "resource.fakturamottaker.title".
+ *
+ * @param {unknown} binding - The binding's value.
+ * @returns {boolean}
+ */
+export function isTextResourceId(binding: unknown): binding is string {
+    return typeof binding === "string" && binding.includes(".") && !/\s/.test(binding);
+}
+
+/**
  * Adds resource bindings from a custom component's properties to a set of all resource bindings.
  *
  * This function collects resource bindings defined directly in the component's properties,
@@ -347,20 +359,23 @@ export function renderValidationMessages(validationResults: ApiValue) {
 }
 
 /**
- * Checks if a given resource is used in a custom component.
+ * Checks if a given resource is used in a component: through a custom component's resource bindings, or through the
+ * text resource bindings and option labels of one of Altinn's own components, which since
+ * Dibk.Ftpb.Common.AltinnApps 1.9.0 read the package's text resources too.
  *
  * @param {Object} component - The component object to check.
  * @param {Object} resource - The resource object to look for, expected to have an `id` property.
- * @returns {boolean} Returns true if the resource is used in the component, false otherwise (including when the component is not a custom component).
+ * @returns {boolean} Returns true if the resource is used in the component, false otherwise.
  */
 export function resourceIsUsedInComponent(component: LayoutComponent | undefined, resource: ApiValue) {
     const isCustomComponent = component?.tagName?.length && component?.type === "Custom";
+    const allResourceBindings = new Set();
     if (isCustomComponent) {
-        const allResourceBindings = new Set();
         addResourceBindingsFromCustomComponent(component, allResourceBindings);
-        return allResourceBindings.has(resource?.id);
+    } else {
+        addResourceBindingsFromAltinnComponent(component, allResourceBindings);
     }
-    return false;
+    return allResourceBindings.has(resource?.id);
 }
 
 /**
@@ -597,6 +612,28 @@ function getMissingResourceUsage(layouts: ApiValue, resource: ApiValue, appResou
         }
     });
     return { missingResourceUsageWithLocalValue, missingResourceUsage };
+}
+
+/**
+ * The text resource ids Altinn's own components bind that neither the package nor any custom component accounts for.
+ * Only bindings that are text resource ids count (see isTextResourceId), and the ids Altinn answers itself, such as
+ * appName, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
+ *
+ * @param {Array<Object>} layouts - The layouts to read, one entry per layout.
+ * @param {Array<{id: string}>} defaultTextResources - The package's text resources.
+ * @param {Set<string>} customResourceBindings - The ids custom components bind, which are checked as custom bindings.
+ * @returns {string[]} The ids, in the order they were first found.
+ */
+export function getMissingAltinnResourceBindings(layouts: ApiValue, defaultTextResources: ApiValue, customResourceBindings: Set<unknown>) {
+    const packageIds = new Set((Array.isArray(defaultTextResources) ? defaultTextResources : []).map((resource: ApiValue) => resource?.id));
+    const altinnResourceBindings = getResourceBindingsWithUsageFromApplications(layouts, "altinn");
+    return [...altinnResourceBindings].filter(
+        (binding): binding is string =>
+            isTextResourceId(binding) &&
+            !ALTINN_RESOURCE_BINDINGS.includes(binding) &&
+            !customResourceBindings.has(binding) &&
+            !packageIds.has(binding)
+    );
 }
 
 /**

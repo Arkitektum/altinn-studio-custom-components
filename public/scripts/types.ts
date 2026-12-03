@@ -37,6 +37,8 @@ export interface Layout {
 export interface DisplayLayout {
     name?: string;
     path?: string;
+    /** The layout set the page is in, null for an app with no layout-sets.json. */
+    layoutSet?: string | null;
     layout?: Layout;
 }
 
@@ -50,6 +52,8 @@ export interface DisplayLayoutEntry {
     appName?: string;
     dataType?: string;
     displayLayouts?: DisplayLayout[];
+    /** The app's pages with no custom component, from the same layout sets. */
+    formLayouts?: DisplayLayout[];
     [key: string]: ApiValue;
 }
 

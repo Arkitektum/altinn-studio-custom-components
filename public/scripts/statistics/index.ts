@@ -1,8 +1,10 @@
 import type { ApiData, ApiValue, DisplayLayoutEntry } from "../types.ts";
 // Local functions
 import { fetchDefaultTextResources, getUpdatedApiData } from "./apiHelpers.ts";
+import { flattenAppLayouts, flattenFormLayouts } from "./displayLayoutHelpers.ts";
 import { getAppResourceValuesForLanguage, getResourcesForLanguage } from "../textResourceGetters.ts";
 import {
+    getMissingAltinnResourceBindings,
     getMissingResourceBindings,
     getResourceBindingsWithUsageFromApplications,
     getUsageForMissingResources,
@@ -11,7 +13,6 @@ import {
 import { loadApiData, removeLegacyLocalStorage, saveApiData } from "./apiDataStore.ts";
 import { openPageFromLocation, redrawOpenPage, renderAdminSidebar, renderNoDataMessage, renderSynchronizeButton } from "./renderers.ts";
 import { addDataToGlobalThis } from "../localStorage.ts";
-import { flattenAppLayouts } from "./displayLayoutHelpers.ts";
 import { getComponentUsageTreeForAllLayouts } from "./componentUsageHelpers.ts";
 import { getDataModelBindingDriftForAllLayouts } from "./dataModelBindingHelpers.ts";
 import { getSubformDataModelDrift } from "./subformDataModelHelpers.ts";
@@ -60,19 +61,45 @@ export async function storeApiData(apiData: ApiData, lastUpdated: string) {
     }
 }
 
+/**
+ * The text resources the layouts bind that the package does not have, with where each is used.
+ *
+ * An id a custom component binds belongs in the package, so an app's own text for it is reported as "missing with
+ * local value". An id only Altinn's own components bind is often the app's own text, so it is reported only where the
+ * app does not have it either.
+ *
+ * @param {Array<Object>} displayLayouts - The layouts to read, one entry per layout.
+ * @param {Array<Object>} appResourceValues - Each app's own text resources.
+ * @param {Array<Object>} defaultTextResources - The package's text resources.
+ * @returns {Object} The missing ids, their usage, and the usage of those an app has its own text for.
+ */
 export function getMissingResourceBindingsWithUsage(
     displayLayouts: DisplayLayoutEntry[] | undefined,
     appResourceValues: ApiValue,
     defaultTextResources: ApiValue
 ) {
     const resourceBindingsInApplications = getResourceBindingsWithUsageFromApplications(displayLayouts, "custom");
-    const { missingResourceBindings } = getMissingResourceBindings(resourceBindingsInApplications, null, defaultTextResources);
-    const { missingResourcesUsage, missingResourcesWithLocalValueUsage } = getUsageForMissingResources(
+    const { missingResourceBindings: missingCustomResourceBindings } = getMissingResourceBindings(
+        resourceBindingsInApplications,
+        null,
+        defaultTextResources
+    );
+    const { missingResourcesUsage: missingCustomResourcesUsage, missingResourcesWithLocalValueUsage } = getUsageForMissingResources(
         displayLayouts,
-        missingResourceBindings,
+        missingCustomResourceBindings,
         appResourceValues
     );
-    return { missingResourceBindings, missingResourcesUsage, missingResourcesWithLocalValueUsage };
+    const missingAltinnResourceBindings = getMissingAltinnResourceBindings(displayLayouts, defaultTextResources, resourceBindingsInApplications);
+    const { missingResourcesUsage: missingAltinnResourcesUsage } = getUsageForMissingResources(
+        displayLayouts,
+        missingAltinnResourceBindings,
+        appResourceValues
+    );
+    return {
+        missingResourceBindings: [...missingCustomResourceBindings, ...missingAltinnResourceBindings],
+        missingResourcesUsage: [...missingCustomResourcesUsage, ...missingAltinnResourcesUsage],
+        missingResourcesWithLocalValueUsage
+    };
 }
 
 export function getAllTextResourceUsage(
@@ -114,7 +141,9 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
     const defaultTextResources = getResourcesForLanguage(multilingualDefaultTextResources, "nb");
     const appResourceValues = getAppResourceValuesForLanguage(multilingualAppResourceValues, "nb");
     const flattenedLayouts = flattenAppLayouts(displayLayouts);
-    const allTextResourceUsage = getAllTextResourceUsage(flattenedLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
+    // The form pages only matter to the text resources: the other pages count custom components, which they do not hold.
+    const textResourceLayouts = [...flattenedLayouts, ...flattenFormLayouts(displayLayouts)];
+    const allTextResourceUsage = getAllTextResourceUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
     const componentUsage = getComponentUsageTreeForAllLayouts(flattenedLayouts);
     const dataModelBindingDrift = getDataModelBindingDriftForAllLayouts(flattenedLayouts);
     const subformDataModelDrift = getSubformDataModelDrift(subformDataModels);
