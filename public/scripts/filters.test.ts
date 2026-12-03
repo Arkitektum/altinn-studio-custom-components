@@ -50,6 +50,17 @@ describe("filterResources", () => {
         expect(result[0].resource.id).toBe("id1");
     });
 
+    it("leaves a resource the package shows itself out of the unused ones", () => {
+        const packageText = {
+            usage: [],
+            missingFromDefaultTextResources: false,
+            presence: "present",
+            resource: { values: { nb: "Feil" }, id: "id10", usedByPackage: true }
+        };
+        const withPackageText = [...resources, packageText];
+        expect(filterResources(withPackageText, "unused").map((r: ApiValue) => r.resource.id)).toEqual(["id1"]);
+    });
+
     it("filters resources overridden everywhere", () => {
         const withOverridden = [...resources, { ...resources[1], overriddenEverywhere: true, resource: { values: { nb: "Egen" }, id: "id8" } }];
         expect(filterResources(withOverridden, "overridden").map((r: ApiValue) => r.resource.id)).toEqual(["id8"]);

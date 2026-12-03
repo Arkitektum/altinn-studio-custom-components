@@ -365,7 +365,8 @@
             "nb": "Denne delen kunne ikke vises.",
             "nn": "Denne delen kunne ikkje visast.",
             "en": "This section could not be displayed."
-        }
+        },
+        "usedByPackage": true
     },
     {
         "id": "resource.dato.title",

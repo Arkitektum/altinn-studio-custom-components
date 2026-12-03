@@ -4,7 +4,7 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *
  * @param {Array<Object>} resources - The array of resource objects to filter.
  * @param {string} filterValue - The filter criteria. Can be one of:
- *   - "unused": Returns resources with no usage.
+ *   - "unused": Returns resources with no usage, other than those the package itself shows (usedByPackage).
  *   - "overridden": Returns resources every app using them replaces with its own text.
  *   - "overridden-with-same-value": Returns resources some app using them has its own copy of with the same text.
  *   - "used-once": Returns resources used exactly once.
@@ -21,7 +21,9 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
 export function filterResources(resources: ApiValue, filterValue: string) {
     switch (filterValue) {
         case "unused":
-            return resources.filter((res: ApiValue) => res?.usage?.length === 0 && res?.missingFromDefaultTextResources !== true);
+            return resources.filter(
+                (res: ApiValue) => res?.usage?.length === 0 && res?.missingFromDefaultTextResources !== true && res?.resource?.usedByPackage !== true
+            );
         case "overridden":
             return resources.filter((res: ApiValue) => res?.overriddenEverywhere === true);
         case "overridden-with-same-value":

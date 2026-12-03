@@ -77,6 +77,25 @@ describe("renderDefaultTextResourceListItem", () => {
         const el = renderDefaultTextResourceListItem(textResource, allTextResources);
         expect(el.querySelector(".indicator-unused")).not.toBeNull();
         expect(el.textContent).toContain("Unused");
+        expect(el.querySelector(".indicator-used-by-package")).toBeNull();
+    });
+
+    it("marks a resource the package shows itself as used by the package rather than unused", () => {
+        const textResource = {
+            usage: [],
+            resource: { id: "resource.componentRenderError", values: { nb: "Feil" }, usedByPackage: true },
+            presence: ""
+        };
+        const el = renderDefaultTextResourceListItem(textResource, [textResource]);
+        expect(el.querySelector(".resource-id .indicator-used-by-package")!.textContent).toBe("Used by the package");
+        expect(el.querySelector(".indicator-used-by-package")!.getAttribute("title")).toContain("not through a component");
+        expect(el.querySelector(".indicator-unused")).toBeNull();
+
+        // An app layout naming it as well makes it plain used, with no badge.
+        const alsoInLayout = { ...textResource, usage: [{ appOwner: "owner", appName: "app1", layouts: [] }] };
+        const layoutEl = renderDefaultTextResourceListItem(alsoInLayout, [alsoInLayout]);
+        expect(layoutEl.querySelector(".indicator-used-by-package")).toBeNull();
+        expect(layoutEl.querySelector(".indicator-unused")).toBeNull();
     });
 
     it("marks a resource every app overrides, and each app that overrides it", () => {

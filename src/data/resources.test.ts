@@ -35,6 +35,16 @@ describe("resources.json", () => {
         expect(missing).toEqual([]);
     });
 
+    it("marks as used by the package only resources the code names", () => {
+        // The statistics show these as used by the package rather than unused, so a mark left behind would hide a resource nothing uses.
+        const code = sourceFiles(sourceRoot)
+            .map((file) => readFileSync(file, "utf8"))
+            .join("\n");
+        const marked = resources.filter((resource) => resource.usedByPackage === true).map((resource) => resource.id);
+        expect(marked.length).toBeGreaterThan(0);
+        expect(marked.filter((id) => !new RegExp(`["'\`]${id.replaceAll(".", "\\.")}["'\`]`).test(code))).toEqual([]);
+    });
+
     it("holds values in exactly the languages the loader asks apps for", () => {
         const languages = new Set(resources.flatMap((resource) => Object.keys(resource.values)));
         expect([...languages].sort()).toEqual([...defaultTextResourceLanguages].sort());

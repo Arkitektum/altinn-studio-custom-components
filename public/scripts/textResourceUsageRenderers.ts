@@ -252,7 +252,14 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
         presenceIndicatorElement.innerHTML = getPresenceLabel(textResource.presence);
         resourceIdElement.appendChild(presenceIndicatorElement);
     }
-    if (textResource?.usage?.length === 0) {
+    if (textResource?.usage?.length === 0 && textResource?.resource?.usedByPackage === true) {
+        // Shown by the package itself, such as the notice in place of a component that failed to render, so no layout names it.
+        const usedByPackageIndicatorElement = document.createElement("span");
+        usedByPackageIndicatorElement.classList.add("indicator", "indicator-used-by-package");
+        usedByPackageIndicatorElement.title = "The package shows this text itself, not through a component in an app's layout";
+        usedByPackageIndicatorElement.textContent = "Used by the package";
+        resourceIdElement.appendChild(usedByPackageIndicatorElement);
+    } else if (textResource?.usage?.length === 0) {
         const unusedIndicatorElement = document.createElement("span");
         unusedIndicatorElement.classList.add("indicator", "indicator-unused");
         unusedIndicatorElement.innerHTML = "Unused";
