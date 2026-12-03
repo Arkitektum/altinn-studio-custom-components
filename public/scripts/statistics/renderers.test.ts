@@ -124,6 +124,7 @@ describe("renderAdminSidebar", () => {
             "Data model bindings",
             "Subform data models",
             "Package versions",
+            "Local copies",
             "Display layouts",
             "Render health",
             "Unshown data",

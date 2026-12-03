@@ -16,6 +16,7 @@ describe("getOverviewLines", () => {
             "Data model bindings",
             "Subform data models",
             "Package versions",
+            "Local copies",
             "Display layouts",
             "Render health",
             "Unshown data",
@@ -91,6 +92,19 @@ describe("getOverviewLines", () => {
         });
     });
 
+    it("counts the local copies of package texts across every app and language", () => {
+        const data = {
+            multilingualDefaultTextResources: [{ id: "resource.a", values: { nb: "A", nn: "A nn" } }],
+            multilingualAppResourceValues: [
+                { appOwner: "o", appName: "a", resourceValues: [{ id: "resource.a", values: { nb: "A", nn: "A nn" } }] },
+                { appOwner: "o", appName: "b", resourceValues: [{ id: "resource.a", values: { nb: "A" } }] },
+                { appOwner: "o", appName: "c", resourceValues: [{ id: "resource.a", values: { nb: "Egen" } }] }
+            ]
+        };
+        expect(summaries(data)["local-copies"]).toBe("3 copies of package texts with the package's value, in 2 apps");
+        expect(summaries({})["local-copies"]).toBe("0 copies of package texts with the package's value, in 0 apps");
+    });
+
     it("counts nothing when no data is there", () => {
         expect(summaries({})["component-usage"]).toBe("0 of 0 components in use, in 0 apps");
     });
@@ -102,9 +116,10 @@ describe("renderOverviewPage", () => {
         renderOverviewPage(container, { allTextResourceUsage: [{}] });
         expect(container.querySelector("h2")!.textContent).toBe("Overview");
         const links = Array.from(container.querySelectorAll("dt a"));
-        expect(links).toHaveLength(9);
+        expect(links).toHaveLength(10);
         expect(links[0]!.getAttribute("href")).toBe("/statistics/resource-usage");
-        expect(links[8]!.getAttribute("href")).toBe("/statistics/upgrade-check");
+        expect(links[5]!.getAttribute("href")).toBe("/statistics/local-copies");
+        expect(links[9]!.getAttribute("href")).toBe("/statistics/upgrade-check");
         expect(container.querySelector("dd")!.textContent).toBe("1 text resource, 0 missing, 0 missing with local value");
     });
 });

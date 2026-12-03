@@ -3,6 +3,7 @@ import type { StatisticsPageId } from "./pageLinks.ts";
 import type { SubformDataModelDrift } from "./subformDataModelHelpers.ts";
 
 import { PAGE_LABELS, STATISTICS_PATH } from "./pageLinks.ts";
+import { getLocalCopies } from "./localCopies.ts";
 import { getPackageVersionClasses } from "./versionStatus.ts";
 
 /** One line of the overview: a page, and what it holds or does. */
@@ -20,6 +21,8 @@ export interface OverviewData {
     subformDataModelDrift?: SubformDataModelDrift[];
     packageVersions?: { packageVersions?: ApiValue }[];
     latestPackageVersions?: ApiValue;
+    multilingualAppResourceValues?: ApiValue[];
+    multilingualDefaultTextResources?: ApiValue[];
 }
 
 function plural(count: number, one: string, many: string) {
@@ -54,6 +57,9 @@ export function getOverviewLines(data: OverviewData): OverviewLine[] {
         Object.values(getPackageVersionClasses(app.packageVersions, data.latestPackageVersions)).some((className) => className !== null)
     ).length;
 
+    const localCopies = getLocalCopies(data.multilingualAppResourceValues, data.multilingualDefaultTextResources);
+    const localCopyCount = localCopies.reduce((count, app) => count + app.byLanguage.reduce((sum, file) => sum + file.ids.length, 0), 0);
+
     return [
         {
             pageId: "resource-usage",
@@ -79,6 +85,11 @@ export function getOverviewLines(data: OverviewData): OverviewLine[] {
             pageId: "package-versions",
             label: PAGE_LABELS["package-versions"],
             summary: `${plural(apps.length, "app", "apps")}, ${appsBehind} behind on a package`
+        },
+        {
+            pageId: "local-copies",
+            label: PAGE_LABELS["local-copies"],
+            summary: `${plural(localCopyCount, "copy", "copies")} of package texts with the package's value, in ${plural(localCopies.length, "app", "apps")}`
         },
         { pageId: "display-layouts", label: PAGE_LABELS["display-layouts"], summary: "Draws an app's form with its example data" },
         { pageId: "render-health", label: PAGE_LABELS["render-health"], summary: "Checks every form for components that could not be drawn" },

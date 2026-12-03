@@ -14,6 +14,7 @@ The Statistics page (`public/statistics.html`, at `/statistics/<page>`): pages o
 | `displayLayoutHelpers.ts`, `drawComponents.ts`, `openInDevTools.ts`                             | Display layouts: finding an app's forms, drawing them with example data, and opening one in the Developer tools             |
 | `renderHealth.ts`, `unshownData.ts`, `upgradePreview.ts`, `upgradeScan.ts`, `versionStatus.ts`  | Render health, unshown data, the upgrade comparison against an app's installed package version, and version status          |
 | `textKeysNotice.ts`                                                                             | The Resource usage page's notice when an app runs a later app-frontend than the vendored text key list                      |
+| `localCopies.ts`                                                                                | The Local copies page: each app's copies of package texts with the package's value, and its resource files without them     |
 | `fakeIndexedDb.ts`                                                                              | Test helper giving a test a fresh IndexedDB                                                                                 |
 
 Tests sit next to the code as `<name>.test.ts` (and `apiHelpers.spec.ts`), with some covering a page as a whole (`*Page.test.ts`).

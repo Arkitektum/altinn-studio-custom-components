@@ -59,6 +59,7 @@ import { getDevToolsWorkspaceForDisplayLayout } from "./openInDevTools.ts";
 import { getPackageVersionClasses } from "./versionStatus.ts";
 import { languages } from "../languages.ts";
 import { renderDataAge } from "./dataAge.ts";
+import { renderLocalCopiesPage } from "./localCopies.ts";
 import { renderOverviewPage } from "./overview.ts";
 import { renderRenderHealthPage } from "./renderHealth.ts";
 import { renderTextKeysVersionNotice } from "./textKeysNotice.ts";
@@ -1199,6 +1200,7 @@ export function renderAdminSidebar() {
         ["data-model-bindings", "link"],
         ["subform-data-models", "database"],
         ["package-versions", "package"],
+        ["local-copies", "trash"],
         ["display-layouts", "layout"],
         ["render-health", "health"],
         ["unshown-data", "hidden"],
@@ -1310,6 +1312,14 @@ export async function openStatisticsPage(pageId: StatisticsPageId, { params }: {
             break;
         case "package-versions":
             renderPackageVersionsPage(mainElement);
+            break;
+        case "local-copies":
+            openPageId = "local-copies";
+            drawOpenPageAgain = () => {
+                mainElement.innerHTML = "";
+                renderLocalCopiesPage(mainElement);
+            };
+            renderLocalCopiesPage(mainElement);
             break;
         case "display-layouts":
             await openDisplayLayoutsPage(mainElement, params ? getDisplayLayoutsOptions(params) : undefined);

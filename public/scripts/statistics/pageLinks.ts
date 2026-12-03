@@ -9,6 +9,7 @@ export type StatisticsPageId =
     | "data-model-bindings"
     | "subform-data-models"
     | "package-versions"
+    | "local-copies"
     | "display-layouts"
     | "render-health"
     | "unshown-data"
@@ -23,6 +24,7 @@ export const PAGE_LABELS: Record<StatisticsPageId, string> = {
     "data-model-bindings": "Data model bindings",
     "subform-data-models": "Subform data models",
     "package-versions": "Package versions",
+    "local-copies": "Local copies",
     "display-layouts": "Display layouts",
     "render-health": "Render health",
     "unshown-data": "Unshown data",
@@ -78,6 +80,7 @@ export const pageFilters: Record<StatisticsPageId, Record<string, { global: keyo
         agreeing: { global: "subformModelShowAgreeing", defaultValue: false }
     },
     "package-versions": {},
+    "local-copies": {},
     "display-layouts": {},
     "render-health": {},
     "unshown-data": {},

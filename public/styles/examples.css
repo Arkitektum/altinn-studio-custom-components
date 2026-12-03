@@ -1369,6 +1369,29 @@ svg.icon {
                 font-size: 14px;
                 max-width: 80ch;
             }
+            /* What a page is for, above what it lists. */
+            & .page-intro {
+                margin: 0 0 16px;
+                font-size: 14px;
+                color: var(--color-text-white-muted);
+                max-width: 80ch;
+            }
+            /* The local copies page: what a download took out, under its button, and the ids behind each count. */
+            & .local-copies {
+                & ul {
+                    margin: 4px 0 0;
+                    padding-left: 16px;
+                    font-size: 13px;
+                }
+                & .local-copies-result {
+                    margin: 4px 0 0;
+                    font-size: 13px;
+                    max-width: 48ch;
+                    &:empty {
+                        display: none;
+                    }
+                }
+            }
             /* Filters sit side by side, aligned on their controls, and wrap onto a new row when the column is full. */
             & .filter-container {
                 display: inline-block;
