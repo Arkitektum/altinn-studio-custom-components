@@ -2,6 +2,9 @@ import type { ApiValue, Layout, LayoutComponent } from "./types.ts";
 // Dependencies
 import { getDataForComponent, getDefaultTextResources } from "@arkitektum/altinn-studio-custom-components-utils";
 
+// Data
+import appFrontendTextKeys from "../../src/data/altinn/app-frontend-text-keys.json";
+
 // Classes
 import ValidationMessages from "../../src/classes/system-classes/ValidationMessages.ts";
 
@@ -22,16 +25,31 @@ const ALTINN_RESOURCE_BINDINGS = [
     "resource.attachmentList.title"
 ];
 
+// The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
+const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);
+
 /**
  * Whether a binding on one of Altinn's own components names a text resource rather than being the text itself.
- * app-frontend shows a binding it finds no text resource for as it is, so "Signer" or "Prøv igjen" is literal text. A
- * text resource id has no whitespace and is made of parts joined by dots, like "resource.fakturamottaker.title".
+ * app-frontend shows a binding it finds no text resource for as it is, so "Signer", "Prøv igjen" or a URL is literal
+ * text. A text resource id is made of parts of letters, digits, "_" and "-", joined by dots, like
+ * "resource.fakturamottaker.title".
  *
  * @param {unknown} binding - The binding's value.
  * @returns {boolean}
  */
 export function isTextResourceId(binding: unknown): binding is string {
-    return typeof binding === "string" && binding.includes(".") && !/\s/.test(binding);
+    return typeof binding === "string" && /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/.test(binding);
+}
+
+/**
+ * Whether app-frontend has a text of its own for an id, such as "general.accessibility", so it needs no text in the
+ * app or the package. An app can still have its own text for the id, to replace app-frontend's.
+ *
+ * @param {string} id - The text resource id.
+ * @returns {boolean}
+ */
+export function isAppFrontendTextKey(id: string) {
+    return APP_FRONTEND_TEXT_KEYS.has(id);
 }
 
 /**
@@ -617,7 +635,7 @@ function getMissingResourceUsage(layouts: ApiValue, resource: ApiValue, appResou
 /**
  * The text resource ids Altinn's own components bind that neither the package nor any custom component accounts for.
  * Only bindings that are text resource ids count (see isTextResourceId), and the ids Altinn answers itself, such as
- * appName, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
+ * appName and app-frontend's own texts, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
  *
  * @param {Array<Object>} layouts - The layouts to read, one entry per layout.
  * @param {Array<{id: string}>} defaultTextResources - The package's text resources.
@@ -631,6 +649,7 @@ export function getMissingAltinnResourceBindings(layouts: ApiValue, defaultTextR
         (binding): binding is string =>
             isTextResourceId(binding) &&
             !ALTINN_RESOURCE_BINDINGS.includes(binding) &&
+            !isAppFrontendTextKey(binding) &&
             !customResourceBindings.has(binding) &&
             !packageIds.has(binding)
     );

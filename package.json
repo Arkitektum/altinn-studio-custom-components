@@ -26,6 +26,7 @@
         "copy-dist-resources": "copyfiles --flat src/data/resource.*.json src/data/resources.json dist",
         "generate-data-model-binding-keys": "node scripts/generate-data-model-binding-keys.mjs",
         "update-altinn-layout-schema": "node scripts/update-altinn-layout-schema.mjs",
+        "update-altinn-text-keys": "node scripts/update-altinn-text-keys.mjs",
         "generate-layout-schema": "node scripts/generate-layout-schema.mjs",
         "test": "jest",
         "build": "yarn symlinks && NODE_ENV=production webpack && yarn copy-dist-resources && yarn generate-data-model-binding-keys && yarn generate-layout-schema",

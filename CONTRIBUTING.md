@@ -46,15 +46,16 @@ This guide covers local setup, the development workflow, and the conventions for
 
 ## Everyday commands
 
-| Command                             | What it does                                                                        |
-| ----------------------------------- | ----------------------------------------------------------------------------------- |
-| `yarn start`                        | Start the webpack dev server with the development pages.                            |
-| `yarn test`                         | Run the Jest unit tests.                                                            |
-| `yarn lint`                         | Run ESLint over the repository.                                                     |
-| `yarn format` / `yarn format:check` | Format with Prettier, or only check the formatting.                                 |
-| `yarn typecheck`                    | Type-check with `tsc --noEmit`.                                                     |
-| `yarn build`                        | Produce the publishable bundle in `dist/`.                                          |
-| `yarn update-altinn-layout-schema`  | Refresh the copies of Altinn's layout and expression schemas in `src/data/altinn/`. |
+| Command                             | What it does                                                                                                                 |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `yarn start`                        | Start the webpack dev server with the development pages.                                                                     |
+| `yarn test`                         | Run the Jest unit tests.                                                                                                     |
+| `yarn lint`                         | Run ESLint over the repository.                                                                                              |
+| `yarn format` / `yarn format:check` | Format with Prettier, or only check the formatting.                                                                          |
+| `yarn typecheck`                    | Type-check with `tsc --noEmit`.                                                                                              |
+| `yarn build`                        | Produce the publishable bundle in `dist/`.                                                                                   |
+| `yarn update-altinn-layout-schema`  | Refresh the copies of Altinn's layout and expression schemas in `src/data/altinn/`.                                          |
+| `yarn update-altinn-text-keys`      | Refresh the list of app-frontend's own text keys in `src/data/altinn/`, read from the app-frontend version the script names. |
 
 Before opening a pull request, make sure `yarn lint`, `yarn format:check`, `yarn typecheck`, `yarn test` and `yarn build` all pass. CI runs the same checks.
 

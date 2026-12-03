@@ -1,4 +1,5 @@
 import * as validators from "./validators.ts";
+import appFrontendTextKeys from "../../src/data/altinn/app-frontend-text-keys.json";
 
 import type { ApiValue, Layout } from "./types.ts";
 
@@ -125,6 +126,17 @@ describe("isTextResourceId", () => {
     it("is true for ids made of parts joined by dots", () => {
         expect(validators.isTextResourceId("resource.fakturamottaker.title")).toBe(true);
         expect(validators.isTextResourceId("planuttalelse.title")).toBe(true);
+        expect(validators.isTextResourceId("resource.innspill.frist-1.text")).toBe(true);
+        expect(validators.isTextResourceId("general.accessibility_url")).toBe(true);
+    });
+    it("is false for a URL, which a footer link gives as its target", () => {
+        expect(validators.isTextResourceId("https://www.altinn.no/om-altinn/tilgjengelighet/")).toBe(false);
+        expect(validators.isTextResourceId("www.altinn.no/om")).toBe(false);
+    });
+    it("is false for dots that do not join two parts", () => {
+        expect(validators.isTextResourceId(".title")).toBe(false);
+        expect(validators.isTextResourceId("resource.")).toBe(false);
+        expect(validators.isTextResourceId("resource..title")).toBe(false);
     });
     it("is false for literal text, which app-frontend shows as it is", () => {
         expect(validators.isTextResourceId("Signer")).toBe(false);
@@ -135,6 +147,26 @@ describe("isTextResourceId", () => {
     it("is false for anything but a string", () => {
         expect(validators.isTextResourceId(["equals", 1, 1])).toBe(false);
         expect(validators.isTextResourceId(undefined)).toBe(false);
+    });
+});
+
+describe("isAppFrontendTextKey", () => {
+    it("is true for a key app-frontend has a text of its own for", () => {
+        expect(validators.isAppFrontendTextKey("general.accessibility")).toBe(true);
+        expect(validators.isAppFrontendTextKey("general.accessibility_url")).toBe(true);
+    });
+    it("is false for any other id", () => {
+        expect(validators.isAppFrontendTextKey("resource.fakturamottaker.title")).toBe(false);
+        expect(validators.isAppFrontendTextKey("general")).toBe(false);
+    });
+});
+
+describe("the vendored list of app-frontend's own text keys", () => {
+    it("is read from a pinned app-frontend release, and holds its keys once each, in order", () => {
+        expect(/\/app-frontend-react\/v\d+\.\d+\.\d+\//.test(appFrontendTextKeys.source)).toBe(true);
+        expect(appFrontendTextKeys.keys.length > 100).toBe(true);
+        expect(appFrontendTextKeys.keys).toEqual([...new Set(appFrontendTextKeys.keys)].sort());
+        expect(appFrontendTextKeys.keys.every((key: string) => validators.isTextResourceId(key))).toBe(true);
     });
 });
 
@@ -153,12 +185,14 @@ describe("getMissingAltinnResourceBindings", () => {
                 { id: "b1", type: "Button", textResourceBindings: { title: "Signer" } },
                 { id: "h1", type: "Header", textResourceBindings: { title: "appName" } },
                 { id: "s1", type: "SigningActions", textResourceBindings: { title: "signing.summary.title" } },
+                { id: "n1", type: "NavigationButtons", textResourceBindings: { next: "general.accessibility" } },
+                { id: "l1", type: "Link", textResourceBindings: { title: "resource.lenke.title", target: "https://www.altinn.no/om-altinn/" } },
                 { id: "p1", type: "Paragraph", textResourceBindings: { title: ["concat", "a", "b"] } },
                 { id: "r1", type: "RadioButtons", options: [{ label: "radio.ja", value: "true" }] }
             )
         ];
         const result = validators.getMissingAltinnResourceBindings(layouts, [{ id: "resource.in.package" }], new Set());
-        expect(result).toEqual(["resource.not.in.package", "radio.ja"]);
+        expect(result).toEqual(["resource.not.in.package", "resource.lenke.title", "radio.ja"]);
     });
 
     it("leaves out the ids a custom component binds, and does not read custom components", () => {
