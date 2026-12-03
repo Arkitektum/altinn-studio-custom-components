@@ -61,6 +61,7 @@ import { languages } from "../languages.ts";
 import { renderDataAge } from "./dataAge.ts";
 import { renderOverviewPage } from "./overview.ts";
 import { renderRenderHealthPage } from "./renderHealth.ts";
+import { renderTextKeysVersionNotice } from "./textKeysNotice.ts";
 import { renderUnshownDataPage } from "./unshownData.ts";
 import { renderUpgradeCheckPage } from "./upgradeScan.ts";
 import { storeWorkspace } from "../devTools/workspace.ts";
@@ -130,6 +131,10 @@ export function renderResourceUsagePage(containerElement: HTMLElement, { keepFil
     titleElement.textContent = "Resource usage";
 
     containerElement.appendChild(titleElement);
+    const textKeysNotice = renderTextKeysVersionNotice(globalThis.packageVersions);
+    if (textKeysNotice) {
+        containerElement.appendChild(textKeysNotice);
+    }
     containerElement.appendChild(renderUsageFilterForTextResourcesList(containerElement!, allTextResourceUsage));
     containerElement.appendChild(renderSelectApplicationFilterForTextResourcesList(containerElement!, allTextResourceUsage, applications));
     containerElement.appendChild(renderSelectFormFilterForTextResourcesList(containerElement!, allTextResourceUsage, applications));

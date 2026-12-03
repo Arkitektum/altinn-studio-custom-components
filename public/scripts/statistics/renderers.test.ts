@@ -389,6 +389,21 @@ describe("internal renderers functions", () => {
         expect(() => renderResourceUsagePage(el)).not.toThrow();
         expect(el.textContent).toContain("Resource usage");
     });
+    it("renderResourceUsagePage names the apps on a later app-frontend than the text key list, and only then", () => {
+        globalThis.packageVersions = [
+            { appOwner: "owner1", appName: "app1", packageVersions: { altinnAppFrontendJS: "99.0.0" } },
+            { appOwner: "owner1", appName: "app2", packageVersions: { altinnAppFrontendJS: "1.0.0" } }
+        ];
+        const el = document.createElement("div");
+        renderResourceUsagePage(el);
+        expect(el.querySelector(".page-notice")!.textContent).toContain("owner1/app1 (99.0.0)");
+        expect(el.querySelector(".page-notice")!.textContent).not.toContain("owner1/app2");
+
+        globalThis.packageVersions = [{ appOwner: "owner1", appName: "app2", packageVersions: { altinnAppFrontendJS: "1.0.0" } }];
+        const withoutNotice = document.createElement("div");
+        renderResourceUsagePage(withoutNotice);
+        expect(withoutNotice.querySelector(".page-notice")).toBeNull();
+    });
     it("renderPackageVersionsPage runs without error", () => {
         const el = document.createElement("div");
         expect(() => renderPackageVersionsPage(el)).not.toThrow();

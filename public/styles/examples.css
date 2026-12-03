@@ -1360,6 +1360,15 @@ svg.icon {
                     }
                 }
             }
+            /* Something on the page needs looking at outside it, such as a list to bring up to date. */
+            & .page-notice {
+                margin: 0 0 16px;
+                padding: 8px 12px;
+                border-left: 3px solid var(--color-warning-default);
+                background-color: var(--color-warning-muted);
+                font-size: 14px;
+                max-width: 80ch;
+            }
             /* Filters sit side by side, aligned on their controls, and wrap onto a new row when the column is full. */
             & .filter-container {
                 display: inline-block;
