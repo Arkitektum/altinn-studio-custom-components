@@ -130,4 +130,12 @@ describe("applyApiData", () => {
 
         expect(localStorage.length).toBe(0);
     });
+
+    it("lists the texts an app has on its own in the resource usage list", () => {
+        const apiData = apiDataWithComponent("first-v1", "custom-field-data");
+        apiData.multilingualAppResourceValues[0]!.resourceValues.push({ id: "planforslag.egen.tekst", values: { nb: "Egen" } });
+        applyApiData(apiData, "2026-12-04T10:00:00.000Z");
+        const local = globalThis.allTextResourceUsage.filter((entry: ApiValue) => entry.presence === "local");
+        expect(local.map((entry: ApiValue) => entry.resource.id)).toEqual(["appName", "planforslag.egen.tekst"]);
+    });
 });

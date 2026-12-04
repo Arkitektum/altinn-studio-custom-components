@@ -363,3 +363,38 @@ describe("filterComponentsByTextInput", () => {
         expect(filterComponentsByTextInput(components, "", "tag")).toHaveLength(components.length);
     });
 });
+
+describe("the texts apps have on their own", () => {
+    const shared = { resource: { id: "resource.pakke.saksaar", values: { nb: "Saksår", nn: "Saksår" } }, usage: [{}] };
+    const sharedTwin = { resource: { id: "resource.pakke.aar", values: { nb: "Saksår" } }, usage: [] };
+    const local = { resource: { id: "planforslag.saksaar", values: { nb: "Saksår" } }, usage: [{}], presence: "local" };
+    const otherLocal = { resource: { id: "varsel.saksaar", values: { nb: "Saksår" } }, usage: [{}], presence: "local" };
+    const ownLocal = { resource: { id: "planforslag.egen", values: { nb: "Egen tekst" } }, usage: [{}], presence: "local" };
+    const missingWithLocalValue = { resource: { id: "custom.saksaar", values: { nb: "Saksår" } }, usage: [{}], presence: "localValue" };
+    const resources = [shared, sharedTwin, local, otherLocal, ownLocal, missingWithLocalValue];
+    const ids = (list: ApiValue[]) => list.map((res: ApiValue) => res.resource.id);
+
+    it("count only the package's resources as their duplicates", () => {
+        expect(ids(getResourcesWithSameValue(resources, local))).toEqual(["resource.pakke.saksaar", "resource.pakke.aar"]);
+    });
+
+    it("are never counted as duplicates of anything else", () => {
+        expect(ids(getResourcesWithSameValue(resources, shared))).toEqual(["resource.pakke.aar", "custom.saksaar"]);
+    });
+
+    it("are listed on their own, and with a shared duplicate", () => {
+        expect(ids(filterResources(resources, "local"))).toEqual(["planforslag.saksaar", "varsel.saksaar", "planforslag.egen"]);
+        expect(ids(filterResources(resources, "local-with-shared-duplicate"))).toEqual(["planforslag.saksaar", "varsel.saksaar"]);
+    });
+
+    it("are left out of the checks of the package's resources", () => {
+        expect(ids(filterResources(resources, "used-once"))).toEqual(["resource.pakke.saksaar", "custom.saksaar"]);
+        expect(ids(filterResources(resources, "missing-nn-translations"))).toEqual(["resource.pakke.aar", "custom.saksaar"]);
+        expect(ids(filterResources(resources, "missing-nb-translations"))).toEqual([]);
+        expect(ids(filterResources(resources, "missing-en-translations"))).toEqual([
+            "resource.pakke.saksaar",
+            "resource.pakke.aar",
+            "custom.saksaar"
+        ]);
+    });
+});

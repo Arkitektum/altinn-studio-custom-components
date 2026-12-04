@@ -1,8 +1,10 @@
 import type { ApiData, ApiValue, DisplayLayoutEntry } from "../types.ts";
+import type { AppTextEntry } from "./appTextHelpers.ts";
 // Local functions
 import { fetchDefaultTextResources, getUpdatedApiData } from "./apiHelpers.ts";
 import { flattenAppLayouts, flattenFormLayouts, flattenTextSources } from "./displayLayoutHelpers.ts";
 import { getAppResourceValuesForLanguage, getResourcesForLanguage } from "../textResourceGetters.ts";
+import { getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
 import {
     getMissingAltinnResourceBindings,
     getMissingResourceBindings,
@@ -13,7 +15,6 @@ import {
 import { loadApiData, removeLegacyLocalStorage, saveApiData } from "./apiDataStore.ts";
 import { openPageFromLocation, redrawOpenPage, renderAdminSidebar, renderNoDataMessage, renderSynchronizeButton } from "./renderers.ts";
 import { addDataToGlobalThis } from "../localStorage.ts";
-import { getAppTextUsage } from "./appTextHelpers.ts";
 import { getComponentUsageTreeForAllLayouts } from "./componentUsageHelpers.ts";
 import { getDataModelBindingDriftForAllLayouts } from "./dataModelBindingHelpers.ts";
 import { getSubformDataModelDrift } from "./subformDataModelHelpers.ts";
@@ -103,10 +104,21 @@ export function getMissingResourceBindingsWithUsage(
     };
 }
 
+/**
+ * Every entry of the resource usage list: the package's text resources, the ones the layouts name that the package
+ * does not have, and the texts apps have on their own that nothing else in the list covers.
+ *
+ * @param {Array<Object>} displayLayouts - The layouts to read, one entry per layout.
+ * @param {Array<Object>} appResourceValues - Each app's own text resources.
+ * @param {Array<Object>} defaultTextResources - The package's text resources.
+ * @param {AppTextEntry[]} [appTextUsage] - The app texts, from getAppTextUsage.
+ * @returns {Array<Object>} The entries.
+ */
 export function getAllTextResourceUsage(
     displayLayouts: DisplayLayoutEntry[] | undefined,
     appResourceValues: ApiValue,
-    defaultTextResources: ApiValue
+    defaultTextResources: ApiValue,
+    appTextUsage: AppTextEntry[] = []
 ) {
     const textResourceUsage = getUsageForResources(displayLayouts, defaultTextResources, appResourceValues);
     const { missingResourcesUsage, missingResourcesWithLocalValueUsage } = getMissingResourceBindingsWithUsage(
@@ -114,7 +126,13 @@ export function getAllTextResourceUsage(
         appResourceValues,
         defaultTextResources
     );
-    return [...textResourceUsage, ...missingResourcesUsage, ...missingResourcesWithLocalValueUsage];
+    const localValueIds: Set<string> = new Set(missingResourcesWithLocalValueUsage.map((entry: ApiValue) => entry?.resource?.id));
+    return [
+        ...textResourceUsage,
+        ...missingResourcesUsage,
+        ...missingResourcesWithLocalValueUsage,
+        ...getLocalOnlyTextResourceUsage(appTextUsage, localValueIds)
+    ];
 }
 
 /**
@@ -145,8 +163,13 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
     // The form pages, the footer and the option lists only matter to the text resources: the other pages count custom
     // components, which they do not hold.
     const textResourceLayouts = [...flattenedLayouts, ...flattenFormLayouts(displayLayouts), ...flattenTextSources(displayLayouts)];
-    const allTextResourceUsage = getAllTextResourceUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
     const appTextUsage = getAppTextUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
+    const allTextResourceUsage = getAllTextResourceUsage(
+        textResourceLayouts,
+        multilingualAppResourceValues,
+        multilingualDefaultTextResources,
+        appTextUsage
+    );
     const componentUsage = getComponentUsageTreeForAllLayouts(flattenedLayouts);
     const dataModelBindingDrift = getDataModelBindingDriftForAllLayouts(flattenedLayouts);
     const subformDataModelDrift = getSubformDataModelDrift(subformDataModels);

@@ -199,6 +199,35 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
         });
 }
 
+/**
+ * The texts apps have that the package does not, as entries for the resource usage list, marked with the presence
+ * "local": one per id and value, with every app giving that value. An app that does not name the id is listed with no
+ * layouts, marked unused, or answered by Altinn when Altinn reads the id itself.
+ *
+ * @param {AppTextEntry[]} entries - The app texts, from getAppTextUsage.
+ * @param {Set<string>} listedIds - The ids the list has an entry for already, such as the missing ones with a local value.
+ * @returns {Array<Object>} The entries: { resource: { id, values }, usage, presence: "local" }.
+ */
+export function getLocalOnlyTextResourceUsage(entries: AppTextEntry[] | undefined, listedIds: Set<string>) {
+    return (entries ?? [])
+        .filter((entry) => !listedIds.has(entry.id))
+        .flatMap((entry) =>
+            entry.variants.map((variant, index) => ({
+                resource: { id: entry.id, values: variant.values },
+                usage: entry.apps
+                    .filter((app) => app.variant === index)
+                    .map((app) => ({
+                        appOwner: app.appOwner,
+                        appName: app.appName,
+                        layouts: app.layouts,
+                        ...(app.status === "unused" ? { unused: true } : {}),
+                        ...(app.status === "altinn" ? { answeredByAltinn: true } : {})
+                    })),
+                presence: "local"
+            }))
+        );
+}
+
 /** Whether several apps give an id the same value, which makes it a candidate for the package. */
 export function isSharedAppText(entry: AppTextEntry): boolean {
     return entry.variants.some((variant) => variant.apps.length > 1);

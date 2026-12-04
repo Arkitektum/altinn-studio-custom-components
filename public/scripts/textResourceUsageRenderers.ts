@@ -123,7 +123,7 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
 
     const appUsageSummaryTitleElement = document.createElement("span");
     appUsageSummaryTitleElement.classList.add("app-usage-summary-title");
-    appUsageSummaryTitleElement.innerHTML = appName;
+    appUsageSummaryTitleElement.textContent = appName;
 
     const appUsageSummaryCountElement = document.createElement("span");
     appUsageSummaryCountElement.classList.add("app-usage-summary-count");
@@ -135,6 +135,15 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
         overriddenIndicatorElement.title = "This app has its own text with this id in each of its languages";
         overriddenIndicatorElement.innerHTML = "Overridden";
         appUsageSummaryTitleElement.appendChild(overriddenIndicatorElement);
+    }
+    if (appUsage?.unused === true || appUsage?.answeredByAltinn === true) {
+        const unusedIndicatorElement = document.createElement("span");
+        unusedIndicatorElement.classList.add("indicator", "indicator-unused");
+        unusedIndicatorElement.title = appUsage.unused
+            ? "This app has the text, but nothing in it names the id"
+            : "Nothing in this app names the id, but Altinn reads it or has a text of its own for it";
+        unusedIndicatorElement.textContent = appUsage.unused ? "Unused" : "Answered by Altinn";
+        appUsageSummaryTitleElement.appendChild(unusedIndicatorElement);
     }
     if (appUsage?.sameValue === true) {
         const sameValueIndicatorElement = document.createElement("span");
@@ -169,7 +178,7 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
 function renderDuplicateResourcesListItem(duplicateResource: ApiValue) {
     const duplicateResourceElement = document.createElement("li");
     duplicateResourceElement.classList.add("duplicate-resource-item");
-    duplicateResourceElement.innerHTML = `${duplicateResource?.resource?.id}`;
+    duplicateResourceElement.textContent = `${duplicateResource?.resource?.id}`;
     return duplicateResourceElement;
 }
 
@@ -179,12 +188,12 @@ function renderDuplicateResourcesListItem(duplicateResource: ApiValue) {
  * @param {Array<Object>} duplicateResources - An array of duplicate resource objects to be rendered in the list.
  * @returns {HTMLDivElement} The container div element containing the rendered list of duplicate resources.
  */
-function renderDuplicateResourcesList(duplicateResources: ApiValue) {
+function renderDuplicateResourcesList(duplicateResources: ApiValue, title = "Resources with same value") {
     const duplicateResourcesContainerElement = document.createElement("div");
     duplicateResourcesContainerElement.classList.add("duplicate-resources-container");
 
     const duplicateResourcesTitleElement = document.createElement("h4");
-    duplicateResourcesTitleElement.innerHTML = "Resources with same value";
+    duplicateResourcesTitleElement.textContent = title;
     duplicateResourcesContainerElement.appendChild(duplicateResourcesTitleElement);
 
     const duplicateResourcesListElement = document.createElement("ul");
@@ -206,6 +215,8 @@ function getPresenceLabel(presence: ApiValue) {
             return "Missing";
         case "localValue":
             return "Local";
+        case "local":
+            return "Local only";
         default:
             return "";
     }
@@ -243,13 +254,16 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
 
     const resourceIdElement = document.createElement("div");
     resourceIdElement.classList.add("resource-id");
-    resourceIdElement.innerHTML = `${textResource?.resource?.id}`;
+    resourceIdElement.textContent = `${textResource?.resource?.id}`;
     resourceIdAndValueContainer.appendChild(resourceIdElement);
 
     if (textResource?.presence?.length > 0) {
         const presenceIndicatorElement = document.createElement("span");
         presenceIndicatorElement.classList.add("indicator", `indicator-${textResource.presence}`);
-        presenceIndicatorElement.innerHTML = getPresenceLabel(textResource.presence);
+        presenceIndicatorElement.textContent = getPresenceLabel(textResource.presence);
+        if (textResource.presence === "local") {
+            presenceIndicatorElement.title = "Apps have this text on their own, and the package does not have it";
+        }
         resourceIdElement.appendChild(presenceIndicatorElement);
     }
     if (textResource?.usage?.length === 0 && textResource?.resource?.usedByPackage === true) {
@@ -298,7 +312,7 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
 
             const valueElement = document.createElement("dd");
             valueElement.classList.add("resource-value");
-            valueElement.innerHTML = `${value}`;
+            valueElement.textContent = `${value}`;
             resourceValuesListElement.appendChild(valueElement);
         });
     }
@@ -345,7 +359,10 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
     }
 
     if (resourcesWithSameValue.length > 0) {
-        const duplicateResourcesContainerElement = renderDuplicateResourcesList(resourcesWithSameValue);
+        const duplicateResourcesContainerElement = renderDuplicateResourcesList(
+            resourcesWithSameValue,
+            textResource?.presence === "local" ? "Shared resources with the same value" : undefined
+        );
         usageDetailsElement.appendChild(duplicateResourcesContainerElement);
     }
 
@@ -439,6 +456,8 @@ export function renderUsageFilterForTextResourcesList(containerElement: HTMLElem
             { value: "deprecated", text: "Deprecated" },
             { value: "missing", text: "Missing" },
             { value: "missing-with-local-value", text: "Missing with local value" },
+            { value: "local", text: "Local only" },
+            { value: "local-with-shared-duplicate", text: "Local with same value as a shared resource" },
             ...["nb", "nn", "en"].map((code) => ({
                 value: `missing-${code}-translations`,
                 text: `Missing translation for ${getLanguageNameFromCode(code)}`

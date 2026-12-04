@@ -15,10 +15,14 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *   - "missing-nn-translations": Returns resources missing Norwegian Nynorsk translations.
  *   - "missing-en-translations": Returns resources missing English translations.
  *   - "deprecated": Returns resources that are deprecated.
+ *   - "local": Returns the texts apps have that the package does not.
+ *   - "local-with-shared-duplicate": Returns those of them with the same value as one of the package's resources.
  *   - "all": Returns all resources (default).
  * @returns {Array<Object>} The filtered array of resources.
  */
 export function filterResources(resources: ApiValue, filterValue: string) {
+    // A text an app has on its own is not the package's, so the checks of the package's resources leave it out.
+    const isPackageCheck = (res: ApiValue) => res?.presence !== "local";
     switch (filterValue) {
         case "unused":
             return resources.filter(
@@ -29,7 +33,9 @@ export function filterResources(resources: ApiValue, filterValue: string) {
         case "overridden-with-same-value":
             return resources.filter((res: ApiValue) => res?.overriddenWithSameValue === true);
         case "used-once":
-            return resources.filter((res: ApiValue) => res?.usage?.length === 1 && res?.missingFromDefaultTextResources !== true);
+            return resources.filter(
+                (res: ApiValue) => res?.usage?.length === 1 && res?.missingFromDefaultTextResources !== true && isPackageCheck(res)
+            );
         case "with-duplicates":
             return resources.filter(
                 (res: ApiValue) => getResourcesWithSameValue(resources, res).length > 0 && res?.missingFromDefaultTextResources !== true
@@ -40,12 +46,16 @@ export function filterResources(resources: ApiValue, filterValue: string) {
             return resources.filter((res: ApiValue) => res?.presence === "missing");
         case "missing-with-local-value":
             return resources.filter((res: ApiValue) => res?.presence === "localValue");
+        case "local":
+            return resources.filter((res: ApiValue) => res?.presence === "local");
+        case "local-with-shared-duplicate":
+            return resources.filter((res: ApiValue) => res?.presence === "local" && getResourcesWithSameValue(resources, res).length > 0);
         case "missing-nb-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.nb);
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.nb && isPackageCheck(res));
         case "missing-nn-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.nn);
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.nn && isPackageCheck(res));
         case "missing-en-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.en);
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.en && isPackageCheck(res));
         case "all":
             return resources.filter((res: ApiValue) => res?.missingFromDefaultTextResources !== true);
         default:
@@ -129,6 +139,9 @@ export function filterTextResourcesByTextInput(resources: ApiValue, textFilter: 
  * as the specified resource, but a different `resource.id`, and are not marked as missing
  * from default text resources.
  *
+ * For a text an app has on its own (presence "local") these are the package's resources it could be replaced with,
+ * and an app's own text is never counted as a duplicate of anything else.
+ *
  * @param {Array<Object>} resources - The array of resource objects to search through.
  * @param {Object} resource - The resource object to compare against.
  * @returns {Array<Object>} An array of resources matching the criteria, or an empty array if none found.
@@ -140,7 +153,8 @@ export function getResourcesWithSameValue(resources: ApiValue, resource: ApiValu
                   resource?.resource?.values?.nb?.length > 0 &&
                   res?.resource?.values?.nb === resource?.resource?.values?.nb &&
                   res?.resource?.id !== resource?.resource?.id &&
-                  res?.missingFromDefaultTextResources !== true
+                  res?.missingFromDefaultTextResources !== true &&
+                  (resource?.presence === "local" ? !res?.presence : res?.presence !== "local")
               );
           })
         : [];

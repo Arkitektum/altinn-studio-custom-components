@@ -1,7 +1,13 @@
 import type { AppTextEntry } from "./appTextHelpers.ts";
 import type { FlattenedLayout } from "../types.ts";
 
-import { filterAppTextsBySelectedFilters, getAppTextUsage, hasPackageTextWithSameValue, isSharedAppText } from "./appTextHelpers.ts";
+import {
+    filterAppTextsBySelectedFilters,
+    getAppTextUsage,
+    getLocalOnlyTextResourceUsage,
+    hasPackageTextWithSameValue,
+    isSharedAppText
+} from "./appTextHelpers.ts";
 
 function layout(appName: string, layoutName: string, components: unknown[], extra: Partial<FlattenedLayout> = {}): FlattenedLayout {
     return { appOwner: "dibk", appName, layoutName, layout: { data: { layout: components } }, ...extra } as FlattenedLayout;
@@ -277,5 +283,47 @@ describe("filterAppTextsBySelectedFilters", () => {
         expect(ids()).toEqual(["ulik.tekst"]);
         globalThis.appTextsTextFilter = "c";
         expect(ids()).toEqual(["ulik.tekst"]);
+    });
+});
+
+describe("getLocalOnlyTextResourceUsage", () => {
+    const entries = getAppTextUsage(
+        [layout("a-v1", "skjema", [{ id: "i1", type: "Input", textResourceBindings: { title: "felles.tekst" } }])],
+        [
+            appTexts("a-v1", [
+                { id: "felles.tekst", values: { nb: "Felles" } },
+                { id: "appName", values: { nb: "A" } }
+            ]),
+            appTexts("b-v1", [
+                { id: "felles.tekst", values: { nb: "Felles" } },
+                { id: "allerede.listet", values: { nb: "X" } }
+            ]),
+            appTexts("c-v1", [{ id: "felles.tekst", values: { nb: "Annen" } }])
+        ],
+        packageTexts
+    );
+
+    it("makes one entry per id and value, with the apps giving that value, and leaves out the ids listed already", () => {
+        const result = getLocalOnlyTextResourceUsage(entries, new Set(["allerede.listet"]));
+        expect(
+            result.map((entry) => `${entry.resource.id}=${entry.resource.values.nb}:${entry.usage.map((usage) => usage.appName).join(",")}`)
+        ).toEqual(["appName=A:a-v1", "felles.tekst=Felles:a-v1,b-v1", "felles.tekst=Annen:c-v1"]);
+        expect(result.every((entry) => entry.presence === "local")).toBe(true);
+    });
+
+    it("keeps where each app names the id, and marks the apps that do not", () => {
+        const result = getLocalOnlyTextResourceUsage(entries, new Set());
+        const answered = result.find((entry) => entry.resource.id === "appName");
+        const felles = result.find((entry) => entry.resource.id === "felles.tekst");
+        expect(answered!.usage).toEqual([{ appOwner: "dibk", appName: "a-v1", layouts: [], answeredByAltinn: true }]);
+        expect(felles!.usage).toEqual([
+            {
+                appOwner: "dibk",
+                appName: "a-v1",
+                layouts: [{ layoutName: "skjema", componentsUsingResource: [expect.objectContaining({ id: "i1" })] }]
+            },
+            { appOwner: "dibk", appName: "b-v1", layouts: [], unused: true }
+        ]);
+        expect(getLocalOnlyTextResourceUsage(undefined, new Set())).toEqual([]);
     });
 });

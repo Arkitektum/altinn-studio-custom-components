@@ -413,3 +413,64 @@ describe("starting from the filter choices made before", () => {
         expect(filterTextResourcesBySelectedFilters(textResources).map((entry: ApiValue) => entry.resource.id)).toEqual(["unused.one"]);
     });
 });
+
+describe("a text an app has on its own", () => {
+    const shared = { resource: { id: "resource.pakke.saksaar", values: { nb: "Saksår" } }, usage: [] };
+    const local = {
+        resource: { id: "planforslag.saksaar", values: { nb: "Saksår" } },
+        usage: [
+            { appOwner: "dibk", appName: "a-v1", layouts: [{ layoutName: "skjema", componentsUsingResource: [{ id: "i1", type: "Input" }] }] },
+            { appOwner: "dibk", appName: "b-v1", layouts: [], unused: true },
+            { appOwner: "dibk", appName: "c-v1", layouts: [], answeredByAltinn: true }
+        ],
+        presence: "local"
+    };
+
+    it("is marked local only, with the shared resources it could be replaced with", () => {
+        const el = renderDefaultTextResourceListItem(local, [shared, local]);
+        expect(el.querySelector(".resource-id .indicator-local")!.textContent).toBe("Local only");
+        expect(el.querySelector(".duplicate-usage .usage-count")!.textContent).toBe("1");
+        expect(el.querySelector(".duplicate-resources-container h4")!.textContent).toBe("Shared resources with the same value");
+        expect(Array.from(el.querySelectorAll(".duplicate-resource-item")).map((item) => item.textContent)).toEqual(["resource.pakke.saksaar"]);
+    });
+
+    it("marks each app that does not name the id", () => {
+        const el = renderDefaultTextResourceListItem(local, [local]);
+        const markers = Array.from(el.querySelectorAll(".app-usage-details-list > details")).map((app) =>
+            Array.from(app.querySelectorAll(":scope > summary .indicator")).map((indicator) => indicator.textContent)
+        );
+        expect(markers).toEqual([[], ["Unused"], ["Answered by Altinn"]]);
+    });
+
+    it("shows an id, a value, an app name and a duplicate's id as text, never as markup", () => {
+        const el = renderDefaultTextResourceListItem(
+            {
+                resource: { id: "<i>id</i>", values: { nb: "<b>fet</b>" } },
+                usage: [{ appOwner: "<u>o</u>", appName: "a", layouts: [] }],
+                presence: "local"
+            },
+            [{ resource: { id: "<s>pakke</s>", values: { nb: "<b>fet</b>" } }, usage: [] }]
+        );
+        expect(el.querySelector("i, b, u, s")).toBeNull();
+        expect(el.querySelector(".duplicate-resource-item")!.textContent).toBe("<s>pakke</s>");
+        expect(el.querySelector(".resource-value")!.textContent).toBe("<b>fet</b>");
+    });
+
+    it("keeps the package's duplicates title for a package resource", () => {
+        const twin = { resource: { id: "resource.pakke.aar", values: { nb: "Saksår" } }, usage: [] };
+        const el = renderDefaultTextResourceListItem(shared, [shared, twin, local]);
+        expect(el.querySelector(".duplicate-resources-container h4")!.textContent).toBe("Resources with same value");
+    });
+
+    it("can be listed with the usage filter", () => {
+        const container = document.createElement("div");
+        const filter = renderUsageFilterForTextResourcesList(container, [shared, local]);
+        const select = filter.querySelector("select") as HTMLSelectElement;
+        select.value = "local-with-shared-duplicate";
+        select.dispatchEvent(new Event("change"));
+        expect(
+            Array.from(container.querySelectorAll("#default-text-resources-list .resource-id")).map((node) => node.firstChild!.textContent)
+        ).toEqual(["planforslag.saksaar"]);
+        globalThis.selectedFilter = "all";
+    });
+});
