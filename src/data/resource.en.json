@@ -10,6 +10,10 @@
             "value": "Facility type"
         },
         {
+            "id": "resource.annet.title",
+            "value": "Other"
+        },
+        {
             "id": "resource.ansvarligForetak.title",
             "value": "Responsible enterprise"
         },
@@ -96,6 +100,10 @@
         {
             "id": "resource.arbeidstilsynetsSaksnummer.title",
             "value": "The Norwegian Labour Inspection Authority case number"
+        },
+        {
+            "id": "resource.arealplanId.title",
+            "value": "Area plan ID"
         },
         {
             "id": "resource.avdekketArbeider.title",
@@ -414,6 +422,14 @@
             "value": "Plan proponent"
         },
         {
+            "id": "resource.ftbId.title",
+            "value": "FtbID"
+        },
+        {
+            "id": "resource.ftId.title",
+            "value": "FtID"
+        },
+        {
             "id": "resource.ftpbReferanseId.title",
             "value": "Submission reference"
         },
@@ -622,6 +638,10 @@
             "value": "Ground requirements"
         },
         {
+            "id": "resource.lovreferanse.title",
+            "value": "Legal reference"
+        },
+        {
             "id": "resource.merknaderNabovarsel.header",
             "value": "Do you have comments on the neighbour notification?"
         },
@@ -666,6 +686,10 @@
             "value": "Name"
         },
         {
+            "id": "resource.navnPaaPlanen.title",
+            "value": "Name of the plan"
+        },
+        {
             "id": "resource.nummer.short",
             "value": "No."
         },
@@ -682,6 +706,14 @@
             "value": "+"
         },
         {
+            "id": "resource.oppsummering.title",
+            "value": "Summary"
+        },
+        {
+            "id": "resource.organisasjon.title",
+            "value": "Organisation"
+        },
+        {
             "id": "resource.organisasjonsnummer.title",
             "value": "Organisation number"
         },
@@ -694,8 +726,20 @@
             "value": "Surface water"
         },
         {
+            "id": "resource.partstype.title",
+            "value": "Type of party"
+        },
+        {
+            "id": "resource.planbeskrivelse.title",
+            "value": "Plan description"
+        },
+        {
             "id": "resource.planbestemmelse.title",
             "value": "Plan provision"
+        },
+        {
+            "id": "resource.planbestemmelser.title",
+            "value": "Plan provisions"
         },
         {
             "id": "resource.planenGjelder.title",
@@ -742,8 +786,16 @@
             "value": "Degree of utilisation according to the applicable plan"
         },
         {
+            "id": "resource.planforslag.description",
+            "value": "The planning area covers the area shown in the map excerpt (see attachment)."
+        },
+        {
             "id": "resource.planId.title",
             "value": "Plan ID"
+        },
+        {
+            "id": "resource.plankart.title",
+            "value": "Plan map"
         },
         {
             "id": "resource.plankonsulent.title",
@@ -764,6 +816,26 @@
         {
             "id": "resource.plantype.title",
             "value": "Plan type"
+        },
+        {
+            "id": "resource.planvarsel.title",
+            "value": "Plan notice"
+        },
+        {
+            "id": "resource.privatpersjon.title",
+            "value": "Private person"
+        },
+        {
+            "id": "resource.prosjekt.title",
+            "value": "Project"
+        },
+        {
+            "id": "resource.prosjektnavn.title",
+            "value": "Project name"
+        },
+        {
+            "id": "resource.prosjektnummer.title",
+            "value": "Project number"
         },
         {
             "id": "resource.prosjektnummer.title",
@@ -970,6 +1042,10 @@
             "value": "Application for outline permission"
         },
         {
+            "id": "resource.rapporter.title",
+            "value": "Reports"
+        },
+        {
             "id": "resource.redegjoerelse.title",
             "value": "Statement"
         },
@@ -1024,6 +1100,10 @@
         {
             "id": "resource.samsvarUTFTekst.title",
             "value": "The responsible contractor confirms that the execution complies with the production documentation."
+        },
+        {
+            "id": "resource.signer.title",
+            "value": "Sign"
         },
         {
             "id": "resource.sikkerhetsnivaa.bekreftelseInnen.title",
@@ -1100,6 +1180,10 @@
         {
             "id": "resource.stedfesting.title",
             "value": "Georeferencing"
+        },
+        {
+            "id": "resource.telefon.title",
+            "value": "Phone"
         },
         {
             "id": "resource.telefonnummer.title",
@@ -1248,6 +1332,14 @@
         {
             "id": "resource.verdi.title",
             "value": "Value"
+        },
+        {
+            "id": "resource.versjon.title",
+            "value": "Version"
+        },
+        {
+            "id": "resource.versjonsnummer.title",
+            "value": "Version number"
         },
         {
             "id": "resource.vertikalnivaa.title",

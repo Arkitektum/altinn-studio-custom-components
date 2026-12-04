@@ -140,7 +140,7 @@ export default class CustomDispensasjon extends CustomComponent {
                 title: props?.resourceBindings?.dispensasjonsreferanse?.title || "resource.dispensasjonsreferanse.title"
             },
             metadataFtbId: {
-                title: props?.resourceBindings?.metadataFtbId?.title || "resource.metadata.ftbId.title"
+                title: props?.resourceBindings?.metadataFtbId?.title || "resource.ftId.title"
             },
             kommunensSaksnummer: {
                 title: props?.resourceBindings?.kommunensSaksnummer?.title || "resource.kommunensSaksnummer.title"

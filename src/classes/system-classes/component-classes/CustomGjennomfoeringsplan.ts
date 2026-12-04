@@ -101,10 +101,10 @@ export default class CustomGjennomfoeringsplan extends CustomComponent {
                 title: "resource.kommunensSaksnummer.title"
             },
             metadataProsjektnavn: {
-                title: "resource.metadata.prosjekt.title"
+                title: "resource.prosjekt.title"
             },
             metadataFtbId: {
-                title: "resource.metadata.ftbId.title"
+                title: "resource.ftId.title"
             },
             tiltaksklasse: {
                 title: props?.resourceBindings?.tiltaksklasse?.title || "resource.tiltaksklasse.title",

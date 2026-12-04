@@ -16,6 +16,14 @@
         }
     },
     {
+        "id": "resource.annet.title",
+        "values": {
+            "nb": "Annet",
+            "nn": "Annet",
+            "en": "Other"
+        }
+    },
+    {
         "id": "resource.ansvarligForetak.title",
         "values": {
             "nb": "Ansvarlig foretak",
@@ -189,6 +197,14 @@
             "nb": "Arbeidstilsynets saksnummer",
             "nn": "Arbeidstilsynet sitt saksnummer",
             "en": "The Norwegian Labour Inspection Authority case number"
+        }
+    },
+    {
+        "id": "resource.arealplanId.title",
+        "values": {
+            "nb": "Arealplan-ID",
+            "nn": "Arealplan-ID",
+            "en": "Area plan ID"
         }
     },
     {
@@ -825,6 +841,22 @@
         }
     },
     {
+        "id": "resource.ftbId.title",
+        "values": {
+            "nb": "FtbID",
+            "nn": "FtbID",
+            "en": "FtbID"
+        }
+    },
+    {
+        "id": "resource.ftId.title",
+        "values": {
+            "nb": "FtID",
+            "nn": "FtID",
+            "en": "FtID"
+        }
+    },
+    {
         "id": "resource.ftpbReferanseId.title",
         "values": {
             "nb": "Innsendingens referanse",
@@ -1241,6 +1273,14 @@
         }
     },
     {
+        "id": "resource.lovreferanse.title",
+        "values": {
+            "nb": "Lovreferanse",
+            "nn": "Lovreferanse",
+            "en": "Legal reference"
+        }
+    },
+    {
         "id": "resource.merknaderNabovarsel.header",
         "values": {
             "nb": "Har du merknader til nabovarselet?",
@@ -1262,7 +1302,8 @@
             "nb": "FtID",
             "nn": "FtID",
             "en": "FtID"
-        }
+        },
+        "replacedWithId": "resource.ftId.title"
     },
     {
         "id": "resource.metadata.prosjekt.title",
@@ -1270,7 +1311,8 @@
             "nb": "Prosjekt",
             "nn": "Prosjekt",
             "en": "Project"
-        }
+        },
+        "replacedWithId": "resource.prosjekt.title"
     },
     {
         "id": "resource.metadata.prosjektnavn",
@@ -1278,7 +1320,8 @@
             "nb": "Prosjektnavn",
             "nn": "Prosjektnamn",
             "en": "Project name"
-        }
+        },
+        "replacedWithId": "resource.prosjektnavn.title"
     },
     {
         "id": "resource.midlertidigBrukstillatelse.title",
@@ -1329,6 +1372,14 @@
         }
     },
     {
+        "id": "resource.navnPaaPlanen.title",
+        "values": {
+            "nb": "Navn på planen",
+            "nn": "Namn på planen",
+            "en": "Name of the plan"
+        }
+    },
+    {
         "id": "resource.nummer.short",
         "values": {
             "nb": "Nr.",
@@ -1361,6 +1412,22 @@
         }
     },
     {
+        "id": "resource.oppsummering.title",
+        "values": {
+            "nb": "Oppsummering",
+            "nn": "Oppsummering",
+            "en": "Summary"
+        }
+    },
+    {
+        "id": "resource.organisasjon.title",
+        "values": {
+            "nb": "Organisasjon",
+            "nn": "Organisasjon",
+            "en": "Organisation"
+        }
+    },
+    {
         "id": "resource.organisasjonsnummer.title",
         "values": {
             "nb": "Organisasjonsnummer",
@@ -1385,11 +1452,35 @@
         }
     },
     {
+        "id": "resource.partstype.title",
+        "values": {
+            "nb": "Partstype",
+            "nn": "Partstype",
+            "en": "Type of party"
+        }
+    },
+    {
+        "id": "resource.planbeskrivelse.title",
+        "values": {
+            "nb": "Planbeskrivelse",
+            "nn": "Planbeskrivelse",
+            "en": "Plan description"
+        }
+    },
+    {
         "id": "resource.planbestemmelse.title",
         "values": {
             "nb": "Planbestemmelse",
             "nn": "Planføresegn",
             "en": "Plan provision"
+        }
+    },
+    {
+        "id": "resource.planbestemmelser.title",
+        "values": {
+            "nb": "Planbestemmelser",
+            "nn": "Planføresegner",
+            "en": "Plan provisions"
         }
     },
     {
@@ -1481,11 +1572,27 @@
         }
     },
     {
+        "id": "resource.planforslag.description",
+        "values": {
+            "nb": "Planområdet omfatter området vist på kartutsnittet (se vedlegg).",
+            "nn": "Planområdet omfattar området vist på kartutsnittet (sjå vedlegg).",
+            "en": "The planning area covers the area shown in the map excerpt (see attachment)."
+        }
+    },
+    {
         "id": "resource.planId.title",
         "values": {
             "nb": "Plan-ID",
             "nn": "Plan-ID",
             "en": "Plan ID"
+        }
+    },
+    {
+        "id": "resource.plankart.title",
+        "values": {
+            "nb": "Plankart",
+            "nn": "Plankart",
+            "en": "Plan map"
         }
     },
     {
@@ -1526,6 +1633,46 @@
             "nb": "Plantype",
             "nn": "Plantype",
             "en": "Plan type"
+        }
+    },
+    {
+        "id": "resource.planvarsel.title",
+        "values": {
+            "nb": "Planvarsel",
+            "nn": "Planvarsel",
+            "en": "Plan notice"
+        }
+    },
+    {
+        "id": "resource.privatpersjon.title",
+        "values": {
+            "nb": "Privatperson",
+            "nn": "Privatperson",
+            "en": "Private person"
+        }
+    },
+    {
+        "id": "resource.prosjekt.title",
+        "values": {
+            "nb": "Prosjekt",
+            "nn": "Prosjekt",
+            "en": "Project"
+        }
+    },
+    {
+        "id": "resource.prosjektnavn.title",
+        "values": {
+            "nb": "Prosjektnavn",
+            "nn": "Prosjektnamn",
+            "en": "Project name"
+        }
+    },
+    {
+        "id": "resource.prosjektnummer.title",
+        "values": {
+            "nb": "Prosjektnummer",
+            "nn": "Prosjektnummer",
+            "en": "Project number"
         }
     },
     {
@@ -1937,6 +2084,14 @@
         }
     },
     {
+        "id": "resource.rapporter.title",
+        "values": {
+            "nb": "Rapporter",
+            "nn": "Rapportar",
+            "en": "Reports"
+        }
+    },
+    {
         "id": "resource.redegjoerelse.title",
         "values": {
             "nb": "Redegjørelse",
@@ -2046,6 +2201,14 @@
             "nb": "Ansvarlig utførende bekrefter at utførelsen er i samsvar med produksjonsunderlaget.",
             "nn": "Ansvarleg utførande stadfestar at utføringa er i samsvar med produksjonsunderlaget.",
             "en": "The responsible contractor confirms that the execution complies with the production documentation."
+        }
+    },
+    {
+        "id": "resource.signer.title",
+        "values": {
+            "nb": "Signér",
+            "nn": "Signér",
+            "en": "Sign"
         }
     },
     {
@@ -2198,6 +2361,14 @@
             "nb": "Stedfesting",
             "nn": "Stadfesting",
             "en": "Georeferencing"
+        }
+    },
+    {
+        "id": "resource.telefon.title",
+        "values": {
+            "nb": "Telefon",
+            "nn": "Telefon",
+            "en": "Phone"
         }
     },
     {
@@ -2494,6 +2665,22 @@
             "nb": "Verdi",
             "nn": "Verdi",
             "en": "Value"
+        }
+    },
+    {
+        "id": "resource.versjon.title",
+        "values": {
+            "nb": "Versjon",
+            "nn": "Versjon",
+            "en": "Version"
+        }
+    },
+    {
+        "id": "resource.versjonsnummer.title",
+        "values": {
+            "nb": "Versjonsnummer",
+            "nn": "Versjonsnummer",
+            "en": "Version number"
         }
     },
     {

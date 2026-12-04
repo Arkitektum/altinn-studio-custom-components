@@ -95,7 +95,7 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
                 title: props?.resourceBindings?.naboGjenboerEiendom?.title || "resource.naboGjenboer.title"
             },
             metadataProsjektnavn: {
-                title: props?.resourceBindings?.metadataProsjektnavn?.title || "resource.metadata.prosjekt.title"
+                title: props?.resourceBindings?.metadataProsjektnavn?.title || "resource.prosjekt.title"
             },
             eiendomByggested: {
                 title: props?.resourceBindings?.eiendomByggested?.title || "resource.eiendomByggested.eiendom.title"

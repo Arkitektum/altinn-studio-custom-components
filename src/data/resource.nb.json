@@ -10,6 +10,10 @@
             "value": "Anleggstype"
         },
         {
+            "id": "resource.annet.title",
+            "value": "Annet"
+        },
+        {
             "id": "resource.ansvarligForetak.title",
             "value": "Ansvarlig foretak"
         },
@@ -96,6 +100,10 @@
         {
             "id": "resource.arbeidstilsynetsSaksnummer.title",
             "value": "Arbeidstilsynets saksnummer"
+        },
+        {
+            "id": "resource.arealplanId.title",
+            "value": "Arealplan-ID"
         },
         {
             "id": "resource.avdekketArbeider.title",
@@ -414,6 +422,14 @@
             "value": "Forslagsstiller"
         },
         {
+            "id": "resource.ftbId.title",
+            "value": "FtbID"
+        },
+        {
+            "id": "resource.ftId.title",
+            "value": "FtID"
+        },
+        {
             "id": "resource.ftpbReferanseId.title",
             "value": "Innsendingens referanse"
         },
@@ -622,6 +638,10 @@
             "value": "Krav til byggegrunn"
         },
         {
+            "id": "resource.lovreferanse.title",
+            "value": "Lovreferanse"
+        },
+        {
             "id": "resource.merknaderNabovarsel.header",
             "value": "Har du merknader til nabovarselet?"
         },
@@ -666,6 +686,10 @@
             "value": "Navn"
         },
         {
+            "id": "resource.navnPaaPlanen.title",
+            "value": "Navn på planen"
+        },
+        {
             "id": "resource.nummer.short",
             "value": "Nr."
         },
@@ -682,6 +706,14 @@
             "value": "+"
         },
         {
+            "id": "resource.oppsummering.title",
+            "value": "Oppsummering"
+        },
+        {
+            "id": "resource.organisasjon.title",
+            "value": "Organisasjon"
+        },
+        {
             "id": "resource.organisasjonsnummer.title",
             "value": "Organisasjonsnummer"
         },
@@ -694,8 +726,20 @@
             "value": "Overvann"
         },
         {
+            "id": "resource.partstype.title",
+            "value": "Partstype"
+        },
+        {
+            "id": "resource.planbeskrivelse.title",
+            "value": "Planbeskrivelse"
+        },
+        {
             "id": "resource.planbestemmelse.title",
             "value": "Planbestemmelse"
+        },
+        {
+            "id": "resource.planbestemmelser.title",
+            "value": "Planbestemmelser"
         },
         {
             "id": "resource.planenGjelder.title",
@@ -742,8 +786,16 @@
             "value": "Grad av utnytting i henhold til gjeldende plan"
         },
         {
+            "id": "resource.planforslag.description",
+            "value": "Planområdet omfatter området vist på kartutsnittet (se vedlegg)."
+        },
+        {
             "id": "resource.planId.title",
             "value": "Plan-ID"
+        },
+        {
+            "id": "resource.plankart.title",
+            "value": "Plankart"
         },
         {
             "id": "resource.plankonsulent.title",
@@ -764,6 +816,26 @@
         {
             "id": "resource.plantype.title",
             "value": "Plantype"
+        },
+        {
+            "id": "resource.planvarsel.title",
+            "value": "Planvarsel"
+        },
+        {
+            "id": "resource.privatpersjon.title",
+            "value": "Privatperson"
+        },
+        {
+            "id": "resource.prosjekt.title",
+            "value": "Prosjekt"
+        },
+        {
+            "id": "resource.prosjektnavn.title",
+            "value": "Prosjektnavn"
+        },
+        {
+            "id": "resource.prosjektnummer.title",
+            "value": "Prosjektnummer"
         },
         {
             "id": "resource.prosjektnummer.title",
@@ -970,6 +1042,10 @@
             "value": "Rammesøknad"
         },
         {
+            "id": "resource.rapporter.title",
+            "value": "Rapporter"
+        },
+        {
             "id": "resource.redegjoerelse.title",
             "value": "Redegjørelse"
         },
@@ -1024,6 +1100,10 @@
         {
             "id": "resource.samsvarUTFTekst.title",
             "value": "Ansvarlig utførende bekrefter at utførelsen er i samsvar med produksjonsunderlaget."
+        },
+        {
+            "id": "resource.signer.title",
+            "value": "Signér"
         },
         {
             "id": "resource.sikkerhetsnivaa.bekreftelseInnen.title",
@@ -1100,6 +1180,10 @@
         {
             "id": "resource.stedfesting.title",
             "value": "Stedfesting"
+        },
+        {
+            "id": "resource.telefon.title",
+            "value": "Telefon"
         },
         {
             "id": "resource.telefonnummer.title",
@@ -1248,6 +1332,14 @@
         {
             "id": "resource.verdi.title",
             "value": "Verdi"
+        },
+        {
+            "id": "resource.versjon.title",
+            "value": "Versjon"
+        },
+        {
+            "id": "resource.versjonsnummer.title",
+            "value": "Versjonsnummer"
         },
         {
             "id": "resource.vertikalnivaa.title",
