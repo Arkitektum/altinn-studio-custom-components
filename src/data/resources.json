@@ -1131,9 +1131,9 @@
     {
         "id": "resource.juridiskBindendeIllustrasjoner.title",
         "values": {
-            "nb": "Juridisk bindende illustrasjon",
-            "nn": "Juridisk bindande illustrasjon",
-            "en": "Legally binding illustration"
+            "nb": "Juridisk bindende illustrasjoner",
+            "nn": "Juridisk bindande illustrasjoner",
+            "en": "Legally binding illustrations"
         }
     },
     {
@@ -1161,11 +1161,11 @@
         }
     },
     {
-        "id": "resource.kommentarTilUttalelser.title",
+        "id": "resource.kommentarerTilUttalelser.title",
         "values": {
-            "nb": "Kommentar til uttalelser",
-            "nn": "Kommentar til uttalelser",
-            "en": "Comment on statements"
+            "nb": "Kommentarer til uttalelser",
+            "nn": "Kommentarar til uttalelser",
+            "en": "Comments on statements"
         }
     },
     {
@@ -2732,10 +2732,10 @@
         }
     },
     {
-        "id": "resource.utredningOgRapporter.title",
+        "id": "resource.utredningerOgRapporter.title",
         "values": {
-            "nb": "Utredning og rapporter",
-            "nn": "Utgreiing og rapportar",
+            "nb": "Utredninger og rapporter",
+            "nn": "Utgreiingar og rapportar",
             "en": "Studies and reports"
         }
     },

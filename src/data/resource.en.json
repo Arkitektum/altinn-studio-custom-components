@@ -567,7 +567,7 @@
         },
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
-            "value": "Legally binding illustration"
+            "value": "Legally binding illustrations"
         },
         {
             "id": "resource.kartutsnittAvPlanomraadet.title",
@@ -582,8 +582,8 @@
             "value": "Comment"
         },
         {
-            "id": "resource.kommentarTilUttalelser.title",
-            "value": "Comment on statements"
+            "id": "resource.kommentarerTilUttalelser.title",
+            "value": "Comments on statements"
         },
         {
             "id": "resource.kommune.title",
@@ -1366,7 +1366,7 @@
             "value": "We will carry out the work by"
         },
         {
-            "id": "resource.utredningOgRapporter.title",
+            "id": "resource.utredningerOgRapporter.title",
             "value": "Studies and reports"
         },
         {

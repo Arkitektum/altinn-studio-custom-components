@@ -567,7 +567,7 @@
         },
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
-            "value": "Juridisk bindende illustrasjon"
+            "value": "Juridisk bindende illustrasjoner"
         },
         {
             "id": "resource.kartutsnittAvPlanomraadet.title",
@@ -582,8 +582,8 @@
             "value": "Kommentar"
         },
         {
-            "id": "resource.kommentarTilUttalelser.title",
-            "value": "Kommentar til uttalelser"
+            "id": "resource.kommentarerTilUttalelser.title",
+            "value": "Kommentarer til uttalelser"
         },
         {
             "id": "resource.kommune.title",
@@ -1366,8 +1366,8 @@
             "value": "Vi vil utføre arbeidene innen"
         },
         {
-            "id": "resource.utredningOgRapporter.title",
-            "value": "Utredning og rapporter"
+            "id": "resource.utredningerOgRapporter.title",
+            "value": "Utredninger og rapporter"
         },
         {
             "id": "resource.vaarRef.title",
