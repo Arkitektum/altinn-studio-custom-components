@@ -60,6 +60,7 @@ declare global {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     var subformDataModels: any;
     var subformDataModelDrift: import("../public/scripts/statistics/subformDataModelHelpers.ts").SubformDataModelDrift[] | undefined;
+    var appTextUsage: import("../public/scripts/statistics/appTextHelpers.ts").AppTextEntry[] | undefined;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     var packageVersions: any;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -91,6 +92,10 @@ declare global {
     var subformModelSelectedApp: string | undefined;
     var subformModelPathFilter: string | undefined;
     var subformModelShowAgreeing: boolean | undefined;
+    var appTextsStatusFilter: string | undefined;
+    var appTextsSelectedApp: string | undefined;
+    var appTextsValueFilter: string | undefined;
+    var appTextsTextFilter: string | undefined;
 }
 
 export {};

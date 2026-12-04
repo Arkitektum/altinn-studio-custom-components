@@ -970,9 +970,10 @@ svg.icon {
                     font-size: 14px;
                     color: var(--color-text-white-muted);
                 }
-                /* Subform data models: the variants a subform's copies form, and the fields they disagree on. */
+                /* Subform data models: the variants a subform's copies form, and the fields they disagree on. App texts: the values apps give an id. */
                 & dl.subform-model-variants,
-                & dl.subform-model-unreadable {
+                & dl.subform-model-unreadable,
+                & dl.app-text-variants {
                     display: grid;
                     grid-template-columns: max-content 1fr;
                     gap: 2px 12px;
@@ -988,6 +989,22 @@ svg.icon {
                     }
                     & .selected-variant {
                         color: var(--color-info-default);
+                    }
+                    /* App texts: a value's languages, then the apps that give it and the package ids with the same text. */
+                    & dl.resource-values-list {
+                        display: grid;
+                        grid-template-columns: max-content 1fr;
+                        gap: 2px 8px;
+                        margin: 0;
+                        & dd {
+                            color: var(--color-text-white);
+                        }
+                    }
+                    & .app-text-variant-apps,
+                    & .app-text-package-ids {
+                        margin: 2px 0 6px;
+                        font-size: 13px;
+                        color: var(--color-text-white-muted);
                     }
                 }
                 & table.subform-model-differences {

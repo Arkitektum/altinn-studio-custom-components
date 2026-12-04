@@ -52,8 +52,10 @@ import {
     renderUsageFilterForTextResourcesList
 } from "../textResourceUsageRenderers.ts";
 import { getInstalledVersion, renderUpgradePreview } from "./upgradePreview.ts";
+import { renderAppTextFilters, renderAppTextList } from "./appTextRenderers.ts";
 import { setIconLabel, setStackedIconLabel } from "../icons.ts";
 import { drawLayoutComponents } from "./drawComponents.ts";
+import { filterAppTextsBySelectedFilters } from "./appTextHelpers.ts";
 import { getAppEntries } from "./displayLayoutHelpers.ts";
 import { getDevToolsWorkspaceForDisplayLayout } from "./openInDevTools.ts";
 import { getPackageVersionClasses } from "./versionStatus.ts";
@@ -200,6 +202,40 @@ export function renderSubformDataModelsPage(containerElement: HTMLElement, { kee
     containerElement.appendChild(titleElement);
     containerElement.append(...renderSubformDataModelFilters(containerElement, drift));
     containerElement.appendChild(renderSubformDataModelList(filterSubformDataModelDriftBySelectedFilters(drift)));
+}
+
+/**
+ * Renders the app texts page: the text ids apps have texts for that the package does not, and the ids an app names
+ * that neither it nor the package has a text for, with what each app gives and where it names them.
+ *
+ * Opened from the sidebar, every filter starts at its default. With `keepFilters` the filters keep the choices made before, which is how the page is drawn again after a synchronization. A choice that is no longer offered falls back to its default.
+ *
+ * @param {HTMLElement} containerElement - The element the page is drawn in.
+ * @param {Object} [options]
+ * @param {boolean} [options.keepFilters] - Keep the filter choices made before rather than resetting them.
+ */
+export function renderAppTextsPage(containerElement: HTMLElement, { keepFilters = false }: { keepFilters?: boolean } = {}) {
+    openPageId = "app-texts";
+    drawOpenPageAgain = () => {
+        containerElement.innerHTML = "";
+        renderAppTextsPage(containerElement, { keepFilters: true });
+    };
+    const entries = globalThis.appTextUsage;
+
+    if (!keepFilters) {
+        resetPageFilters("app-texts");
+    }
+
+    const titleElement = document.createElement("h2");
+    titleElement.textContent = "App texts";
+    containerElement.appendChild(titleElement);
+    const introElement = document.createElement("p");
+    introElement.classList.add("page-intro");
+    introElement.textContent =
+        "The text ids apps have texts for that the package does not, and the ids an app names that neither it nor the package has a text for. An id counts as named when a component, the footer or an option list binds it, or a text expression reads it.";
+    containerElement.appendChild(introElement);
+    containerElement.append(...renderAppTextFilters(containerElement, entries));
+    containerElement.appendChild(renderAppTextList(filterAppTextsBySelectedFilters(entries), entries?.length ?? 0));
 }
 
 /**
@@ -1196,6 +1232,7 @@ export function renderAdminSidebar() {
     sidebarList.appendChild(overviewItem);
     const pages: [StatisticsPageId, Parameters<typeof setIconLabel>[1]][] = [
         ["resource-usage", "book"],
+        ["app-texts", "text"],
         ["component-usage", "components"],
         ["data-model-bindings", "link"],
         ["subform-data-models", "database"],
@@ -1300,6 +1337,9 @@ export async function openStatisticsPage(pageId: StatisticsPageId, { params }: {
     switch (pageId) {
         case "resource-usage":
             renderResourceUsagePage(mainElement, options);
+            break;
+        case "app-texts":
+            renderAppTextsPage(mainElement, options);
             break;
         case "component-usage":
             renderComponentUsagePage(mainElement, options);

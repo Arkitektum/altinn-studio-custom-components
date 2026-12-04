@@ -1,10 +1,12 @@
 import type { ApiValue } from "../types.ts";
+import type { AppTextEntry } from "./appTextHelpers.ts";
 import type { StatisticsPageId } from "./pageLinks.ts";
 import type { SubformDataModelDrift } from "./subformDataModelHelpers.ts";
 
 import { PAGE_LABELS, STATISTICS_PATH } from "./pageLinks.ts";
 import { getLocalCopies } from "./localCopies.ts";
 import { getPackageVersionClasses } from "./versionStatus.ts";
+import { isSharedAppText } from "./appTextHelpers.ts";
 
 /** One line of the overview: a page, and what it holds or does. */
 export interface OverviewLine {
@@ -16,6 +18,7 @@ export interface OverviewLine {
 /** The data the overview counts, as the pages read it from globalThis. */
 export interface OverviewData {
     allTextResourceUsage?: ApiValue[];
+    appTextUsage?: AppTextEntry[];
     componentUsage?: { tagName: string; usages: { appOwner?: string; appName?: string }[] }[];
     dataModelBindingDrift?: { usages: unknown[] }[];
     subformDataModelDrift?: SubformDataModelDrift[];
@@ -41,6 +44,9 @@ export function getOverviewLines(data: OverviewData): OverviewLine[] {
     const missingResourceCount = textResources.filter((entry) => entry.presence === "missing").length;
     const localValueResourceCount = textResources.filter((entry) => entry.presence === "localValue").length;
 
+    const appTexts = data.appTextUsage ?? [];
+    const withStatus = (status: string) => appTexts.filter((entry) => entry.apps.some((app) => app.status === status)).length;
+
     const components = data.componentUsage ?? [];
     const usedComponents = components.filter((component) => component.usages.length > 0);
     const appsUsingComponents = new Set(components.flatMap((component) => component.usages.map((usage) => `${usage.appOwner}/${usage.appName}`)));
@@ -65,6 +71,11 @@ export function getOverviewLines(data: OverviewData): OverviewLine[] {
             pageId: "resource-usage",
             label: PAGE_LABELS["resource-usage"],
             summary: `${plural(defaultResourceCount, "text resource", "text resources")}, ${missingResourceCount} missing, ${localValueResourceCount} missing with local value`
+        },
+        {
+            pageId: "app-texts",
+            label: PAGE_LABELS["app-texts"],
+            summary: `${plural(appTexts.length, "text id", "text ids")} not in the package, ${withStatus("unused")} unused, ${withStatus("missing")} missing, ${appTexts.filter(isSharedAppText).length} with the same value in several apps`
         },
         {
             pageId: "component-usage",

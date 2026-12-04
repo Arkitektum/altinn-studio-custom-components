@@ -5,6 +5,7 @@
 
 export type StatisticsPageId =
     | "resource-usage"
+    | "app-texts"
     | "component-usage"
     | "data-model-bindings"
     | "subform-data-models"
@@ -20,6 +21,7 @@ type FilterValue = string | boolean;
 /** Each page's name, as the sidebar, the overview and the browser's tab call it. */
 export const PAGE_LABELS: Record<StatisticsPageId, string> = {
     "resource-usage": "Resource usage",
+    "app-texts": "App texts",
     "component-usage": "Component usage",
     "data-model-bindings": "Data model bindings",
     "subform-data-models": "Subform data models",
@@ -57,6 +59,12 @@ export const pageFilters: Record<StatisticsPageId, Record<string, { global: keyo
         form: { global: "selectedForm", defaultValue: "" },
         text: { global: "textFilter", defaultValue: "" },
         match: { global: "matchBy", defaultValue: "id" }
+    },
+    "app-texts": {
+        status: { global: "appTextsStatusFilter", defaultValue: "" },
+        app: { global: "appTextsSelectedApp", defaultValue: "" },
+        value: { global: "appTextsValueFilter", defaultValue: "" },
+        text: { global: "appTextsTextFilter", defaultValue: "" }
     },
     "component-usage": {
         usage: { global: "componentUsageFilter", defaultValue: "all" },

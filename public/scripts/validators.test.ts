@@ -192,6 +192,40 @@ describe("isAppFrontendTextKey", () => {
     });
 });
 
+describe("isAltinnAnsweredTextId", () => {
+    it("is true for an id Altinn reads without a binding, and for app-frontend's own keys", () => {
+        expect(validators.isAltinnAnsweredTextId("appName")).toBe(true);
+        expect(validators.isAltinnAnsweredTextId("signing.summary.title")).toBe(true);
+        expect(validators.isAltinnAnsweredTextId("general.accessibility")).toBe(true);
+    });
+    it("is false for any other id", () => {
+        expect(validators.isAltinnAnsweredTextId("resource.fakturamottaker.title")).toBe(false);
+    });
+});
+
+describe("getComponentTextIds", () => {
+    it("reads a custom component's resource bindings and its text expressions", () => {
+        const ids = validators.getComponentTextIds({
+            id: "c1",
+            type: "Custom",
+            tagName: "custom-field-data",
+            resourceBindings: { title: "egen.tittel" },
+            hidden: ["equals", ["text", "uttrykk.tekst"], "x"]
+        } as ApiValue);
+        expect(ids.has("egen.tittel")).toBe(true);
+        expect(ids.has("uttrykk.tekst")).toBe(true);
+    });
+    it("reads the text resource bindings and option texts of one of Altinn's own components, literal text included", () => {
+        const ids = validators.getComponentTextIds({
+            id: "r1",
+            type: "RadioButtons",
+            textResourceBindings: { title: "valg.tittel", description: "Velg ett" },
+            options: [{ label: "valg.ja", description: "valg.ja.beskrivelse", value: "true" }]
+        } as ApiValue);
+        expect([...ids]).toEqual(["valg.tittel", "Velg ett", "valg.ja", "valg.ja.beskrivelse"]);
+    });
+});
+
 describe("the vendored list of app-frontend's own text keys", () => {
     it("is read from a pinned app-frontend release, and holds its keys once each, in order", () => {
         expect(/\/app-frontend-react\/v\d+\.\d+\.\d+\//.test(appFrontendTextKeys.source)).toBe(true);

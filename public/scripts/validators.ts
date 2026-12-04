@@ -53,6 +53,17 @@ export function isAppFrontendTextKey(id: string) {
 }
 
 /**
+ * Whether Altinn has a text of its own for an id, or reads it without a component binding it, such as "appName", so
+ * no layout needs to name it.
+ *
+ * @param {string} id - The text resource id.
+ * @returns {boolean}
+ */
+export function isAltinnAnsweredTextId(id: string) {
+    return ALTINN_RESOURCE_BINDINGS.includes(id) || isAppFrontendTextKey(id);
+}
+
+/**
  * Adds resource bindings from a custom component's properties to a set of all resource bindings.
  *
  * This function collects resource bindings defined directly in the component's properties,
@@ -412,15 +423,27 @@ export function renderValidationMessages(validationResults: ApiValue) {
  * @returns {boolean} Returns true if the resource is used in the component, false otherwise.
  */
 export function resourceIsUsedInComponent(component: LayoutComponent | undefined, resource: ApiValue) {
+    return getComponentTextIds(component).has(resource?.id);
+}
+
+/**
+ * The text resource bindings of a component: a custom component's resource bindings and text expressions, or the
+ * text resource bindings, option texts and text expressions of one of Altinn's own components. A binding on one of
+ * Altinn's own components can be literal text rather than an id (see isTextResourceId).
+ *
+ * @param {Object} component - The component.
+ * @returns {Set<unknown>} The bindings.
+ */
+export function getComponentTextIds(component: LayoutComponent | undefined) {
     const isCustomComponent = component?.tagName?.length && component?.type === "Custom";
-    const allResourceBindings = new Set();
+    const allResourceBindings: Set<unknown> = new Set();
     if (isCustomComponent) {
         addResourceBindingsFromCustomComponent(component, allResourceBindings);
         addTextExpressionBindings(component, allResourceBindings);
     } else {
         addResourceBindingsFromAltinnComponent(component, allResourceBindings);
     }
-    return allResourceBindings.has(resource?.id);
+    return allResourceBindings;
 }
 
 /**
@@ -682,11 +705,7 @@ export function getMissingAltinnResourceBindings(layouts: ApiValue, defaultTextR
     }
     return [...altinnResourceBindings].filter(
         (binding): binding is string =>
-            isTextResourceId(binding) &&
-            !ALTINN_RESOURCE_BINDINGS.includes(binding) &&
-            !isAppFrontendTextKey(binding) &&
-            !customResourceBindings.has(binding) &&
-            !packageIds.has(binding)
+            isTextResourceId(binding) && !isAltinnAnsweredTextId(binding) && !customResourceBindings.has(binding) && !packageIds.has(binding)
     );
 }
 

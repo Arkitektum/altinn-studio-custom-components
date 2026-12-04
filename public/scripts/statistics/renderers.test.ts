@@ -31,6 +31,7 @@ jest.mock("../textResourceGetters.ts", () => ({
 jest.mock("../textResourceUsageRenderers.ts", () => ({
     filterTextResourcesBySelectedFilters: jest.fn(),
     renderDefaultTextResourcesList: jest.fn(),
+    renderLayoutUsageDetailsListItem: jest.fn(),
     renderSelectApplicationFilterForTextResourcesList: jest.fn(),
     renderSelectFormFilterForTextResourcesList: jest.fn(),
     renderTextInputFilterForTextResourcesList: jest.fn(),
@@ -120,6 +121,7 @@ describe("renderAdminSidebar", () => {
         expect(buttons.map((button) => button.textContent)).toEqual([
             "Overview",
             "Resource usage",
+            "App texts",
             "Component usage",
             "Data model bindings",
             "Subform data models",

@@ -13,6 +13,7 @@ import {
 import { loadApiData, removeLegacyLocalStorage, saveApiData } from "./apiDataStore.ts";
 import { openPageFromLocation, redrawOpenPage, renderAdminSidebar, renderNoDataMessage, renderSynchronizeButton } from "./renderers.ts";
 import { addDataToGlobalThis } from "../localStorage.ts";
+import { getAppTextUsage } from "./appTextHelpers.ts";
 import { getComponentUsageTreeForAllLayouts } from "./componentUsageHelpers.ts";
 import { getDataModelBindingDriftForAllLayouts } from "./dataModelBindingHelpers.ts";
 import { getSubformDataModelDrift } from "./subformDataModelHelpers.ts";
@@ -145,6 +146,7 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
     // components, which they do not hold.
     const textResourceLayouts = [...flattenedLayouts, ...flattenFormLayouts(displayLayouts), ...flattenTextSources(displayLayouts)];
     const allTextResourceUsage = getAllTextResourceUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
+    const appTextUsage = getAppTextUsage(textResourceLayouts, multilingualAppResourceValues, multilingualDefaultTextResources);
     const componentUsage = getComponentUsageTreeForAllLayouts(flattenedLayouts);
     const dataModelBindingDrift = getDataModelBindingDriftForAllLayouts(flattenedLayouts);
     const subformDataModelDrift = getSubformDataModelDrift(subformDataModels);
@@ -159,6 +161,7 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
         exampleData,
         applicationMetadata,
         allTextResourceUsage,
+        appTextUsage,
         componentUsage,
         dataModelBindingDrift,
         subformDataModels,

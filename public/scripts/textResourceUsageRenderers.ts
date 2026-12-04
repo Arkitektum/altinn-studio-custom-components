@@ -64,7 +64,7 @@ function getTotalComponentsForLayouts(layouts: ApiValue) {
  * @param {Object} layoutUsage - The usage details for a display layout: { layoutName, componentsUsingResource }.
  * @returns {HTMLDetailsElement} The constructed <details> element representing the layout usage.
  */
-function renderLayoutUsageDetailsListItem(layoutUsage: ApiValue) {
+export function renderLayoutUsageDetailsListItem(layoutUsage: ApiValue) {
     const layoutUsageListItemElement = document.createElement("details");
     layoutUsageListItemElement.classList.add("layout-usage-details-list-item");
     const layoutName = layoutUsage?.layoutName || "DisplayLayout";
