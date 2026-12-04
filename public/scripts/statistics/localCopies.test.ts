@@ -141,11 +141,13 @@ describe("downloadCleanedResourceFile", () => {
     const realRevoke = URL.revokeObjectURL;
     let saved: Blob[] = [];
     let downloads: string[] = [];
+    let revoked: string[] = [];
     const realClick = HTMLAnchorElement.prototype.click;
 
     beforeEach(() => {
         saved = [];
         downloads = [];
+        revoked = [];
         HTMLAnchorElement.prototype.click = function click(this: HTMLAnchorElement) {
             downloads.push(this.download);
         };
@@ -153,10 +155,14 @@ describe("downloadCleanedResourceFile", () => {
             saved.push(blob);
             return "blob:test";
         };
-        URL.revokeObjectURL = () => {};
+        URL.revokeObjectURL = (url: string) => {
+            revoked.push(url);
+        };
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+        // The url is let go on the next turn, so the stubs stay until it has been.
+        await new Promise((resolve) => setTimeout(resolve, 0));
         globalThis.fetch = realFetch;
         URL.createObjectURL = realCreate;
         URL.revokeObjectURL = realRevoke;
@@ -185,6 +191,8 @@ describe("downloadCleanedResourceFile", () => {
         expect(saved[0]!.size).toBe(cleaned.text.length);
         expect(saved[0]!.type).toBe("application/json");
         expect(downloads).toEqual(["resource.nb.json"]);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(revoked).toEqual(["blob:test"]);
     });
 
     it("saves nothing when the API cannot give the file", async () => {
@@ -238,7 +246,12 @@ describe("renderLocalCopiesPage", () => {
     it("downloads the file on a click and says what it took out, or why it could not", async () => {
         const realFetch = globalThis.fetch;
         const realCreate = URL.createObjectURL;
+        const realRevoke = URL.revokeObjectURL;
+        const realClick = HTMLAnchorElement.prototype.click;
+        // jsdom has neither blob url function, and would try to follow the link.
         URL.createObjectURL = () => "blob:test";
+        URL.revokeObjectURL = () => {};
+        HTMLAnchorElement.prototype.click = () => {};
         try {
             globalThis.fetch = (async () => ({
                 ok: true,
@@ -260,8 +273,11 @@ describe("renderLocalCopiesPage", () => {
                 "Could not make the file: The API answered 502 for resource.nb.json"
             );
         } finally {
+            await new Promise((resolve) => setTimeout(resolve, 0));
             globalThis.fetch = realFetch;
             URL.createObjectURL = realCreate;
+            URL.revokeObjectURL = realRevoke;
+            HTMLAnchorElement.prototype.click = realClick;
         }
     });
 });
