@@ -2,6 +2,10 @@
     "language": "nn",
     "resources": [
         {
+            "id": "resource.administrativEnhet.title",
+            "value": "Administrativ eining"
+        },
+        {
             "id": "resource.adresse.title",
             "value": "Adresse"
         },
@@ -210,6 +214,10 @@
             "value": "Dekt av sentral godkjenning"
         },
         {
+            "id": "resource.detaljerOmPlanforslaget.title",
+            "value": "Detaljar om planforslaget"
+        },
+        {
             "id": "resource.detErVarsletOm.title",
             "value": "Det er varsla om"
         },
@@ -364,6 +372,10 @@
         {
             "id": "resource.fakturareferanse.title",
             "value": "Fakturareferanse"
+        },
+        {
+            "id": "resource.fakturaSendesTil.title",
+            "value": "Faktura sendast til"
         },
         {
             "id": "resource.falseText.default",
@@ -540,6 +552,10 @@
         {
             "id": "resource.kommunensSaksnummer.title",
             "value": "Kommune sitt saksnummer"
+        },
+        {
+            "id": "resource.kommunenummer.title",
+            "value": "Kommunenummer"
         },
         {
             "id": "resource.konsekvensutredning.title",
@@ -1336,6 +1352,10 @@
         {
             "id": "resource.versjon.title",
             "value": "Versjon"
+        },
+        {
+            "id": "resource.versjonsdato.title",
+            "value": "Versjonsdato"
         },
         {
             "id": "resource.versjonsnummer.title",

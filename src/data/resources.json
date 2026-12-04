@@ -1,5 +1,13 @@
 [
     {
+        "id": "resource.administrativEnhet.title",
+        "values": {
+            "nb": "Administrativ enhet",
+            "nn": "Administrativ eining",
+            "en": "Administrative unit"
+        }
+    },
+    {
         "id": "resource.adresse.title",
         "values": {
             "nb": "Adresse",
@@ -417,6 +425,14 @@
         }
     },
     {
+        "id": "resource.detaljerOmPlanforslaget.title",
+        "values": {
+            "nb": "Detaljer om planforslaget",
+            "nn": "Detaljar om planforslaget",
+            "en": "Details of the planning proposal"
+        }
+    },
+    {
         "id": "resource.detErVarsletOm.title",
         "values": {
             "nb": "Det er varslet om",
@@ -726,6 +742,14 @@
             "nb": "Fakturareferanse",
             "nn": "Fakturareferanse",
             "en": "Invoice reference"
+        }
+    },
+    {
+        "id": "resource.fakturaSendesTil.title",
+        "values": {
+            "nb": "Faktura sendes til",
+            "nn": "Faktura sendast til",
+            "en": "Invoice sent to"
         }
     },
     {
@@ -1078,6 +1102,14 @@
             "nb": "Kommunens saksnummer",
             "nn": "Kommune sitt saksnummer",
             "en": "Municipality's case number"
+        }
+    },
+    {
+        "id": "resource.kommunenummer.title",
+        "values": {
+            "nb": "Kommunenummer",
+            "nn": "Kommunenummer",
+            "en": "Municipality number"
         }
     },
     {
@@ -2673,6 +2705,14 @@
             "nb": "Versjon",
             "nn": "Versjon",
             "en": "Version"
+        }
+    },
+    {
+        "id": "resource.versjonsdato.title",
+        "values": {
+            "nb": "Versjonsdato",
+            "nn": "Versjonsdato",
+            "en": "Version date"
         }
     },
     {

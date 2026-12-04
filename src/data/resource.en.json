@@ -2,6 +2,10 @@
     "language": "en",
     "resources": [
         {
+            "id": "resource.administrativEnhet.title",
+            "value": "Administrative unit"
+        },
+        {
             "id": "resource.adresse.title",
             "value": "Address"
         },
@@ -210,6 +214,10 @@
             "value": "Covered by central approval"
         },
         {
+            "id": "resource.detaljerOmPlanforslaget.title",
+            "value": "Details of the planning proposal"
+        },
+        {
             "id": "resource.detErVarsletOm.title",
             "value": "Notification has been given of"
         },
@@ -364,6 +372,10 @@
         {
             "id": "resource.fakturareferanse.title",
             "value": "Invoice reference"
+        },
+        {
+            "id": "resource.fakturaSendesTil.title",
+            "value": "Invoice sent to"
         },
         {
             "id": "resource.falseText.default",
@@ -540,6 +552,10 @@
         {
             "id": "resource.kommunensSaksnummer.title",
             "value": "Municipality's case number"
+        },
+        {
+            "id": "resource.kommunenummer.title",
+            "value": "Municipality number"
         },
         {
             "id": "resource.konsekvensutredning.title",
@@ -1336,6 +1352,10 @@
         {
             "id": "resource.versjon.title",
             "value": "Version"
+        },
+        {
+            "id": "resource.versjonsdato.title",
+            "value": "Version date"
         },
         {
             "id": "resource.versjonsnummer.title",
