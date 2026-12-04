@@ -16,6 +16,14 @@
         }
     },
     {
+        "id": "resource.alternativReferanse.title",
+        "values": {
+            "nb": "Alternativ referanse",
+            "nn": "Alternativ referanse",
+            "en": "Alternative reference"
+        }
+    },
+    {
         "id": "resource.anleggstype.title",
         "values": {
             "nb": "Anleggstype",
@@ -489,14 +497,6 @@
         }
     },
     {
-        "id": "resource.dispensasjonssoeknad.annetTema.title",
-        "values": {
-            "nb": "Annet",
-            "nn": "Anna",
-            "en": "Other"
-        }
-    },
-    {
         "id": "resource.dispensasjonssoeknad.title",
         "values": {
             "nb": "Dispensasjonssøknad",
@@ -534,6 +534,14 @@
             "nb": "Varsel om dispensasjonssøknad",
             "nn": "Varsel om dispensasjonssøknad",
             "en": "Notification of dispensation application"
+        }
+    },
+    {
+        "id": "resource.dokumentasjon.title",
+        "values": {
+            "nb": "Dokumentasjon",
+            "nn": "Dokumentasjon",
+            "en": "Documentation"
         }
     },
     {
@@ -689,6 +697,14 @@
         }
     },
     {
+        "id": "resource.erAlternativ.title",
+        "values": {
+            "nb": "Er alternativ",
+            "nn": "Er alternativ",
+            "en": "Is alternative"
+        }
+    },
+    {
         "id": "resource.erAnsvarsomraadetAvsluttet.title",
         "values": {
             "nb": "Er arbeidet avsluttet?",
@@ -702,6 +718,14 @@
             "nb": "Er det funnet avvik og er disse lukket?",
             "nn": "Er det funne avvik, og er desse lukka?",
             "en": "Have any deviations been found, and have they been closed?"
+        }
+    },
+    {
+        "id": "resource.erFoersteVersjon.title",
+        "values": {
+            "nb": "Er første versjon",
+            "nn": "Er første versjon",
+            "en": "Is first version"
         }
     },
     {
@@ -809,6 +833,14 @@
         }
     },
     {
+        "id": "resource.foedselsnummer.title",
+        "values": {
+            "nb": "Fødselsnummer",
+            "nn": "Fødselsnummer",
+            "en": "National identification number"
+        }
+    },
+    {
         "id": "resource.foelgebrev.title",
         "values": {
             "nb": "Følgebrev",
@@ -862,6 +894,14 @@
             "nb": "Forslagsstiller",
             "nn": "Forslagsstillar",
             "en": "Plan proponent"
+        }
+    },
+    {
+        "id": "resource.fraSluttbrukersystem.title",
+        "values": {
+            "nb": "Fra sluttbrukersystem",
+            "nn": "Frå sluttbrukarsystem",
+            "en": "From end-user system"
         }
     },
     {
@@ -1033,6 +1073,14 @@
         }
     },
     {
+        "id": "resource.hovedinnsendingsnummer.title",
+        "values": {
+            "nb": "Hovedinnsendingsnummer",
+            "nn": "Hovudinnsendingsnummer",
+            "en": "Main submission number"
+        }
+    },
+    {
         "id": "resource.hvaSkjer.header",
         "values": {
             "nb": "Hva skjer med merknadene dine?",
@@ -1065,6 +1113,30 @@
         }
     },
     {
+        "id": "resource.illustrasjon.title",
+        "values": {
+            "nb": "Illustrasjon",
+            "nn": "Illustrasjon",
+            "en": "Illustration"
+        }
+    },
+    {
+        "id": "resource.informasjonTilSaksystem.title",
+        "values": {
+            "nb": "Informasjon til sakssystem",
+            "nn": "Informasjon til sakssystem",
+            "en": "Information to the case management system"
+        }
+    },
+    {
+        "id": "resource.juridiskBindendeIllustrasjoner.title",
+        "values": {
+            "nb": "Juridisk bindende illustrasjon",
+            "nn": "Juridisk bindande illustrasjon",
+            "en": "Legally binding illustration"
+        }
+    },
+    {
         "id": "resource.kartutsnittAvPlanomraadet.title",
         "values": {
             "nb": "Kartutsnitt av planområdet",
@@ -1086,6 +1158,14 @@
             "nb": "Kommentar",
             "nn": "Kommentar",
             "en": "Comment"
+        }
+    },
+    {
+        "id": "resource.kommentarTilUttalelser.title",
+        "values": {
+            "nb": "Kommentar til uttalelser",
+            "nn": "Kommentar til uttalelser",
+            "en": "Comment on statements"
         }
     },
     {
@@ -1372,6 +1452,14 @@
         }
     },
     {
+        "id": "resource.mottakerKommune.title",
+        "values": {
+            "nb": "Mottaker kommune",
+            "nn": "Mottakar kommune",
+            "en": "Recipient municipality"
+        }
+    },
+    {
         "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
         "values": {
             "nb": "Naboeiendom",
@@ -1420,6 +1508,14 @@
         }
     },
     {
+        "id": "resource.nyVersjon.title",
+        "values": {
+            "nb": "Ny versjon",
+            "nn": "Ny versjon",
+            "en": "New version"
+        }
+    },
+    {
         "id": "resource.operator.equals",
         "values": {
             "nb": "=",
@@ -1465,6 +1561,22 @@
             "nb": "Organisasjonsnummer",
             "nn": "Organisasjonsnummer",
             "en": "Organisation number"
+        }
+    },
+    {
+        "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
+        "values": {
+            "nb": "Oversendelse av reguleringsplanforslag (XML)",
+            "nn": "Oversending av reguleringsplanforslag (XML)",
+            "en": "Submission of zoning plan proposal (XML)"
+        }
+    },
+    {
+        "id": "resource.oversendelseErLastetOpp.title",
+        "values": {
+            "nb": "Oversendelse er lastet opp",
+            "nn": "Oversending er lasta opp",
+            "en": "Submission has been uploaded"
         }
     },
     {
@@ -2180,11 +2292,59 @@
         }
     },
     {
+        "id": "resource.rosAnalyse.title",
+        "values": {
+            "nb": "ROS-analyse",
+            "nn": "ROS-analyse",
+            "en": "Risk and vulnerability analysis"
+        }
+    },
+    {
+        "id": "resource.saksaar.title",
+        "values": {
+            "nb": "Saksår",
+            "nn": "Saksår",
+            "en": "Case year"
+        }
+    },
+    {
         "id": "resource.saksbehandler.title",
         "values": {
             "nb": "Saksbehandler",
             "nn": "Sakshandsamar",
             "en": "Case officer"
+        }
+    },
+    {
+        "id": "resource.sakssekvensnummer.title",
+        "values": {
+            "nb": "Sakssekvensnummer",
+            "nn": "Sakssekvensnummer",
+            "en": "Case sequence number"
+        }
+    },
+    {
+        "id": "resource.sakssystem.description",
+        "values": {
+            "nb": "Teknisk informasjon som brukes av sakssystem",
+            "nn": "Teknisk informasjon som blir brukt av sakssystem",
+            "en": "Technical information used by the case management system"
+        }
+    },
+    {
+        "id": "resource.sakssystem.description",
+        "values": {
+            "nb": "Teknisk informasjon som brukes av sakssystem",
+            "nn": "Teknisk informasjon som blir brukt av sakssystem",
+            "en": "Technical information used by the case management system"
+        }
+    },
+    {
+        "id": "resource.samlefilMottatteUttalelser.title",
+        "values": {
+            "nb": "Samlefil mottatte uttalelser",
+            "nn": "Samlefil mottekne uttalelser",
+            "en": "Collected file of received statements"
         }
     },
     {
@@ -2289,6 +2449,14 @@
             "nb": "Arbeidene for å oppnå tilstrekkelig sikkerhetsnivå skal være ferdigstilt innen",
             "nn": "Arbeida for å oppnå tilstrekkeleg tryggleiksnivå skal vere ferdigstilte innan",
             "en": "The work to achieve an adequate safety level will be completed by"
+        }
+    },
+    {
+        "id": "resource.skjema.title",
+        "values": {
+            "nb": "Skjema",
+            "nn": "Skjema",
+            "en": "Form"
         }
     },
     {
@@ -2564,6 +2732,14 @@
         }
     },
     {
+        "id": "resource.utredningOgRapporter.title",
+        "values": {
+            "nb": "Utredning og rapporter",
+            "nn": "Utgreiing og rapportar",
+            "en": "Studies and reports"
+        }
+    },
+    {
         "id": "resource.vaarRef.title",
         "values": {
             "nb": "Vår ref.",
@@ -2673,6 +2849,14 @@
             "nb": "Søkers vurdering av merknadene",
             "nn": "Vurderinga søkaren har gjort av merknadene",
             "en": "Applicant's assessment of the comments"
+        }
+    },
+    {
+        "id": "resource.varslingsliste.title",
+        "values": {
+            "nb": "Varslingsliste",
+            "nn": "Varslingsliste",
+            "en": "Notification list"
         }
     },
     {

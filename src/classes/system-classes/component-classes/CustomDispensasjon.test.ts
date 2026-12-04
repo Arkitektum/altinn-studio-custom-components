@@ -162,7 +162,7 @@ describe("CustomDispensasjon", () => {
             const instance = new CustomDispensasjon({});
             const bindings = instance.getResourceBindings();
             expect(bindings.dispensasjonssoeknadHeader.title).toBe("resource.dispensasjonssoeknad.title");
-            expect(bindings.dispensasjonssoeknadHeader.annetTema).toBe("resource.dispensasjonssoeknad.annetTema.title");
+            expect(bindings.dispensasjonssoeknadHeader.annetTema).toBe("resource.annet.title");
         });
 
         it("uses the texts it is given for the dispensasjonssøknad header", () => {

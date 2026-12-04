@@ -134,7 +134,7 @@ export default class CustomDispensasjon extends CustomComponent {
         return {
             dispensasjonssoeknadHeader: {
                 title: props?.resourceBindings?.dispensasjonssoeknadHeader?.title || "resource.dispensasjonssoeknad.title",
-                annetTema: props?.resourceBindings?.dispensasjonssoeknadHeader?.annetTema || "resource.dispensasjonssoeknad.annetTema.title"
+                annetTema: props?.resourceBindings?.dispensasjonssoeknadHeader?.annetTema || "resource.annet.title"
             },
             dispensasjonsreferanse: {
                 title: props?.resourceBindings?.dispensasjonsreferanse?.title || "resource.dispensasjonsreferanse.title"

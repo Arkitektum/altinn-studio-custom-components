@@ -10,6 +10,10 @@
             "value": "Address"
         },
         {
+            "id": "resource.alternativReferanse.title",
+            "value": "Alternative reference"
+        },
+        {
             "id": "resource.anleggstype.title",
             "value": "Facility type"
         },
@@ -246,10 +250,6 @@
             "value": "Dispensation reference"
         },
         {
-            "id": "resource.dispensasjonssoeknad.annetTema.title",
-            "value": "Other"
-        },
-        {
             "id": "resource.dispensasjonssoeknad.title",
             "value": "Application for dispensation"
         },
@@ -268,6 +268,10 @@
         {
             "id": "resource.dispensasjonsvarsel.title",
             "value": "Notification of dispensation application"
+        },
+        {
+            "id": "resource.dokumentasjon.title",
+            "value": "Documentation"
         },
         {
             "id": "resource.eiendom.bolignummer.title",
@@ -346,12 +350,20 @@
             "value": "Email address"
         },
         {
+            "id": "resource.erAlternativ.title",
+            "value": "Is alternative"
+        },
+        {
             "id": "resource.erAnsvarsomraadetAvsluttet.title",
             "value": "Has the work been completed?"
         },
         {
             "id": "resource.erDetFunnetAvvik.title",
             "value": "Have any deviations been found, and have they been closed?"
+        },
+        {
+            "id": "resource.erFoersteVersjon.title",
+            "value": "Is first version"
         },
         {
             "id": "resource.erklaering.title",
@@ -406,6 +418,10 @@
             "value": "Certificate of completion"
         },
         {
+            "id": "resource.foedselsnummer.title",
+            "value": "National identification number"
+        },
+        {
             "id": "resource.foelgebrev.title",
             "value": "Cover letter"
         },
@@ -432,6 +448,10 @@
         {
             "id": "resource.forslagsstiller.title",
             "value": "Plan proponent"
+        },
+        {
+            "id": "resource.fraSluttbrukersystem.title",
+            "value": "From end-user system"
         },
         {
             "id": "resource.ftbId.title",
@@ -518,6 +538,10 @@
             "value": "The plan proposal is attached to this message. In addition, the full plan proposal is available online:"
         },
         {
+            "id": "resource.hovedinnsendingsnummer.title",
+            "value": "Main submission number"
+        },
+        {
             "id": "resource.hvaSkjer.header",
             "value": "What happens to your comments?"
         },
@@ -534,6 +558,18 @@
             "value": "Commencement permit"
         },
         {
+            "id": "resource.illustrasjon.title",
+            "value": "Illustration"
+        },
+        {
+            "id": "resource.informasjonTilSaksystem.title",
+            "value": "Information to the case management system"
+        },
+        {
+            "id": "resource.juridiskBindendeIllustrasjoner.title",
+            "value": "Legally binding illustration"
+        },
+        {
             "id": "resource.kartutsnittAvPlanomraadet.title",
             "value": "Map extract of the plan area"
         },
@@ -544,6 +580,10 @@
         {
             "id": "resource.kommentar.title",
             "value": "Comment"
+        },
+        {
+            "id": "resource.kommentarTilUttalelser.title",
+            "value": "Comment on statements"
         },
         {
             "id": "resource.kommune.title",
@@ -686,6 +726,10 @@
             "value": "Recipients"
         },
         {
+            "id": "resource.mottakerKommune.title",
+            "value": "Recipient municipality"
+        },
+        {
             "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
             "value": "Neighbouring property"
         },
@@ -710,6 +754,10 @@
             "value": "No."
         },
         {
+            "id": "resource.nyVersjon.title",
+            "value": "New version"
+        },
+        {
             "id": "resource.operator.equals",
             "value": "="
         },
@@ -732,6 +780,14 @@
         {
             "id": "resource.organisasjonsnummer.title",
             "value": "Organisation number"
+        },
+        {
+            "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
+            "value": "Submission of zoning plan proposal (XML)"
+        },
+        {
+            "id": "resource.oversendelseErLastetOpp.title",
+            "value": "Submission has been uploaded"
         },
         {
             "id": "resource.overskrift.title",
@@ -1090,8 +1146,32 @@
             "value": "Role changes"
         },
         {
+            "id": "resource.rosAnalyse.title",
+            "value": "Risk and vulnerability analysis"
+        },
+        {
+            "id": "resource.saksaar.title",
+            "value": "Case year"
+        },
+        {
             "id": "resource.saksbehandler.title",
             "value": "Case officer"
+        },
+        {
+            "id": "resource.sakssekvensnummer.title",
+            "value": "Case sequence number"
+        },
+        {
+            "id": "resource.sakssystem.description",
+            "value": "Technical information used by the case management system"
+        },
+        {
+            "id": "resource.sakssystem.description",
+            "value": "Technical information used by the case management system"
+        },
+        {
+            "id": "resource.samlefilMottatteUttalelser.title",
+            "value": "Collected file of received statements"
         },
         {
             "id": "resource.samsvarErklaeringTekst.title",
@@ -1144,6 +1224,10 @@
         {
             "id": "resource.sikkerhetsnivaa.utfoertInnen.title",
             "value": "The work to achieve an adequate safety level will be completed by"
+        },
+        {
+            "id": "resource.skjema.title",
+            "value": "Form"
         },
         {
             "id": "resource.sluttrapport.title",
@@ -1282,6 +1366,10 @@
             "value": "We will carry out the work by"
         },
         {
+            "id": "resource.utredningOgRapporter.title",
+            "value": "Studies and reports"
+        },
+        {
             "id": "resource.vaarRef.title",
             "value": "Our ref."
         },
@@ -1336,6 +1424,10 @@
         {
             "id": "resource.varsling.vurderingAvMerknader.title",
             "value": "Applicant's assessment of the comments"
+        },
+        {
+            "id": "resource.varslingsliste.title",
+            "value": "Notification list"
         },
         {
             "id": "resource.vedlegg.title",

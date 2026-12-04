@@ -10,6 +10,10 @@
             "value": "Adresse"
         },
         {
+            "id": "resource.alternativReferanse.title",
+            "value": "Alternativ referanse"
+        },
+        {
             "id": "resource.anleggstype.title",
             "value": "Anleggstype"
         },
@@ -246,10 +250,6 @@
             "value": "Dispensasjonsreferanse"
         },
         {
-            "id": "resource.dispensasjonssoeknad.annetTema.title",
-            "value": "Anna"
-        },
-        {
             "id": "resource.dispensasjonssoeknad.title",
             "value": "Dispensasjonssøknad"
         },
@@ -268,6 +268,10 @@
         {
             "id": "resource.dispensasjonsvarsel.title",
             "value": "Varsel om dispensasjonssøknad"
+        },
+        {
+            "id": "resource.dokumentasjon.title",
+            "value": "Dokumentasjon"
         },
         {
             "id": "resource.eiendom.bolignummer.title",
@@ -346,12 +350,20 @@
             "value": "E-postadresse"
         },
         {
+            "id": "resource.erAlternativ.title",
+            "value": "Er alternativ"
+        },
+        {
             "id": "resource.erAnsvarsomraadetAvsluttet.title",
             "value": "Er arbeidet avslutta?"
         },
         {
             "id": "resource.erDetFunnetAvvik.title",
             "value": "Er det funne avvik, og er desse lukka?"
+        },
+        {
+            "id": "resource.erFoersteVersjon.title",
+            "value": "Er første versjon"
         },
         {
             "id": "resource.erklaering.title",
@@ -406,6 +418,10 @@
             "value": "Ferdigattest"
         },
         {
+            "id": "resource.foedselsnummer.title",
+            "value": "Fødselsnummer"
+        },
+        {
             "id": "resource.foelgebrev.title",
             "value": "Følgjebrev"
         },
@@ -432,6 +448,10 @@
         {
             "id": "resource.forslagsstiller.title",
             "value": "Forslagsstillar"
+        },
+        {
+            "id": "resource.fraSluttbrukersystem.title",
+            "value": "Frå sluttbrukarsystem"
         },
         {
             "id": "resource.ftbId.title",
@@ -518,6 +538,10 @@
             "value": "Planforslaget er vedlagt denne meldinga. I tillegg er heile planforslaget gjort tilgjengeleg på internett:"
         },
         {
+            "id": "resource.hovedinnsendingsnummer.title",
+            "value": "Hovudinnsendingsnummer"
+        },
+        {
             "id": "resource.hvaSkjer.header",
             "value": "Kva skjer med merknadene dine?"
         },
@@ -534,6 +558,18 @@
             "value": "Igangsetjingsløyve"
         },
         {
+            "id": "resource.illustrasjon.title",
+            "value": "Illustrasjon"
+        },
+        {
+            "id": "resource.informasjonTilSaksystem.title",
+            "value": "Informasjon til sakssystem"
+        },
+        {
+            "id": "resource.juridiskBindendeIllustrasjoner.title",
+            "value": "Juridisk bindande illustrasjon"
+        },
+        {
             "id": "resource.kartutsnittAvPlanomraadet.title",
             "value": "Kartutsnitt av planområdet"
         },
@@ -544,6 +580,10 @@
         {
             "id": "resource.kommentar.title",
             "value": "Kommentar"
+        },
+        {
+            "id": "resource.kommentarTilUttalelser.title",
+            "value": "Kommentar til uttalelser"
         },
         {
             "id": "resource.kommune.title",
@@ -686,6 +726,10 @@
             "value": "Mottakarar"
         },
         {
+            "id": "resource.mottakerKommune.title",
+            "value": "Mottakar kommune"
+        },
+        {
             "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
             "value": "Naboeigedom"
         },
@@ -710,6 +754,10 @@
             "value": "Nr."
         },
         {
+            "id": "resource.nyVersjon.title",
+            "value": "Ny versjon"
+        },
+        {
             "id": "resource.operator.equals",
             "value": "="
         },
@@ -732,6 +780,14 @@
         {
             "id": "resource.organisasjonsnummer.title",
             "value": "Organisasjonsnummer"
+        },
+        {
+            "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
+            "value": "Oversending av reguleringsplanforslag (XML)"
+        },
+        {
+            "id": "resource.oversendelseErLastetOpp.title",
+            "value": "Oversending er lasta opp"
         },
         {
             "id": "resource.overskrift.title",
@@ -1090,8 +1146,32 @@
             "value": "Rolleendringar"
         },
         {
+            "id": "resource.rosAnalyse.title",
+            "value": "ROS-analyse"
+        },
+        {
+            "id": "resource.saksaar.title",
+            "value": "Saksår"
+        },
+        {
             "id": "resource.saksbehandler.title",
             "value": "Sakshandsamar"
+        },
+        {
+            "id": "resource.sakssekvensnummer.title",
+            "value": "Sakssekvensnummer"
+        },
+        {
+            "id": "resource.sakssystem.description",
+            "value": "Teknisk informasjon som blir brukt av sakssystem"
+        },
+        {
+            "id": "resource.sakssystem.description",
+            "value": "Teknisk informasjon som blir brukt av sakssystem"
+        },
+        {
+            "id": "resource.samlefilMottatteUttalelser.title",
+            "value": "Samlefil mottekne uttalelser"
         },
         {
             "id": "resource.samsvarErklaeringTekst.title",
@@ -1144,6 +1224,10 @@
         {
             "id": "resource.sikkerhetsnivaa.utfoertInnen.title",
             "value": "Arbeida for å oppnå tilstrekkeleg tryggleiksnivå skal vere ferdigstilte innan"
+        },
+        {
+            "id": "resource.skjema.title",
+            "value": "Skjema"
         },
         {
             "id": "resource.sluttrapport.title",
@@ -1282,6 +1366,10 @@
             "value": "Vi vil utføre arbeida innan"
         },
         {
+            "id": "resource.utredningOgRapporter.title",
+            "value": "Utgreiing og rapportar"
+        },
+        {
             "id": "resource.vaarRef.title",
             "value": "Vår ref."
         },
@@ -1336,6 +1424,10 @@
         {
             "id": "resource.varsling.vurderingAvMerknader.title",
             "value": "Vurderinga søkaren har gjort av merknadene"
+        },
+        {
+            "id": "resource.varslingsliste.title",
+            "value": "Varslingsliste"
         },
         {
             "id": "resource.vedlegg.title",
