@@ -910,10 +910,6 @@
             "value": "Project number"
         },
         {
-            "id": "resource.prosjektnummer.title",
-            "value": "Project number"
-        },
-        {
             "id": "resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title",
             "value": "Will the project provide new or altered access?"
         },
@@ -1160,10 +1156,6 @@
         {
             "id": "resource.sakssekvensnummer.title",
             "value": "Case sequence number"
-        },
-        {
-            "id": "resource.sakssystem.description",
-            "value": "Technical information used by the case management system"
         },
         {
             "id": "resource.sakssystem.description",

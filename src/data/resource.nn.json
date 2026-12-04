@@ -910,10 +910,6 @@
             "value": "Prosjektnummer"
         },
         {
-            "id": "resource.prosjektnummer.title",
-            "value": "Prosjektnummer"
-        },
-        {
             "id": "resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title",
             "value": "Skal tiltaket gi ny eller endra tilkomst?"
         },
@@ -1160,10 +1156,6 @@
         {
             "id": "resource.sakssekvensnummer.title",
             "value": "Sakssekvensnummer"
-        },
-        {
-            "id": "resource.sakssystem.description",
-            "value": "Teknisk informasjon som blir brukt av sakssystem"
         },
         {
             "id": "resource.sakssystem.description",

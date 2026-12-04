@@ -1820,14 +1820,6 @@
         }
     },
     {
-        "id": "resource.prosjektnummer.title",
-        "values": {
-            "nb": "Prosjektnummer",
-            "nn": "Prosjektnummer",
-            "en": "Project number"
-        }
-    },
-    {
         "id": "resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title",
         "values": {
             "nb": "Skal tiltaket gi ny eller endret adkomst?",
@@ -2321,14 +2313,6 @@
             "nb": "Sakssekvensnummer",
             "nn": "Sakssekvensnummer",
             "en": "Case sequence number"
-        }
-    },
-    {
-        "id": "resource.sakssystem.description",
-        "values": {
-            "nb": "Teknisk informasjon som brukes av sakssystem",
-            "nn": "Teknisk informasjon som blir brukt av sakssystem",
-            "en": "Technical information used by the case management system"
         }
     },
     {
