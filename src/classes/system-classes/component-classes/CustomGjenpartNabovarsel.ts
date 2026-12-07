@@ -193,9 +193,7 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
                 title: props?.resourceBindings?.tiltakshaver?.title || "resource.tiltakshaver.title"
             },
             eiendomMatrikkelinformasjon: {
-                title:
-                    props?.resourceBindings?.eiendomMatrikkelinformasjon?.title ||
-                    "resource.naboeiendom.title"
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjon?.title || "resource.naboeiendom.title"
             },
             eiendomMatrikkelinformasjonAdresse: {
                 title: props?.resourceBindings?.eiendomMatrikkelinformasjonAdresse?.title || "resource.adresse.title",

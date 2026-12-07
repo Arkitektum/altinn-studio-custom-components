@@ -99,9 +99,7 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
     getResourceBindings(props?: ComponentProps) {
         const resourceBindings: Record<string, ResourceBindingGroup> = {
             eiendomMatrikkelinformasjon: {
-                title:
-                    props?.resourceBindings?.eiendomMatrikkelinformasjon?.title ||
-                    "resource.naboeiendom.title"
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjon?.title || "resource.naboeiendom.title"
             },
             eiendomMatrikkelinformasjonAdresse: {
                 title: props?.resourceBindings?.eiendomMatrikkelinformasjonAdresse?.title || "resource.adresse.title",
