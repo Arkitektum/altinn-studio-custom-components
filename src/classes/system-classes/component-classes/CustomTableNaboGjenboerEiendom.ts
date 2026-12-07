@@ -221,7 +221,7 @@ export default class CustomTableNaboGjenboerEiendom extends CustomComponent {
         };
         if (props?.hideTitle !== true && props?.hideTitle !== "true") {
             resourceBindings.eiendomByggested = {
-                title: props?.resourceBindings?.title || "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title"
+                title: props?.resourceBindings?.title || "resource.naboeiendom.title"
             };
         }
         if (props?.hideIfEmpty !== true && props?.hideIfEmpty !== "true") {

@@ -149,7 +149,7 @@ export default class CustomDispensasjon extends CustomComponent {
                 title: props?.resourceBindings?.soeknadGjelderHeader?.title || "resource.soeknadGjelder.title"
             },
             eiendomByggested: {
-                title: props?.resourceBindings?.eiendomByggested?.title || "resource.eiendomByggested.eiendom.title"
+                title: props?.resourceBindings?.eiendomByggested?.title || "resource.eiendomByggested.title"
             },
             adresse: {
                 title: props?.resourceBindings?.adresse?.title || "resource.adresse.title",

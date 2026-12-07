@@ -302,6 +302,10 @@
             "value": "Property/building site"
         },
         {
+            "id": "resource.eiendomByggested.title",
+            "value": "Property/building site"
+        },
+        {
             "id": "resource.eierFesterAvNaboeiendom.title",
             "value": "Owner/leaseholder of neighbouring property"
         },
@@ -740,6 +744,10 @@
         {
             "id": "resource.mottakerKommune.title",
             "value": "Recipient municipality"
+        },
+        {
+            "id": "resource.naboeiendom.title",
+            "value": "Neighbouring property"
         },
         {
             "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",

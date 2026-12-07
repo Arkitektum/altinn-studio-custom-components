@@ -598,6 +598,15 @@
             "nb": "Eiendom/byggested",
             "nn": "Eigedom/byggestad",
             "en": "Property/building site"
+        },
+        "replacedWithId": "resource.naboeiendom.title"
+    },
+    {
+        "id": "resource.eiendomByggested.title",
+        "values": {
+            "nb": "Eiendom/byggested",
+            "nn": "Eigedom/byggestad",
+            "en": "Property/building site"
         }
     },
     {
@@ -1484,12 +1493,21 @@
         }
     },
     {
-        "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
+        "id": "resource.naboeiendom.title",
         "values": {
             "nb": "Naboeiendom",
             "nn": "Naboeigedom",
             "en": "Neighbouring property"
         }
+    },
+    {
+        "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
+        "values": {
+            "nb": "Naboeiendom",
+            "nn": "Naboeigedom",
+            "en": "Neighbouring property"
+        },
+        "replacedWithId": "resource.naboeiendom.title"
     },
     {
         "id": "resource.naboGjenboer.title",

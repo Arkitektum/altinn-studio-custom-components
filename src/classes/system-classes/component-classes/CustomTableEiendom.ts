@@ -228,7 +228,7 @@ export default class CustomTableEiendom extends CustomComponent {
         };
         if (props?.hideTitle !== true && props?.hideTitle !== "true") {
             resourceBindings.eiendomByggested = {
-                title: props?.resourceBindings?.title || "resource.eiendomByggested.eiendom.title"
+                title: props?.resourceBindings?.title || "resource.eiendomByggested.title"
             };
         }
         if (props?.hideIfEmpty !== true && props?.hideIfEmpty !== "true") {

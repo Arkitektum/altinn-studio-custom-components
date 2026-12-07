@@ -302,6 +302,10 @@
             "value": "Eigedom/byggestad"
         },
         {
+            "id": "resource.eiendomByggested.title",
+            "value": "Eigedom/byggestad"
+        },
+        {
             "id": "resource.eierFesterAvNaboeiendom.title",
             "value": "Eigar/festar av naboeigedom"
         },
@@ -740,6 +744,10 @@
         {
             "id": "resource.mottakerKommune.title",
             "value": "Mottakar kommune"
+        },
+        {
+            "id": "resource.naboeiendom.title",
+            "value": "Naboeigedom"
         },
         {
             "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",

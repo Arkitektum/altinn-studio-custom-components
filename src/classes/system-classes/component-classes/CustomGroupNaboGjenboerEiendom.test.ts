@@ -83,7 +83,7 @@ describe("CustomGroupNaboGjenboerEiendom", () => {
     it("getResourceBindings returns default resource keys", () => {
         const instance = new CustomGroupNaboGjenboerEiendom({});
         const bindings = instance.getResourceBindings({});
-        expect(bindings.eiendomMatrikkelinformasjon!.title).toBe("resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title");
+        expect(bindings.eiendomMatrikkelinformasjon!.title).toBe("resource.naboeiendom.title");
         expect(bindings.eier!.title).toBe("resource.eierFesterAvNaboeiendom.title");
         expect(bindings.naboGjenboerEiendom!.emptyFieldText).toBe("resource.emptyFieldText.default");
     });

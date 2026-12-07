@@ -261,7 +261,7 @@ describe("CustomTableNaboGjenboerEiendom", () => {
             const instance = new CustomTableNaboGjenboerEiendom({});
             const result = instance.getResourceBindings({});
             expect(result.adresse!.title).toContain("resource.adresse");
-            expect(result.eiendomByggested!.title).toContain("resource.naboGjenboer");
+            expect(result.eiendomByggested!.title).toContain("resource.naboeiendom.title");
             expect(result.eiendomByggested!.emptyFieldText).toContain("resource.emptyFieldText.default");
         });
 

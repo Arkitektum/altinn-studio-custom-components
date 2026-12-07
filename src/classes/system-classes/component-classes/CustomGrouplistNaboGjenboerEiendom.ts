@@ -101,7 +101,7 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
             eiendomMatrikkelinformasjon: {
                 title:
                     props?.resourceBindings?.eiendomMatrikkelinformasjon?.title ||
-                    "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title"
+                    "resource.naboeiendom.title"
             },
             eiendomMatrikkelinformasjonAdresse: {
                 title: props?.resourceBindings?.eiendomMatrikkelinformasjonAdresse?.title || "resource.adresse.title",
