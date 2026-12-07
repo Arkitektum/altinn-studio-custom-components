@@ -322,6 +322,10 @@
             "value": "0"
         },
         {
+            "id": "resource.endring.title",
+            "value": "Change"
+        },
+        {
             "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
             "value": "The change applies from"
         },
@@ -344,6 +348,10 @@
         {
             "id": "resource.energiforsyning.title",
             "value": "Energy supply"
+        },
+        {
+            "id": "resource.epost.title",
+            "value": "Email"
         },
         {
             "id": "resource.epostadresse.title",
@@ -452,6 +460,10 @@
         {
             "id": "resource.fraSluttbrukersystem.title",
             "value": "From end-user system"
+        },
+        {
+            "id": "resource.fristForUttalelser.title",
+            "value": "Deadline for statements"
         },
         {
             "id": "resource.ftbId.title",
@@ -1118,6 +1130,14 @@
             "value": "Statement"
         },
         {
+            "id": "resource.referanse.title",
+            "value": "Reference"
+        },
+        {
+            "id": "resource.reguleringsplan.title",
+            "value": "Zoning plan"
+        },
+        {
             "id": "resource.respons.merknadMottattDato.title",
             "value": "Comment received"
         },
@@ -1130,11 +1150,7 @@
             "value": "Consent received"
         },
         {
-            "id": "resource.rolleendringer.rolleendring.aktoerendring.title",
-            "value": "Change"
-        },
-        {
-            "id": "resource.rolleendringer.rolleendring.aktoertype.title",
+            "id": "resource.rolle.title",
             "value": "Role"
         },
         {
@@ -1192,6 +1208,10 @@
         {
             "id": "resource.signer.title",
             "value": "Sign"
+        },
+        {
+            "id": "resource.signering.title",
+            "value": "Signing"
         },
         {
             "id": "resource.sikkerhetsnivaa.bekreftelseInnen.title",
@@ -1360,6 +1380,10 @@
         {
             "id": "resource.utredningerOgRapporter.title",
             "value": "Studies and reports"
+        },
+        {
+            "id": "resource.uttalelse.title",
+            "value": "Statement"
         },
         {
             "id": "resource.vaarRef.title",

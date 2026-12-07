@@ -98,11 +98,11 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
                 title: props?.resourceBindings?.rolleendringer?.title || "resource.rolleendringer.title"
             },
             rolleendringAktoertype: {
-                title: props?.resourceBindings?.rolleendringAktoertype?.title || "resource.rolleendringer.rolleendring.aktoertype.title",
+                title: props?.resourceBindings?.rolleendringAktoertype?.title || "resource.rolle.title",
                 emptyFieldText: props?.resourceBindings?.rolleendringAktoertype?.emptyFieldText || "resource.emptyFieldText.default"
             },
             rolleendringAktoerendring: {
-                title: props?.resourceBindings?.rolleendringAktoerendring?.title || "resource.rolleendringer.rolleendring.aktoerendring.title",
+                title: props?.resourceBindings?.rolleendringAktoerendring?.title || "resource.endring.title",
                 emptyFieldText: props?.resourceBindings?.rolleendringAktoerendring?.emptyFieldText || "resource.emptyFieldText.default"
             },
             rolleendringAktoerNavn: {

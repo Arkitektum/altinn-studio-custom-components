@@ -641,6 +641,14 @@
         }
     },
     {
+        "id": "resource.endring.title",
+        "values": {
+            "nb": "Endring",
+            "nn": "Endring",
+            "en": "Change"
+        }
+    },
+    {
         "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
         "values": {
             "nb": "Endringen gjelder fra",
@@ -686,6 +694,14 @@
             "nb": "Energiforsyning",
             "nn": "Energiforsyning",
             "en": "Energy supply"
+        }
+    },
+    {
+        "id": "resource.epost.title",
+        "values": {
+            "nb": "E-post",
+            "nn": "E-post",
+            "en": "Email"
         }
     },
     {
@@ -902,6 +918,14 @@
             "nb": "Fra sluttbrukersystem",
             "nn": "Frå sluttbrukarsystem",
             "en": "From end-user system"
+        }
+    },
+    {
+        "id": "resource.fristForUttalelser.title",
+        "values": {
+            "nb": "Frist for uttalelser",
+            "nn": "Frist for uttale",
+            "en": "Deadline for statements"
         }
     },
     {
@@ -2236,6 +2260,22 @@
         }
     },
     {
+        "id": "resource.referanse.title",
+        "values": {
+            "nb": "Referanse",
+            "nn": "Referanse",
+            "en": "Reference"
+        }
+    },
+    {
+        "id": "resource.reguleringsplan.title",
+        "values": {
+            "nb": "Reguleringsplan",
+            "nn": "Reguleringsplan",
+            "en": "Zoning plan"
+        }
+    },
+    {
         "id": "resource.respons.merknadMottattDato.title",
         "values": {
             "nb": "Merknad mottatt",
@@ -2260,15 +2300,7 @@
         }
     },
     {
-        "id": "resource.rolleendringer.rolleendring.aktoerendring.title",
-        "values": {
-            "nb": "Endring",
-            "nn": "Endring",
-            "en": "Change"
-        }
-    },
-    {
-        "id": "resource.rolleendringer.rolleendring.aktoertype.title",
+        "id": "resource.rolle.title",
         "values": {
             "nb": "Rolle",
             "nn": "Rolle",
@@ -2385,6 +2417,14 @@
             "nb": "Signér",
             "nn": "Signér",
             "en": "Sign"
+        }
+    },
+    {
+        "id": "resource.signering.title",
+        "values": {
+            "nb": "Signering",
+            "nn": "Signering",
+            "en": "Signing"
         }
     },
     {
@@ -2721,6 +2761,14 @@
             "nb": "Utredninger og rapporter",
             "nn": "Utgreiingar og rapportar",
             "en": "Studies and reports"
+        }
+    },
+    {
+        "id": "resource.uttalelse.title",
+        "values": {
+            "nb": "Uttalelse",
+            "nn": "Uttale",
+            "en": "Statement"
         }
     },
     {

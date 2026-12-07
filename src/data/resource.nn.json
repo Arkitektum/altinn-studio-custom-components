@@ -322,6 +322,10 @@
             "value": "0"
         },
         {
+            "id": "resource.endring.title",
+            "value": "Endring"
+        },
+        {
             "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
             "value": "Endringa gjeld frå"
         },
@@ -344,6 +348,10 @@
         {
             "id": "resource.energiforsyning.title",
             "value": "Energiforsyning"
+        },
+        {
+            "id": "resource.epost.title",
+            "value": "E-post"
         },
         {
             "id": "resource.epostadresse.title",
@@ -452,6 +460,10 @@
         {
             "id": "resource.fraSluttbrukersystem.title",
             "value": "Frå sluttbrukarsystem"
+        },
+        {
+            "id": "resource.fristForUttalelser.title",
+            "value": "Frist for uttale"
         },
         {
             "id": "resource.ftbId.title",
@@ -1118,6 +1130,14 @@
             "value": "Utgreiing"
         },
         {
+            "id": "resource.referanse.title",
+            "value": "Referanse"
+        },
+        {
+            "id": "resource.reguleringsplan.title",
+            "value": "Reguleringsplan"
+        },
+        {
             "id": "resource.respons.merknadMottattDato.title",
             "value": "Merknad motteken"
         },
@@ -1130,11 +1150,7 @@
             "value": "Samtykke motteke"
         },
         {
-            "id": "resource.rolleendringer.rolleendring.aktoerendring.title",
-            "value": "Endring"
-        },
-        {
-            "id": "resource.rolleendringer.rolleendring.aktoertype.title",
+            "id": "resource.rolle.title",
             "value": "Rolle"
         },
         {
@@ -1192,6 +1208,10 @@
         {
             "id": "resource.signer.title",
             "value": "Signér"
+        },
+        {
+            "id": "resource.signering.title",
+            "value": "Signering"
         },
         {
             "id": "resource.sikkerhetsnivaa.bekreftelseInnen.title",
@@ -1360,6 +1380,10 @@
         {
             "id": "resource.utredningerOgRapporter.title",
             "value": "Utgreiingar og rapportar"
+        },
+        {
+            "id": "resource.uttalelse.title",
+            "value": "Uttale"
         },
         {
             "id": "resource.vaarRef.title",
