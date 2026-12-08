@@ -2,6 +2,30 @@
     "language": "nb",
     "resources": [
         {
+            "id": "altinn.dispensasjonssoeknadDataV1FileName",
+            "value": "Dispensasjonssoeknad"
+        },
+        {
+            "id": "altinn.dispensasjonsvarselDataV1FileName",
+            "value": "Dispensasjonsvarsel"
+        },
+        {
+            "id": "altinn.eiendommerSomInngaarIPlanomraadetFileNameLocal",
+            "value": "EiendommerSomInngaarIPlanomraadet"
+        },
+        {
+            "id": "altinn.endringAvRolleIByggesakenDataV1FileName",
+            "value": "EndringAvRolleIByggesaken"
+        },
+        {
+            "id": "altinn.gjennomfoeringsplanDataV7FileName",
+            "value": "Gjennomfoeringsplan"
+        },
+        {
+            "id": "altinn.gjenpartNabovarselDataV3FileName",
+            "value": "GjenpartNabovarsel"
+        },
+        {
             "id": "back",
             "value": "Forrige"
         },

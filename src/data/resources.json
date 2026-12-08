@@ -1,5 +1,53 @@
 [
     {
+        "id": "altinn.dispensasjonssoeknadDataV1FileName",
+        "values": {
+            "nb": "Dispensasjonssoeknad",
+            "nn": "Dispensasjonssoeknad",
+            "en": "DispensationApplication"
+        }
+    },
+    {
+        "id": "altinn.dispensasjonsvarselDataV1FileName",
+        "values": {
+            "nb": "Dispensasjonsvarsel",
+            "nn": "Dispensasjonsvarsel",
+            "en": "DispensationNotice"
+        }
+    },
+    {
+        "id": "altinn.eiendommerSomInngaarIPlanomraadetFileNameLocal",
+        "values": {
+            "nb": "EiendommerSomInngaarIPlanomraadet",
+            "nn": "EigedommarSomInngaarIPlanomraadet",
+            "en": "PropertiesIncludedInThePlanningArea"
+        }
+    },
+    {
+        "id": "altinn.endringAvRolleIByggesakenDataV1FileName",
+        "values": {
+            "nb": "EndringAvRolleIByggesaken",
+            "nn": "EndringAvRolleIByggesaka",
+            "en": "ChangeOfRoleInTheBuildingCase"
+        }
+    },
+    {
+        "id": "altinn.gjennomfoeringsplanDataV7FileName",
+        "values": {
+            "nb": "Gjennomfoeringsplan",
+            "nn": "Gjennomfoeringsplan",
+            "en": "ImplementationPlan"
+        }
+    },
+    {
+        "id": "altinn.gjenpartNabovarselDataV3FileName",
+        "values": {
+            "nb": "GjenpartNabovarsel",
+            "nn": "GjenpartNabovarsel",
+            "en": "CopyOfNeighborNotice"
+        }
+    },
+    {
         "id": "back",
         "values": {
             "nb": "Forrige",
