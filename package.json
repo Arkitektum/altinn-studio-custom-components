@@ -1,6 +1,6 @@
 {
     "name": "@arkitektum/altinn-studio-custom-components",
-    "version": "17.14.9",
+    "version": "17.14.10",
     "description": "Custom components for Altinn Studio",
     "license": "MIT",
     "main": "dist/main.js",
