@@ -830,6 +830,10 @@
             "value": "Navn på planen"
         },
         {
+            "id": "resource.navnPaaTiltakshaver.title",
+            "value": "Navn på tiltakshaver"
+        },
+        {
             "id": "resource.nummer.short",
             "value": "Nr."
         },
@@ -860,6 +864,10 @@
         {
             "id": "resource.organisasjonsnummer.title",
             "value": "Organisasjonsnummer"
+        },
+        {
+            "id": "resource.organisasjonsnummerTilTiltakshaver.title",
+            "value": "Organisasjonsnummer til tiltakshaver"
         },
         {
             "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
