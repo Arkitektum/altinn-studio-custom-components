@@ -16,6 +16,14 @@
         }
     },
     {
+        "id": "resource.adresseTilEiendomByggested.title",
+        "values": {
+            "nb": "Adresse til eiendom/byggested",
+            "nn": "Adresse til eigedom/byggestad",
+            "en": "Address of property/construction site"
+        }
+    },
+    {
         "id": "resource.alternativReferanse.title",
         "values": {
             "nb": "Alternativ referanse",
@@ -842,6 +850,14 @@
         }
     },
     {
+        "id": "resource.feilITiltakshaver.title",
+        "values": {
+            "nb": "Feil i tiltakshaver",
+            "nn": "Feil i tiltakshavar",
+            "en": "Error in developer"
+        }
+    },
+    {
         "id": "resource.felt.title",
         "values": {
             "nb": "Felt",
@@ -914,6 +930,14 @@
         }
     },
     {
+        "id": "resource.forrige.title",
+        "values": {
+            "nb": "Forrige",
+            "nn": "Førre",
+            "en": "Previous"
+        }
+    },
+    {
         "id": "resource.forslagsstiller.title",
         "values": {
             "nb": "Forslagsstiller",
@@ -983,6 +1007,22 @@
             "nb": "Søknaden og all relevant dokumentasjon er skrevet/oversatt til norsk, svensk eller dansk.",
             "nn": "Søknaden og all relevant dokumentasjon er skriven/omsett til norsk, svensk eller dansk.",
             "en": "The application and all relevant documentation are written in or translated into Norwegian, Swedish or Danish."
+        }
+    },
+    {
+        "id": "resource.giDittSamtykke.title",
+        "values": {
+            "nb": "Gi ditt samtykke",
+            "nn": "Gje ditt samtykke",
+            "en": "Give your consent"
+        }
+    },
+    {
+        "id": "resource.giSamtykke.title",
+        "values": {
+            "nb": "Gi samtykke",
+            "nn": "Gje samtykke",
+            "en": "Give consent"
         }
     },
     {
@@ -1159,6 +1199,14 @@
             "nb": "Informasjon til sakssystem",
             "nn": "Informasjon til sakssystem",
             "en": "Information to the case management system"
+        }
+    },
+    {
+        "id": "resource.instansinfo.title",
+        "values": {
+            "nb": "Instansinfo",
+            "nn": "Instansinfo",
+            "en": "Instance information"
         }
     },
     {
@@ -1426,6 +1474,14 @@
         }
     },
     {
+        "id": "resource.manglerPreutfyllingAvTS.title",
+        "values": {
+            "nb": "Mangler preutfylling av TS",
+            "nn": "Manglar føreutfylling av TS",
+            "en": "Missing pre-filling of TS"
+        }
+    },
+    {
         "id": "resource.merknaderNabovarsel.header",
         "values": {
             "nb": "Har du merknader til nabovarselet?",
@@ -1534,11 +1590,27 @@
         }
     },
     {
+        "id": "resource.navnPaaAnsvarligSoeker.title",
+        "values": {
+            "nb": "Navn på ansvarlig søker",
+            "nn": "Namn på ansvarleg søkjar",
+            "en": "Name of responsible applicant"
+        }
+    },
+    {
         "id": "resource.navnPaaPlanen.title",
         "values": {
             "nb": "Navn på planen",
             "nn": "Namn på planen",
             "en": "Name of the plan"
+        }
+    },
+    {
+        "id": "resource.neste.title",
+        "values": {
+            "nb": "Neste",
+            "nn": "Neste",
+            "en": "Next"
         }
     },
     {
@@ -1619,6 +1691,14 @@
             "nb": "Oversendelse er lastet opp",
             "nn": "Oversending er lasta opp",
             "en": "Submission has been uploaded"
+        }
+    },
+    {
+        "id": "resource.oversiktOverVedlegg.title",
+        "values": {
+            "nb": "Oversikt over vedlegg",
+            "nn": "Oversikt over vedlegg",
+            "en": "Overview of attachments"
         }
     },
     {
@@ -2430,6 +2510,14 @@
         }
     },
     {
+        "id": "resource.seOgGodkjennByggesoeknad.title",
+        "values": {
+            "nb": "Se og godkjenn byggesøknad",
+            "nn": "Sjå og godkjenn byggesøknad",
+            "en": "View and approve building application"
+        }
+    },
+    {
         "id": "resource.signer.title",
         "values": {
             "nb": "Signér",
@@ -2587,6 +2675,22 @@
             "nb": "Tiltakstyper i byggesaken",
             "nn": "Tiltakstypar i byggjesaka",
             "en": "Project types in the building case"
+        }
+    },
+    {
+        "id": "resource.soeknadMedVedlegg.title",
+        "values": {
+            "nb": "Søknad med vedlegg",
+            "nn": "Søknad med vedlegg",
+            "en": "Application with attachments"
+        }
+    },
+    {
+        "id": "resource.somTiltakshaverHarDu.title",
+        "values": {
+            "nb": "Som tiltakshaver har du",
+            "nn": "Som tiltakshavar har du",
+            "en": "As the developer, you have"
         }
     },
     {

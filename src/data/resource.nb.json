@@ -10,6 +10,10 @@
             "value": "Adresse"
         },
         {
+            "id": "resource.adresseTilEiendomByggested.title",
+            "value": "Adresse til eiendom/byggested"
+        },
+        {
             "id": "resource.alternativReferanse.title",
             "value": "Alternativ referanse"
         },
@@ -422,6 +426,10 @@
             "value": "FDV: Det bekreftes at dokumentasjon om forvaltning, drift og vedlikehold av bygget enten er overlevert byggverkets eier, eller at dette ikke er relevant."
         },
         {
+            "id": "resource.feilITiltakshaver.title",
+            "value": "Feil i tiltakshaver"
+        },
+        {
             "id": "resource.felt.title",
             "value": "Felt"
         },
@@ -458,6 +466,10 @@
             "value": "Formål"
         },
         {
+            "id": "resource.forrige.title",
+            "value": "Forrige"
+        },
+        {
             "id": "resource.forslagsstiller.title",
             "value": "Forslagsstiller"
         },
@@ -492,6 +504,14 @@
         {
             "id": "resource.generelleVilkaar.norskSvenskDansk.true.title",
             "value": "Søknaden og all relevant dokumentasjon er skrevet/oversatt til norsk, svensk eller dansk."
+        },
+        {
+            "id": "resource.giDittSamtykke.title",
+            "value": "Gi ditt samtykke"
+        },
+        {
+            "id": "resource.giSamtykke.title",
+            "value": "Gi samtykke"
         },
         {
             "id": "resource.gjennomfoeringsplan.description",
@@ -580,6 +600,10 @@
         {
             "id": "resource.informasjonTilSaksystem.title",
             "value": "Informasjon til sakssystem"
+        },
+        {
+            "id": "resource.instansinfo.title",
+            "value": "Instansinfo"
         },
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
@@ -714,6 +738,10 @@
             "value": "Lovreferanse"
         },
         {
+            "id": "resource.manglerPreutfyllingAvTS.title",
+            "value": "Mangler preutfylling av TS"
+        },
+        {
             "id": "resource.merknaderNabovarsel.header",
             "value": "Har du merknader til nabovarselet?"
         },
@@ -766,8 +794,16 @@
             "value": "Navn"
         },
         {
+            "id": "resource.navnPaaAnsvarligSoeker.title",
+            "value": "Navn på ansvarlig søker"
+        },
+        {
             "id": "resource.navnPaaPlanen.title",
             "value": "Navn på planen"
+        },
+        {
+            "id": "resource.neste.title",
+            "value": "Neste"
         },
         {
             "id": "resource.nummer.short",
@@ -808,6 +844,10 @@
         {
             "id": "resource.oversendelseErLastetOpp.title",
             "value": "Oversendelse er lastet opp"
+        },
+        {
+            "id": "resource.oversiktOverVedlegg.title",
+            "value": "Oversikt over vedlegg"
         },
         {
             "id": "resource.overskrift.title",
@@ -1214,6 +1254,10 @@
             "value": "Ansvarlig utførende bekrefter at utførelsen er i samsvar med produksjonsunderlaget."
         },
         {
+            "id": "resource.seOgGodkjennByggesoeknad.title",
+            "value": "Se og godkjenn byggesøknad"
+        },
+        {
             "id": "resource.signer.title",
             "value": "Signér"
         },
@@ -1292,6 +1336,14 @@
         {
             "id": "resource.soeknadGjelder.type.kode.title",
             "value": "Tiltakstyper i byggesaken"
+        },
+        {
+            "id": "resource.soeknadMedVedlegg.title",
+            "value": "Søknad med vedlegg"
+        },
+        {
+            "id": "resource.somTiltakshaverHarDu.title",
+            "value": "Som tiltakshaver har du"
         },
         {
             "id": "resource.status.title",

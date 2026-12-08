@@ -10,6 +10,10 @@
             "value": "Address"
         },
         {
+            "id": "resource.adresseTilEiendomByggested.title",
+            "value": "Address of property/construction site"
+        },
+        {
             "id": "resource.alternativReferanse.title",
             "value": "Alternative reference"
         },
@@ -422,6 +426,10 @@
             "value": "FDV: It is confirmed that documentation on the management, operation and maintenance of the building has either been handed over to the owner of the building, or that this is not relevant."
         },
         {
+            "id": "resource.feilITiltakshaver.title",
+            "value": "Error in developer"
+        },
+        {
             "id": "resource.felt.title",
             "value": "Field"
         },
@@ -458,6 +466,10 @@
             "value": "Purpose"
         },
         {
+            "id": "resource.forrige.title",
+            "value": "Previous"
+        },
+        {
             "id": "resource.forslagsstiller.title",
             "value": "Plan proponent"
         },
@@ -492,6 +504,14 @@
         {
             "id": "resource.generelleVilkaar.norskSvenskDansk.true.title",
             "value": "The application and all relevant documentation are written in or translated into Norwegian, Swedish or Danish."
+        },
+        {
+            "id": "resource.giDittSamtykke.title",
+            "value": "Give your consent"
+        },
+        {
+            "id": "resource.giSamtykke.title",
+            "value": "Give consent"
         },
         {
             "id": "resource.gjennomfoeringsplan.description",
@@ -580,6 +600,10 @@
         {
             "id": "resource.informasjonTilSaksystem.title",
             "value": "Information to the case management system"
+        },
+        {
+            "id": "resource.instansinfo.title",
+            "value": "Instance information"
         },
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
@@ -714,6 +738,10 @@
             "value": "Legal reference"
         },
         {
+            "id": "resource.manglerPreutfyllingAvTS.title",
+            "value": "Missing pre-filling of TS"
+        },
+        {
             "id": "resource.merknaderNabovarsel.header",
             "value": "Do you have comments on the neighbour notification?"
         },
@@ -766,8 +794,16 @@
             "value": "Name"
         },
         {
+            "id": "resource.navnPaaAnsvarligSoeker.title",
+            "value": "Name of responsible applicant"
+        },
+        {
             "id": "resource.navnPaaPlanen.title",
             "value": "Name of the plan"
+        },
+        {
+            "id": "resource.neste.title",
+            "value": "Next"
         },
         {
             "id": "resource.nummer.short",
@@ -808,6 +844,10 @@
         {
             "id": "resource.oversendelseErLastetOpp.title",
             "value": "Submission has been uploaded"
+        },
+        {
+            "id": "resource.oversiktOverVedlegg.title",
+            "value": "Overview of attachments"
         },
         {
             "id": "resource.overskrift.title",
@@ -1214,6 +1254,10 @@
             "value": "The responsible contractor confirms that the execution complies with the production documentation."
         },
         {
+            "id": "resource.seOgGodkjennByggesoeknad.title",
+            "value": "View and approve building application"
+        },
+        {
             "id": "resource.signer.title",
             "value": "Sign"
         },
@@ -1292,6 +1336,14 @@
         {
             "id": "resource.soeknadGjelder.type.kode.title",
             "value": "Project types in the building case"
+        },
+        {
+            "id": "resource.soeknadMedVedlegg.title",
+            "value": "Application with attachments"
+        },
+        {
+            "id": "resource.somTiltakshaverHarDu.title",
+            "value": "As the developer, you have"
         },
         {
             "id": "resource.status.title",
