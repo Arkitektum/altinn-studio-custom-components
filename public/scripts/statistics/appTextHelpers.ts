@@ -3,7 +3,7 @@ import { getComponentTextIds, isAltinnAnsweredTextId, isTextResourceId } from ".
 
 /**
  * How an app stands with a text id the package does not have:
- * - used: the app has a text for it, and a component, the footer or an option list names it.
+ * - used: the app has a text for it, and a component, the footer, an option list or the process names it.
  * - unused: the app has a text for it that nothing names.
  * - altinn: the app has a text for it that nothing names, for an id Altinn reads or has a text of its own for.
  * - missing: something in the app names it, and neither the app nor the package has a text for it.
@@ -62,7 +62,7 @@ function isShownText(value: unknown): value is string {
 /**
  * Indexes, for each app, the text ids its layouts name, with the layouts and components that name them.
  *
- * @param {Array<Object>} layouts - The layouts to read, one entry per layout, the footer and the option lists included.
+ * @param {Array<Object>} layouts - The layouts to read, one entry per layout, the footer, the option lists and the process included.
  * @returns {Map} For each app key, each id it names, with its usage by layout.
  */
 function getTextIdUsageByApp(layouts: FlattenedLayout[] | undefined) {
@@ -117,11 +117,11 @@ function getPackageIdsWithSameValue(
  * package has a text for, each with every app concerned and the values the apps give it.
  *
  * An id is named by a custom component's resource bindings, by the text resource bindings and option texts of one of
- * Altinn's own components, by a ["text", id] expression, by the footer or by an option list. A binding on one of
+ * Altinn's own components, by a ["text", id] expression, by the footer, by an option list or by a PDF file name in the process. A binding on one of
  * Altinn's own components may be literal text, so only a binding that reads as an id counts as missing, and the ids
  * Altinn answers itself are never missing.
  *
- * @param {Array<Object>} layouts - The layouts to read, one entry per layout, the footer and the option lists included.
+ * @param {Array<Object>} layouts - The layouts to read, one entry per layout, the footer, the option lists and the process included.
  * @param {Array<Object>} appResourceValues - Each app's own texts: { appOwner, appName, resourceValues: [{ id, values }] }.
  * @param {Array<Object>} defaultTextResources - The package's texts: [{ id, values }].
  * @returns {AppTextEntry[]} One entry per id, by id.

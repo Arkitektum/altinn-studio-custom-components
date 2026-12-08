@@ -232,7 +232,7 @@ export function renderAppTextsPage(containerElement: HTMLElement, { keepFilters 
     const introElement = document.createElement("p");
     introElement.classList.add("page-intro");
     introElement.textContent =
-        "The text ids apps have texts for that the package does not, and the ids an app names that neither it nor the package has a text for. An id counts as named when a component, the footer or an option list binds it, or a text expression reads it.";
+        "The text ids apps have texts for that the package does not, and the ids an app names that neither it nor the package has a text for. An id counts as named when a component, the footer, an option list or a PDF file name in process.bpmn binds it, or a text expression reads it.";
     containerElement.appendChild(introElement);
     containerElement.append(...renderAppTextFilters(containerElement, entries));
     containerElement.appendChild(renderAppTextList(filterAppTextsBySelectedFilters(entries), entries?.length ?? 0));

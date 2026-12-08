@@ -58,6 +58,8 @@ export interface DisplayLayoutEntry {
     optionLists?: { id: string; path: string; options: ApiValue[] }[];
     /** The items of the app's footer, null when it has none. */
     footer?: ApiValue[] | null;
+    /** The text resource keys the app's process.bpmn names as PDF file names (filenameTextResourceKey), null when it has no process.bpmn. */
+    processTextResourceKeys?: string[] | null;
     [key: string]: ApiValue;
 }
 

@@ -9,7 +9,11 @@ import { variantLabel } from "./subformDataModelRenderers.ts";
 /** What each status is called on the page, and the indicator class it is marked with. Used is the normal case, so it has no marker. */
 const STATUS_LABELS: Record<AppTextStatus, { label: string; title: string; className: string | null }> = {
     used: { label: "Used", title: "", className: null },
-    unused: { label: "Unused", title: "The app has this text, but no layout, footer or option list names it", className: "indicator-unused" },
+    unused: {
+        label: "Unused",
+        title: "The app has this text, but no layout, footer, option list or process.bpmn names it",
+        className: "indicator-unused"
+    },
     altinn: {
         label: "Answered by Altinn",
         title: "No layout names this id, but Altinn reads it or has a text of its own for it, which the app's text replaces",

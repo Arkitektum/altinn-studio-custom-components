@@ -8,6 +8,7 @@ import {
     hasPackageTextWithSameValue,
     isSharedAppText
 } from "./appTextHelpers.ts";
+import { flattenTextSources } from "./displayLayoutHelpers.ts";
 
 function layout(appName: string, layoutName: string, components: unknown[], extra: Partial<FlattenedLayout> = {}): FlattenedLayout {
     return { appOwner: "dibk", appName, layoutName, layout: { data: { layout: components } }, ...extra } as FlattenedLayout;
@@ -98,6 +99,18 @@ describe("getAppTextUsage", () => {
             "valg.ja:used"
         ]);
         expect(entry(result, "kommune.oslo")!.apps[0]!.layouts.map((usage) => usage.layoutName)).toEqual(["options/kommuner"]);
+    });
+
+    it("counts a PDF file name key in the app's process.bpmn as used by that app only", () => {
+        const fileName = { id: "altinn.dispensasjonssoeknadDataV1FileName", values: { nb: "Dispensasjonssøknad" } };
+        const result = getAppTextUsage(
+            flattenTextSources([{ appOwner: "dibk", appName: "a-v1", processTextResourceKeys: [fileName.id, "altinn.mangler.FileName"] }]),
+            [appTexts("a-v1", [fileName]), appTexts("b-v1", [fileName])],
+            packageTexts
+        );
+        expect(statuses(entry(result, fileName.id))).toEqual(["dibk/a-v1:used", "dibk/b-v1:unused"]);
+        expect(entry(result, fileName.id)!.apps[0]!.layouts.map((usage) => usage.layoutName)).toEqual(["process"]);
+        expect(statuses(entry(result, "altinn.mangler.FileName"))).toEqual(["dibk/a-v1:missing"]);
     });
 
     it("finds the ids an app names that neither it nor the package has, but not literal text or the ids Altinn answers", () => {

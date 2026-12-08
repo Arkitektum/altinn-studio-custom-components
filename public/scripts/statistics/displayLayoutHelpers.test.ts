@@ -100,8 +100,46 @@ describe("flattenTextSources", () => {
         ]);
     });
 
+    it("reads the process as one entry with a component per PDF file name key", () => {
+        const displayLayouts = [
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                footer: null,
+                processTextResourceKeys: ["altinn.formPdfFileName", "altinn.dispensasjonssoeknadDataV1FileName"]
+            }
+        ];
+        expect(flattenTextSources(displayLayouts)).toEqual([
+            {
+                appOwner: "o",
+                appName: "a",
+                dataType: "DT",
+                layoutName: "process",
+                path: "App/config/process/process.bpmn",
+                layout: {
+                    data: {
+                        layout: [
+                            { id: "pdf-1", type: "PdfConfig", textResourceBindings: { filenameTextResourceKey: "altinn.formPdfFileName" } },
+                            {
+                                id: "pdf-2",
+                                type: "PdfConfig",
+                                textResourceBindings: { filenameTextResourceKey: "altinn.dispensasjonssoeknadDataV1FileName" }
+                            }
+                        ]
+                    }
+                }
+            }
+        ]);
+    });
+
     it("answers nothing for an app with neither, or for non-array input", () => {
         expect(flattenTextSources([{ appOwner: "o", appName: "a", displayLayouts: [] }])).toEqual([]);
+        expect(flattenTextSources([{ appOwner: "o", appName: "a", displayLayouts: [], processTextResourceKeys: [] }])).toEqual([]);
+        expect(flattenTextSources([{ appOwner: "o", appName: "a", displayLayouts: [], processTextResourceKeys: null }])).toEqual([]);
+        expect(
+            flattenTextSources([{ appOwner: "o", appName: "a", displayLayouts: [], processTextResourceKeys: [null, 3] as unknown as string[] }])
+        ).toEqual([]);
         expect(flattenTextSources(undefined)).toEqual([]);
     });
 });

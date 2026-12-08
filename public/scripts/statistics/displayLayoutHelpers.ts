@@ -76,10 +76,11 @@ export function flattenFormLayouts(displayLayouts: DisplayLayoutEntry[] | undefi
 /**
  * Turns the other files of each app that bind text resources into layout entries, so the text resource checks read
  * them the way they read a page: the footer as one entry whose components are its items, each with its title and
- * target as text resource bindings, and each option list as one entry holding a single component with its options.
+ * target as text resource bindings, each option list as one entry holding a single component with its options, and
+ * the process as one entry with a component per PDF file name key its process.bpmn names.
  *
  * @param {Array<Object>} displayLayouts - The array of app display layout entries.
- * @returns {Array<Object>} An array of entries like flattenFormLayouts answers, named "footer" and "options/<id>".
+ * @returns {Array<Object>} An array of entries like flattenFormLayouts answers, named "footer", "options/<id>" and "process".
  */
 export function flattenTextSources(displayLayouts: DisplayLayoutEntry[] | undefined): FlattenedLayout[] {
     return getAppEntries(displayLayouts).flatMap((entry: ApiValue) => {
@@ -110,7 +111,28 @@ export function flattenTextSources(displayLayouts: DisplayLayoutEntry[] | undefi
             path: optionList?.path,
             layout: { data: { layout: [{ id: optionList?.id, type: "OptionList", options: optionList?.options }] } }
         }));
-        return [...footer, ...optionLists];
+        const processKeys = Array.isArray(entry?.processTextResourceKeys)
+            ? entry.processTextResourceKeys.filter((key: unknown) => typeof key === "string")
+            : [];
+        const process = processKeys.length
+            ? [
+                  {
+                      ...app,
+                      layoutName: "process",
+                      path: "App/config/process/process.bpmn",
+                      layout: {
+                          data: {
+                              layout: processKeys.map((key: string, index: number) => ({
+                                  id: `pdf-${index + 1}`,
+                                  type: "PdfConfig",
+                                  textResourceBindings: { filenameTextResourceKey: key }
+                              }))
+                          }
+                      }
+                  }
+              ]
+            : [];
+        return [...footer, ...optionLists, ...process];
     });
 }
 
