@@ -1,5 +1,11 @@
 import type { ApiValue, Layout, LayoutComponent } from "./types.ts";
-import { filterResources, filterResourcesByApplication, filterTextResourcesByTextInput, getResourcesWithSameValue } from "./filters.ts";
+import {
+    filterLocalResourcesUnusedInApplication,
+    filterResources,
+    filterResourcesByApplication,
+    filterTextResourcesByTextInput,
+    getResourcesWithSameValue
+} from "./filters.ts";
 import {
     renderApplicationFilter,
     renderFormFilter,
@@ -286,6 +292,17 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
         unusedIndicatorElement.classList.add("indicator", "indicator-unused");
         unusedIndicatorElement.innerHTML = "Unused";
         resourceIdElement.appendChild(unusedIndicatorElement);
+    } else if (textResource?.presence === "local") {
+        // Each app's copy is its own, so a copy nothing in its app names can be removed from that app.
+        const appCount = textResource.usage?.length ?? 0;
+        const unusedCount = textResource.usage?.filter((usage: ApiValue) => usage?.unused === true).length ?? 0;
+        if (unusedCount > 0) {
+            const unusedIndicatorElement = document.createElement("span");
+            unusedIndicatorElement.classList.add("indicator", "indicator-unused");
+            unusedIndicatorElement.title = "Nothing in the app names its own copy of this text";
+            unusedIndicatorElement.textContent = unusedCount === appCount ? "Unused" : `Unused in ${unusedCount} of ${appCount} apps`;
+            resourceIdElement.appendChild(unusedIndicatorElement);
+        }
     }
     if (textResource?.overriddenEverywhere === true) {
         const overriddenIndicatorElement = document.createElement("span");
@@ -416,7 +433,10 @@ export function filterTextResourcesBySelectedFilters(textResources: ApiValue) {
     const selectedForm = globalThis.selectedForm || "";
     let filteredResources = filterTextResourcesByTextInput(textResources, textFilter, matchBy);
     filteredResources = filterResources(filteredResources, selectedFilter);
-    return filterResourcesByApplication(filteredResources, selectedAppOwner, selectedAppName, selectedForm);
+    filteredResources = filterResourcesByApplication(filteredResources, selectedAppOwner, selectedAppName, selectedForm);
+    return selectedFilter === "unused"
+        ? filterLocalResourcesUnusedInApplication(filteredResources, selectedAppOwner, selectedAppName)
+        : filteredResources;
 }
 
 /**

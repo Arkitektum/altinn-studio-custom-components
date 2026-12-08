@@ -6,6 +6,7 @@ import {
     filterComponentsByTextInput,
     filterComponentsByType,
     filterComponentsByUsage,
+    filterLocalResourcesUnusedInApplication,
     filterResources,
     filterResourcesByApplication,
     filterTextResourcesByTextInput,
@@ -59,6 +60,21 @@ describe("filterResources", () => {
         };
         const withPackageText = [...resources, packageText];
         expect(filterResources(withPackageText, "unused").map((r: ApiValue) => r.resource.id)).toEqual(["id1"]);
+    });
+
+    it("keeps a text an app has on its own when one of those apps does not name it", () => {
+        const local = (id: string, usage: ApiValue[]) => ({ usage, presence: "local", resource: { values: { nb: "Lokal" }, id } });
+        const withLocal = [
+            ...resources,
+            local("local.unused", [{ appOwner: "o", appName: "a", layouts: [], unused: true }]),
+            local("local.used", [{ appOwner: "o", appName: "a", layouts: [{ layoutName: "skjema" }] }]),
+            local("local.altinn", [{ appOwner: "o", appName: "a", layouts: [], answeredByAltinn: true }]),
+            local("local.partly", [
+                { appOwner: "o", appName: "a", layouts: [{ layoutName: "skjema" }] },
+                { appOwner: "o", appName: "b", layouts: [], unused: true }
+            ])
+        ];
+        expect(filterResources(withLocal, "unused").map((r: ApiValue) => r.resource.id)).toEqual(["id1", "local.unused", "local.partly"]);
     });
 
     it("filters resources overridden everywhere", () => {
@@ -118,6 +134,32 @@ describe("filterResources", () => {
     it("returns all resources for unknown filter", () => {
         const result = filterResources(resources, "unknown");
         expect(result).toHaveLength(resources.length);
+    });
+});
+
+describe("filterLocalResourcesUnusedInApplication", () => {
+    const resources = [
+        { usage: [], presence: "present", resource: { id: "package.unused" } },
+        {
+            usage: [
+                { appOwner: "o", appName: "a", layouts: [{ layoutName: "skjema" }] },
+                { appOwner: "o", appName: "b", layouts: [], unused: true }
+            ],
+            presence: "local",
+            resource: { id: "unused.in.b" }
+        },
+        { usage: [{ appOwner: "p", appName: "a", layouts: [], unused: true }], presence: "local", resource: { id: "unused.in.other.owner" } }
+    ];
+    const ids = (result: ApiValue) => result.map((r: ApiValue) => r.resource.id);
+
+    it("keeps a local text only where the chosen app's own copy is unused", () => {
+        expect(ids(filterLocalResourcesUnusedInApplication(resources, "o", "b"))).toEqual(["package.unused", "unused.in.b"]);
+        expect(ids(filterLocalResourcesUnusedInApplication(resources, "o", "a"))).toEqual(["package.unused"]);
+        expect(ids(filterLocalResourcesUnusedInApplication(resources, undefined, "a"))).toEqual(["package.unused", "unused.in.other.owner"]);
+    });
+
+    it("keeps everything when no app is chosen", () => {
+        expect(filterLocalResourcesUnusedInApplication(resources, "", "")).toBe(resources);
     });
 });
 

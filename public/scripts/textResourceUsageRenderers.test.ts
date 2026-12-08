@@ -442,6 +442,28 @@ describe("a text an app has on its own", () => {
         expect(markers).toEqual([[], ["Unused"], ["Answered by Altinn"]]);
     });
 
+    it("tells on its row how many of the apps leave their copy unused", () => {
+        const rowMarker = (entry: ApiValue) =>
+            renderDefaultTextResourceListItem(entry, [entry]).querySelector(".resource-id .indicator-unused")?.textContent;
+        expect(rowMarker(local)).toBe("Unused in 1 of 3 apps");
+        expect(rowMarker({ ...local, usage: [local.usage[1]] })).toBe("Unused");
+        expect(rowMarker({ ...local, usage: [local.usage[0], local.usage[2]] })).toBeUndefined();
+    });
+
+    it("is unused for the chosen app only when that app's own copy is", () => {
+        const store = (choices: Record<string, string>) => Object.assign(globalThis, { textFilter: "", matchBy: "id", selectedForm: "", ...choices });
+        const ids = () => filterTextResourcesBySelectedFilters([local]).map((entry: ApiValue) => entry.resource.id);
+        store({ selectedFilter: "unused", selectedAppOwner: "dibk", selectedAppName: "b-v1" });
+        expect(ids()).toEqual(["planforslag.saksaar"]);
+        store({ selectedFilter: "unused", selectedAppOwner: "dibk", selectedAppName: "a-v1" });
+        expect(ids()).toEqual([]);
+        store({ selectedFilter: "unused", selectedAppOwner: "dibk", selectedAppName: "c-v1" });
+        expect(ids()).toEqual([]);
+        store({ selectedFilter: "local", selectedAppOwner: "dibk", selectedAppName: "a-v1" });
+        expect(ids()).toEqual(["planforslag.saksaar"]);
+        store({ selectedFilter: "", selectedAppOwner: "", selectedAppName: "" });
+    });
+
     it("shows an id, a value, an app name and a duplicate's id as text, never as markup", () => {
         const el = renderDefaultTextResourceListItem(
             {

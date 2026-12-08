@@ -4,7 +4,7 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *
  * @param {Array<Object>} resources - The array of resource objects to filter.
  * @param {string} filterValue - The filter criteria. Can be one of:
- *   - "unused": Returns resources with no usage, other than those the package itself shows (usedByPackage).
+ *   - "unused": Returns resources with no usage, other than those the package itself shows (usedByPackage), and the texts apps have on their own that at least one of those apps does not name.
  *   - "overridden": Returns resources every app using them replaces with its own text.
  *   - "overridden-with-same-value": Returns resources some app using them has its own copy of with the same text.
  *   - "used-once": Returns resources used exactly once.
@@ -25,8 +25,10 @@ export function filterResources(resources: ApiValue, filterValue: string) {
     const isPackageCheck = (res: ApiValue) => res?.presence !== "local";
     switch (filterValue) {
         case "unused":
-            return resources.filter(
-                (res: ApiValue) => res?.usage?.length === 0 && res?.missingFromDefaultTextResources !== true && res?.resource?.usedByPackage !== true
+            return resources.filter((res: ApiValue) =>
+                res?.presence === "local"
+                    ? res?.usage?.some((usage: ApiValue) => usage?.unused === true)
+                    : res?.usage?.length === 0 && res?.missingFromDefaultTextResources !== true && res?.resource?.usedByPackage !== true
             );
         case "overridden":
             return resources.filter((res: ApiValue) => res?.overriddenEverywhere === true);
@@ -107,6 +109,27 @@ export function filterResourcesByApplication(resources: ApiValue, appOwner: stri
                 (!form || usage.layouts?.some((layout: ApiValue) => isSelectedForm(layout, form)))
         );
     });
+}
+
+/**
+ * Narrows the unused filter to one app: a text apps have on their own (presence "local") is kept only when the chosen app's own copy is unused, since each app's copy is its own and only that app can use it. The package's resources pass through.
+ *
+ * @param {Array<Object>} resources - The resources the unused filter kept.
+ * @param {string} appOwner - The owner of the chosen app, or falsy for any.
+ * @param {string} appName - The name of the chosen app, or falsy for any.
+ * @returns {Array<Object>} The resources unused in the chosen app.
+ */
+export function filterLocalResourcesUnusedInApplication(resources: ApiValue, appOwner: string | undefined, appName: string | undefined) {
+    if (!appOwner && !appName) {
+        return resources;
+    }
+    return resources.filter(
+        (res: ApiValue) =>
+            res?.presence !== "local" ||
+            res?.usage?.some(
+                (usage: ApiValue) => usage?.unused === true && (!appOwner || usage.appOwner === appOwner) && (!appName || usage.appName === appName)
+            )
+    );
 }
 
 /**
