@@ -2,6 +2,14 @@
     "language": "nn",
     "resources": [
         {
+            "id": "back",
+            "value": "Førre"
+        },
+        {
+            "id": "next",
+            "value": "Neste"
+        },
+        {
             "id": "resource.administrativEnhet.title",
             "value": "Administrativ eining"
         },
@@ -466,10 +474,6 @@
             "value": "Føremål"
         },
         {
-            "id": "resource.forrige.title",
-            "value": "Førre"
-        },
-        {
             "id": "resource.forslagsstiller.title",
             "value": "Forslagsstillar"
         },
@@ -800,10 +804,6 @@
         {
             "id": "resource.navnPaaPlanen.title",
             "value": "Namn på planen"
-        },
-        {
-            "id": "resource.neste.title",
-            "value": "Neste"
         },
         {
             "id": "resource.nummer.short",

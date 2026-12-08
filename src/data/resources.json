@@ -1,5 +1,21 @@
 [
     {
+        "id": "back",
+        "values": {
+            "nb": "Forrige",
+            "nn": "Førre",
+            "en": "Previous"
+        }
+    },
+    {
+        "id": "next",
+        "values": {
+            "nb": "Neste",
+            "nn": "Neste",
+            "en": "Next"
+        }
+    },
+    {
         "id": "resource.administrativEnhet.title",
         "values": {
             "nb": "Administrativ enhet",
@@ -930,14 +946,6 @@
         }
     },
     {
-        "id": "resource.forrige.title",
-        "values": {
-            "nb": "Forrige",
-            "nn": "Førre",
-            "en": "Previous"
-        }
-    },
-    {
         "id": "resource.forslagsstiller.title",
         "values": {
             "nb": "Forslagsstiller",
@@ -1603,14 +1611,6 @@
             "nb": "Navn på planen",
             "nn": "Namn på planen",
             "en": "Name of the plan"
-        }
-    },
-    {
-        "id": "resource.neste.title",
-        "values": {
-            "nb": "Neste",
-            "nn": "Neste",
-            "en": "Next"
         }
     },
     {

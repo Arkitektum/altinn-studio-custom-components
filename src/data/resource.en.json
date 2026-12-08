@@ -2,6 +2,14 @@
     "language": "en",
     "resources": [
         {
+            "id": "back",
+            "value": "Previous"
+        },
+        {
+            "id": "next",
+            "value": "Next"
+        },
+        {
             "id": "resource.administrativEnhet.title",
             "value": "Administrative unit"
         },
@@ -466,10 +474,6 @@
             "value": "Purpose"
         },
         {
-            "id": "resource.forrige.title",
-            "value": "Previous"
-        },
-        {
             "id": "resource.forslagsstiller.title",
             "value": "Plan proponent"
         },
@@ -800,10 +804,6 @@
         {
             "id": "resource.navnPaaPlanen.title",
             "value": "Name of the plan"
-        },
-        {
-            "id": "resource.neste.title",
-            "value": "Next"
         },
         {
             "id": "resource.nummer.short",
