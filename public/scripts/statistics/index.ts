@@ -4,7 +4,7 @@ import type { AppTextEntry } from "./appTextHelpers.ts";
 import { fetchDefaultTextResources, getUpdatedApiData } from "./apiHelpers.ts";
 import { flattenAppLayouts, flattenFormLayouts, flattenTextSources } from "./displayLayoutHelpers.ts";
 import { getAppResourceValuesForLanguage, getResourcesForLanguage } from "../textResourceGetters.ts";
-import { getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
+import { getAppTextCopyKey, getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
 import {
     getMissingAltinnResourceBindings,
     getMissingResourceBindings,
@@ -106,7 +106,7 @@ export function getMissingResourceBindingsWithUsage(
 
 /**
  * Every entry of the resource usage list: the package's text resources, the ones the layouts name that the package
- * does not have, and the texts apps have on their own that nothing else in the list covers.
+ * does not have, and the apps' own copies of texts the package does not have that no other entry lists.
  *
  * @param {Array<Object>} displayLayouts - The layouts to read, one entry per layout.
  * @param {Array<Object>} appResourceValues - Each app's own text resources.
@@ -126,12 +126,17 @@ export function getAllTextResourceUsage(
         appResourceValues,
         defaultTextResources
     );
-    const localValueIds: Set<string> = new Set(missingResourcesWithLocalValueUsage.map((entry: ApiValue) => entry?.resource?.id));
+    // An app's copy listed as a missing id's local value is not listed again, but another app's copy of that id is.
+    const listedCopies: Set<string> = new Set(
+        missingResourcesWithLocalValueUsage.flatMap((entry: ApiValue) =>
+            (entry?.usage ?? []).map((usage: ApiValue) => getAppTextCopyKey(entry?.resource?.id, usage))
+        )
+    );
     return [
         ...textResourceUsage,
         ...missingResourcesUsage,
         ...missingResourcesWithLocalValueUsage,
-        ...getLocalOnlyTextResourceUsage(appTextUsage, localValueIds)
+        ...getLocalOnlyTextResourceUsage(appTextUsage, listedCopies)
     ];
 }
 

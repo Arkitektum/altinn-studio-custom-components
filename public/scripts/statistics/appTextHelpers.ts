@@ -140,22 +140,33 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
 }
 
 /**
+ * Names one app's copy of a text, as the list of copies listed already holds it.
+ *
+ * @param {string} id - The text id.
+ * @param {Object} app - The app: { appOwner, appName }.
+ * @returns {string} The key.
+ */
+export function getAppTextCopyKey(id: string, app: { appOwner?: string; appName?: string }): string {
+    return `${id}\n${appTextAppKey(app)}`;
+}
+
+/**
  * The texts apps have that the package does not, as entries for the resource usage list, marked with the presence
  * "local": one per id and value, with every app giving that value. An app that does not name the id is listed with no
  * layouts, marked unused, or answered by Altinn when Altinn reads the id itself.
  *
  * @param {AppTextEntry[]} entries - The app texts, from getAppTextUsage.
- * @param {Set<string>} listedIds - The ids the list has an entry for already, such as the missing ones with a local value.
+ * @param {Set<string>} listedCopies - The apps' copies the list has an entry for already, such as the missing ids
+ *   with a local value, as getAppTextCopyKey names them. Another app's copy of the same id is still listed here.
  * @returns {Array<Object>} The entries: { resource: { id, values }, usage, presence: "local" }.
  */
-export function getLocalOnlyTextResourceUsage(entries: AppTextEntry[] | undefined, listedIds: Set<string>) {
-    return (entries ?? [])
-        .filter((entry) => !listedIds.has(entry.id))
-        .flatMap((entry) =>
-            entry.variants.map((variant, index) => ({
+export function getLocalOnlyTextResourceUsage(entries: AppTextEntry[] | undefined, listedCopies: Set<string>) {
+    return (entries ?? []).flatMap((entry) =>
+        entry.variants
+            .map((variant, index) => ({
                 resource: { id: entry.id, values: variant.values },
                 usage: entry.apps
-                    .filter((app) => app.variant === index)
+                    .filter((app) => app.variant === index && !listedCopies.has(getAppTextCopyKey(entry.id, app)))
                     .map((app) => ({
                         appOwner: app.appOwner,
                         appName: app.appName,
@@ -165,5 +176,6 @@ export function getLocalOnlyTextResourceUsage(entries: AppTextEntry[] | undefine
                     })),
                 presence: "local"
             }))
-        );
+            .filter((row) => row.usage.length > 0)
+    );
 }

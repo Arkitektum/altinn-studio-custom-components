@@ -138,4 +138,24 @@ describe("applyApiData", () => {
         const local = globalThis.allTextResourceUsage.filter((entry: ApiValue) => entry.presence === "local");
         expect(local.map((entry: ApiValue) => entry.resource.id)).toEqual(["appName", "planforslag.egen.tekst"]);
     });
+
+    it("lists another app's copy of an id one app's copy is listed with as a missing id's local value", () => {
+        const binding = { id: "c1", type: "Custom", tagName: "custom-field-data", resourceBindings: { title: "resource.custom.missing" } };
+        const apiData = apiDataWithComponent("first-v1", "custom-field-data");
+        apiData.displayLayouts[0]!.displayLayouts[0]!.layout.data.layout = [binding];
+        apiData.displayLayouts.push({ ...apiData.displayLayouts[0]!, appName: "second-v1", displayLayouts: [] });
+        const copy = { id: "resource.custom.missing", values: { nb: "Egen" } };
+        apiData.multilingualAppResourceValues = [
+            { appOwner: "dibk", appName: "first-v1", resourceValues: [copy] },
+            { appOwner: "dibk", appName: "second-v1", resourceValues: [copy] }
+        ];
+        applyApiData(apiData, "2026-12-09T10:00:00.000Z");
+        const rows = globalThis.allTextResourceUsage
+            .filter((entry: ApiValue) => entry.resource.id === "resource.custom.missing")
+            .map((entry: ApiValue) => [entry.presence, entry.usage.map((usage: ApiValue) => `${usage.appName}${usage.unused ? " unused" : ""}`)]);
+        expect(rows).toEqual([
+            ["localValue", ["first-v1"]],
+            ["local", ["second-v1 unused"]]
+        ]);
+    });
 });

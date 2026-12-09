@@ -1,7 +1,7 @@
 import type { AppTextEntry } from "./appTextHelpers.ts";
 import type { FlattenedLayout } from "../types.ts";
 
-import { getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
+import { getAppTextCopyKey, getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
 import { flattenTextSources } from "./displayLayoutHelpers.ts";
 
 function layout(appName: string, layoutName: string, components: unknown[], extra: Partial<FlattenedLayout> = {}): FlattenedLayout {
@@ -196,17 +196,37 @@ describe("getLocalOnlyTextResourceUsage", () => {
                 { id: "felles.tekst", values: { nb: "Felles" } },
                 { id: "allerede.listet", values: { nb: "X" } }
             ]),
-            appTexts("c-v1", [{ id: "felles.tekst", values: { nb: "Annen" } }])
+            appTexts("c-v1", [
+                { id: "felles.tekst", values: { nb: "Annen" } },
+                { id: "allerede.listet", values: { nb: "X" } }
+            ])
         ],
         packageTexts
     );
 
-    it("makes one entry per id and value, with the apps giving that value, and leaves out the ids listed already", () => {
-        const result = getLocalOnlyTextResourceUsage(entries, new Set(["allerede.listet"]));
-        expect(
-            result.map((entry) => `${entry.resource.id}=${entry.resource.values.nb}:${entry.usage.map((usage) => usage.appName).join(",")}`)
-        ).toEqual(["appName=A:a-v1", "felles.tekst=Felles:a-v1,b-v1", "felles.tekst=Annen:c-v1"]);
+    const rows = (result: ReturnType<typeof getLocalOnlyTextResourceUsage>) =>
+        result.map((entry) => `${entry.resource.id}=${entry.resource.values.nb}:${entry.usage.map((usage) => usage.appName).join(",")}`);
+
+    it("makes one entry per id and value, with the apps giving that value", () => {
+        const result = getLocalOnlyTextResourceUsage(entries, new Set());
+        expect(rows(result)).toEqual(["allerede.listet=X:b-v1,c-v1", "appName=A:a-v1", "felles.tekst=Felles:a-v1,b-v1", "felles.tekst=Annen:c-v1"]);
         expect(result.every((entry) => entry.presence === "local")).toBe(true);
+    });
+
+    it("leaves out the copies listed already, but keeps another app's copy of the same id", () => {
+        const listed = new Set([getAppTextCopyKey("allerede.listet", { appOwner: "dibk", appName: "b-v1" })]);
+        expect(rows(getLocalOnlyTextResourceUsage(entries, listed))).toEqual([
+            "allerede.listet=X:c-v1",
+            "appName=A:a-v1",
+            "felles.tekst=Felles:a-v1,b-v1",
+            "felles.tekst=Annen:c-v1"
+        ]);
+        listed.add(getAppTextCopyKey("allerede.listet", { appOwner: "dibk", appName: "c-v1" }));
+        expect(rows(getLocalOnlyTextResourceUsage(entries, listed))).toEqual([
+            "appName=A:a-v1",
+            "felles.tekst=Felles:a-v1,b-v1",
+            "felles.tekst=Annen:c-v1"
+        ]);
     });
 
     it("keeps where each app names the id, and marks the apps that do not", () => {
