@@ -34,6 +34,10 @@
             "value": "Next"
         },
         {
+            "id": "pdfPreviewText",
+            "value": "The document is a preview"
+        },
+        {
             "id": "resource.administrativEnhet.title",
             "value": "Administrative unit"
         },
@@ -1348,6 +1352,10 @@
         {
             "id": "resource.soeker.title",
             "value": "Applicant"
+        },
+        {
+            "id": "resource.soeknadenErSignertAv.title",
+            "value": "The application is signed by"
         },
         {
             "id": "resource.soeknadensHjemmeside.header",

@@ -34,6 +34,10 @@
             "value": "Neste"
         },
         {
+            "id": "pdfPreviewText",
+            "value": "Dokumentet er ein førehandsvising"
+        },
+        {
             "id": "resource.administrativEnhet.title",
             "value": "Administrativ eining"
         },
@@ -1348,6 +1352,10 @@
         {
             "id": "resource.soeker.title",
             "value": "Søkar"
+        },
+        {
+            "id": "resource.soeknadenErSignertAv.title",
+            "value": "Søknaden er signert av"
         },
         {
             "id": "resource.soeknadensHjemmeside.header",

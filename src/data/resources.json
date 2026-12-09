@@ -64,6 +64,14 @@
         }
     },
     {
+        "id": "pdfPreviewText",
+        "values": {
+            "nb": "Dokumentet er en forhåndsvisning",
+            "nn": "Dokumentet er ein førehandsvising",
+            "en": "The document is a preview"
+        }
+    },
+    {
         "id": "resource.administrativEnhet.title",
         "values": {
             "nb": "Administrativ enhet",
@@ -2705,6 +2713,14 @@
             "nb": "Søker",
             "nn": "Søkar",
             "en": "Applicant"
+        }
+    },
+    {
+        "id": "resource.soeknadenErSignertAv.title",
+        "values": {
+            "nb": "Søknaden er signert av",
+            "nn": "Søknaden er signert av",
+            "en": "The application is signed by"
         }
     },
     {
