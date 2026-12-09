@@ -24,6 +24,24 @@ describe("getResourceBindingsFromComponent", () => {
     });
 });
 
+describe("getResourceBindingsFromComponent for a custom component's textResourceBindings", () => {
+    const props = { type: "Custom", tagName: "custom-paragraph-text", textResourceBindings: { title: "tekst.tittel" } };
+
+    it("reads them as Altinn's bindings, since app-frontend looks them up", () => {
+        for (const componentType of ["altinn", "all"]) {
+            const set = new Set();
+            validators.getResourceBindingsFromComponent(set, props, componentType);
+            expect(set.has("tekst.tittel")).toBe(true);
+        }
+    });
+
+    it("does not read them as the custom component's own bindings", () => {
+        const set = new Set();
+        validators.getResourceBindingsFromComponent(set, props, "custom");
+        expect(set.has("tekst.tittel")).toBe(false);
+    });
+});
+
 describe("getResourceBindingsFromComponents", () => {
     it("adds from multiple components", () => {
         const set = new Set();
@@ -215,6 +233,15 @@ describe("getComponentTextIds", () => {
         } as ApiValue);
         expect(ids.has("egen.tittel")).toBe(true);
         expect(ids.has("uttrykk.tekst")).toBe(true);
+    });
+    it("reads a custom component's text resource bindings, which app-frontend hands it as text", () => {
+        const ids = validators.getComponentTextIds({
+            id: "c1",
+            type: "Custom",
+            tagName: "custom-paragraph-text",
+            textResourceBindings: { title: "avsnitt.tekst" }
+        } as ApiValue);
+        expect(ids.has("avsnitt.tekst")).toBe(true);
     });
     it("reads the text resource bindings and option texts of one of Altinn's own components, literal text included", () => {
         const ids = validators.getComponentTextIds({

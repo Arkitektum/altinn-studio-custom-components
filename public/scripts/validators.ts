@@ -137,6 +137,21 @@ function addTextExpressionBindings(value: unknown, allResourceBindings: ApiValue
 }
 
 /**
+ * Adds the ids in a component's `textResourceBindings` to a set. app-frontend looks these up itself, on Altinn's own
+ * components and on custom components alike: a custom component gets its title's text as `text`.
+ *
+ * @param {Object} componentProps - The properties of the component.
+ * @param {Set<string>} allResourceBindings - The set to add the ids to.
+ */
+function addTextResourceBindings(componentProps: ApiValue, allResourceBindings: ApiValue) {
+    for (const bindingValue of Object.values(componentProps?.textResourceBindings ?? {})) {
+        if (typeof bindingValue === "string") {
+            allResourceBindings.add(bindingValue);
+        }
+    }
+}
+
+/**
  * Adds text resource binding values from a component's properties to a set of all resource bindings.
  *
  * Iterates over the `textResourceBindings` property of the given component's props, and adds each string value
@@ -147,13 +162,7 @@ function addTextExpressionBindings(value: unknown, allResourceBindings: ApiValue
  * @param {Set<string>} allResourceBindings - A set to which all found resource binding strings will be added.
  */
 function addResourceBindingsFromAltinnComponent(componentProps: ApiValue, allResourceBindings: ApiValue) {
-    if (componentProps?.textResourceBindings) {
-        for (const bindingValue of Object.values(componentProps.textResourceBindings)) {
-            if (typeof bindingValue === "string") {
-                allResourceBindings.add(bindingValue);
-            }
-        }
-    }
+    addTextResourceBindings(componentProps, allResourceBindings);
     if (componentProps?.options?.length) {
         for (const option of componentProps.options) {
             for (const text of [option?.label, option?.description, option?.helpText]) {
@@ -278,8 +287,14 @@ export function getResourceBindingsFromComponent(
     const isCustomComponent = componentProps?.tagName?.length && componentProps?.type === "Custom";
     const componentWithData = { ...componentProps, formData: getDataForComponent(componentProps, dataModels) };
 
-    if (isCustomComponent && (componentType === "custom" || componentType === "all")) {
-        addResourceBindingsFromCustomComponent(componentWithData, resourceBindingsSet);
+    if (isCustomComponent) {
+        if (componentType === "custom" || componentType === "all") {
+            addResourceBindingsFromCustomComponent(componentWithData, resourceBindingsSet);
+        }
+        // app-frontend looks up a custom component's textResourceBindings, as it does an Altinn component's.
+        if (componentType === "altinn" || componentType === "all") {
+            addTextResourceBindings(componentWithData, resourceBindingsSet);
+        }
     } else if (!isCustomComponent && (componentType === "altinn" || componentType === "all")) {
         addResourceBindingsFromAltinnComponent(componentWithData, resourceBindingsSet);
     }
@@ -423,9 +438,9 @@ export function resourceIsUsedInComponent(component: LayoutComponent | undefined
 }
 
 /**
- * The text resource bindings of a component: a custom component's resource bindings and text expressions, or the
- * text resource bindings, option texts and text expressions of one of Altinn's own components. A binding on one of
- * Altinn's own components can be literal text rather than an id (see isTextResourceId).
+ * The text resource bindings of a component: a custom component's resource bindings, text resource bindings and text
+ * expressions, or the text resource bindings, option texts and text expressions of one of Altinn's own components. A
+ * text resource binding can be literal text rather than an id (see isTextResourceId).
  *
  * @param {Object} component - The component.
  * @returns {Set<unknown>} The bindings.
@@ -435,6 +450,7 @@ export function getComponentTextIds(component: LayoutComponent | undefined) {
     const allResourceBindings: Set<unknown> = new Set();
     if (isCustomComponent) {
         addResourceBindingsFromCustomComponent(component, allResourceBindings);
+        addTextResourceBindings(component, allResourceBindings);
         addTextExpressionBindings(component, allResourceBindings);
     } else {
         addResourceBindingsFromAltinnComponent(component, allResourceBindings);
