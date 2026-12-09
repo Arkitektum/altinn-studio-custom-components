@@ -18,31 +18,23 @@ describe("filterResources", () => {
     const resources = [
         {
             usage: [],
-            missingFromDefaultTextResources: false,
-            presence: "present",
             resource: { values: { nb: "Hei", nn: "Hei", en: "Hello" }, id: "id1" }
         },
         {
             usage: [{}],
-            missingFromDefaultTextResources: false,
-            presence: "present",
             resource: { values: { nb: "Hallo", nn: "Hallo", en: "Hello" }, id: "id2" }
         },
         {
             usage: [{}],
-            missingFromDefaultTextResources: false,
-            presence: "present",
             resource: { values: { nb: "Hei", nn: "Hei", en: "Hello" }, id: "id3" }
         },
-        { usage: [], missingFromDefaultTextResources: true, presence: "present", resource: { values: { nb: "Unused", nn: "", en: "" }, id: "id4" } },
-        { usage: [{}], missingFromDefaultTextResources: false, presence: "missing", resource: { values: { nb: "", nn: "", en: "" }, id: "id5" } },
+        { usage: [{}], presence: "missing", resource: { values: { nb: "", nn: "", en: "" }, id: "id5" } },
         {
             usage: [{}],
-            missingFromDefaultTextResources: false,
             presence: "localValue",
             resource: { values: { nb: "Lokal", nn: "", en: "" }, id: "id6" }
         },
-        { usage: [{}], missingFromDefaultTextResources: false, presence: "present", resource: { values: { nb: "", nn: "", en: "" }, id: "id7" } }
+        { usage: [{}], resource: { values: { nb: "", nn: "", en: "" }, id: "id7" } }
     ];
 
     it("filters unused resources", () => {
@@ -54,8 +46,6 @@ describe("filterResources", () => {
     it("leaves a resource the package shows itself out of the unused ones", () => {
         const packageText = {
             usage: [],
-            missingFromDefaultTextResources: false,
-            presence: "present",
             resource: { values: { nb: "Feil" }, id: "id10", usedByPackage: true }
         };
         const withPackageText = [...resources, packageText];
@@ -139,7 +129,7 @@ describe("filterResources", () => {
 
 describe("filterLocalResourcesUnusedInApplication", () => {
     const resources = [
-        { usage: [], presence: "present", resource: { id: "package.unused" } },
+        { usage: [], resource: { id: "package.unused" } },
         {
             usage: [
                 { appOwner: "o", appName: "a", layouts: [{ layoutName: "skjema" }] },
@@ -256,17 +246,15 @@ describe("filterTextResourcesByTextInput", () => {
 
 describe("getResourcesWithSameValue", () => {
     const resources = [
-        { resource: { id: "id1", values: { nb: "Hei" } }, missingFromDefaultTextResources: false },
-        { resource: { id: "id2", values: { nb: "Hallo" } }, missingFromDefaultTextResources: false },
-        { resource: { id: "id3", values: { nb: "Hei" } }, missingFromDefaultTextResources: false },
-        { resource: { id: "id4", values: { nb: "Hei" } }, missingFromDefaultTextResources: true }
+        { resource: { id: "id1", values: { nb: "Hei" } } },
+        { resource: { id: "id2", values: { nb: "Hallo" } } },
+        { resource: { id: "id3", values: { nb: "Hei" } } }
     ];
 
     it("finds resources with same nb value and different id", () => {
         const result = getResourcesWithSameValue(resources, resources[0]);
         expect(result.map((r: ApiValue) => r.resource.id)).toContain("id3");
         expect(result.map((r: ApiValue) => r.resource.id)).not.toContain("id1");
-        expect(result.map((r: ApiValue) => r.resource.id)).not.toContain("id4");
     });
 
     it("returns empty array if no matches", () => {

@@ -9,7 +9,7 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *   - "overridden-with-same-value": Returns resources some app using them has its own copy of with the same text.
  *   - "used-once": Returns resources used exactly once.
  *   - "with-duplicates": Returns resources that have duplicate values.
- *   - "missing": Returns resources with undefined usage.
+ *   - "missing": Returns the ids layouts name that neither the package nor the app has a text for.
  *   - "missing-with-local-value": Returns resources that are missing but have a local value.
  *   - "missing-nb-translations": Returns resources missing Norwegian Bokmål translations.
  *   - "missing-nn-translations": Returns resources missing Norwegian Nynorsk translations.
@@ -17,7 +17,7 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *   - "deprecated": Returns resources that are deprecated.
  *   - "local": Returns the texts apps have that the package does not.
  *   - "local-with-shared-duplicate": Returns those of them with the same value as one of the package's resources.
- *   - "all": Returns all resources (default).
+ *   - "all", or anything else: Returns every resource.
  * @returns {Array<Object>} The filtered array of resources.
  */
 export function filterResources(resources: ApiValue, filterValue: string) {
@@ -28,20 +28,16 @@ export function filterResources(resources: ApiValue, filterValue: string) {
             return resources.filter((res: ApiValue) =>
                 res?.presence === "local"
                     ? res?.usage?.some((usage: ApiValue) => usage?.unused === true)
-                    : res?.usage?.length === 0 && res?.missingFromDefaultTextResources !== true && res?.resource?.usedByPackage !== true
+                    : res?.usage?.length === 0 && res?.resource?.usedByPackage !== true
             );
         case "overridden":
             return resources.filter((res: ApiValue) => res?.overriddenEverywhere === true);
         case "overridden-with-same-value":
             return resources.filter((res: ApiValue) => res?.overriddenWithSameValue === true);
         case "used-once":
-            return resources.filter(
-                (res: ApiValue) => res?.usage?.length === 1 && res?.missingFromDefaultTextResources !== true && isPackageCheck(res)
-            );
+            return resources.filter((res: ApiValue) => res?.usage?.length === 1 && isPackageCheck(res));
         case "with-duplicates":
-            return resources.filter(
-                (res: ApiValue) => getResourcesWithSameValue(resources, res).length > 0 && res?.missingFromDefaultTextResources !== true
-            );
+            return resources.filter((res: ApiValue) => getResourcesWithSameValue(resources, res).length > 0);
         case "deprecated":
             return resources.filter((res: ApiValue) => res?.resource?.replacedWithId?.length > 0);
         case "missing":
@@ -58,8 +54,6 @@ export function filterResources(resources: ApiValue, filterValue: string) {
             return resources.filter((res: ApiValue) => !res?.resource?.values?.nn && isPackageCheck(res));
         case "missing-en-translations":
             return resources.filter((res: ApiValue) => !res?.resource?.values?.en && isPackageCheck(res));
-        case "all":
-            return resources.filter((res: ApiValue) => res?.missingFromDefaultTextResources !== true);
         default:
             return resources;
     }
@@ -159,8 +153,7 @@ export function filterTextResourcesByTextInput(resources: ApiValue, textFilter: 
 
 /**
  * Returns an array of resources from the given list that have the same `resource.values.nb`
- * as the specified resource, but a different `resource.id`, and are not marked as missing
- * from default text resources.
+ * as the specified resource, but a different `resource.id`.
  *
  * For a text an app has on its own (presence "local") these are the package's resources it could be replaced with,
  * and an app's own text is never counted as a duplicate of anything else.
@@ -176,7 +169,6 @@ export function getResourcesWithSameValue(resources: ApiValue, resource: ApiValu
                   resource?.resource?.values?.nb?.length > 0 &&
                   res?.resource?.values?.nb === resource?.resource?.values?.nb &&
                   res?.resource?.id !== resource?.resource?.id &&
-                  res?.missingFromDefaultTextResources !== true &&
                   (resource?.presence === "local" ? !res?.presence : res?.presence !== "local")
               );
           })
