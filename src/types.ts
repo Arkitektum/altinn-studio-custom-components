@@ -87,7 +87,6 @@ export interface ComponentProps {
     id?: string;
     /** Worked out by a parent that already read the data, so a child need not read it again. */
     isEmpty?: boolean;
-    text?: unknown;
     texts?: unknown;
     inline?: boolean;
     /**

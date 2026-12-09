@@ -8,7 +8,6 @@ import { hasValue, isValidHeaderSize } from "@arkitektum/altinn-studio-custom-co
  * @returns {Object} An object containing the following properties:
  *   @property {*} formData - The form data extracted from the element.
  *   @property {string} tagName - The tag name of the element.
- *   @property {string} text - The text content of the element.
  *   @property {*} texts - Additional text values from the element.
  *   @property {boolean} inline - Whether the element is inline.
  *   @property {boolean} hideTitle - Whether the title should be hidden.
@@ -37,7 +36,6 @@ export function getPropsFromElementAttributes(element: HTMLElement) {
     return {
         formData: getFormDataFromElement(element),
         tagName: getTagNameFromElement(element),
-        text: getTextFromElement(element),
         texts: getTextsFromElement(element),
         inline: getInlineFromElement(element),
         hideTitle: getHideTitle(element),
@@ -191,17 +189,6 @@ function getFormDataFromElement(element: HTMLElement) {
 function getTagNameFromElement(element: HTMLElement) {
     const tagName = element?.getAttribute("tagName") || element?.tagName?.toLowerCase();
     return hasValue(tagName) && tagName;
-}
-
-/**
- * Retrieves the text attribute value from a given element.
- *
- * @param {Element} element - The DOM element from which to retrieve the text attribute.
- * @returns {string|false} The value of the text attribute if it exists and is valid; otherwise, false.
- */
-function getTextFromElement(element: HTMLElement) {
-    const text = element?.getAttribute("text");
-    return hasValue(text) && text;
 }
 
 /**

@@ -155,6 +155,28 @@ So always set `dataType` on components in subform layouts. Without it, a subform
 
 ---
 
+## Texts with expressions or variables
+
+A component reads its texts through `resourceBindings`, which name a text resource and show its text as it is. For a text that needs an expression, or a text resource with `variables` filled in from the form data, use `textResourceBindings` instead. app-frontend evaluates those and hands the component the finished text:
+
+```json
+{
+    "id": "innspill-frist",
+    "type": "Custom",
+    "tagName": "custom-paragraph-text",
+    "textResourceBindings": {
+        "title": ["concat", ["text", "resource.innspill.frist.text"], " ", ["formatDate", ["dataModel", "fristForUttalelse"], "d. MMMM yyyy"]]
+    }
+}
+```
+
+- **`title` and `emptyFieldText`** can come from `textResourceBindings`. Other texts, such as the headings in a table or a group, need `resourceBindings`.
+- **`resourceBindings` wins.** A component with both uses `resourceBindings` for that text.
+- **Only in the app.** app-frontend does the evaluating, so it works in the app and its PDF, not in the docs gallery.
+- **The layout schema** allows `title` there, since Altinn's own definition of a custom component does. It reports `emptyFieldText` there as not allowed, though the component reads it.
+
+---
+
 ## Available Components
 
 For the full list of components, with examples, see the documentation site:

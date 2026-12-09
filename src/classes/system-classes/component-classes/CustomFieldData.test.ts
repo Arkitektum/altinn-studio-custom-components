@@ -43,7 +43,6 @@ describe("CustomFieldData", () => {
         const props = {
             hideTitle: false,
             resourceBindings: { emptyFieldText: "No data", title: "Resource Title" },
-            text: "Fallback Text",
             format: "format"
         };
 
@@ -64,7 +63,6 @@ describe("CustomFieldData", () => {
         const props = {
             hideTitle: false,
             resourceBindings: { emptyFieldText: "No data", title: "Resource Title" },
-            text: "Fallback Text",
             format: "format"
         };
 
@@ -85,33 +83,12 @@ describe("CustomFieldData", () => {
         const props = {
             hideTitle: true,
             resourceBindings: { emptyFieldText: "No data", title: "Resource Title" },
-            text: "Fallback Text",
             format: "format"
         };
 
         const instance = new CustomFieldData(props);
 
         expect(instance.resourceValues.title).toBe(false);
-    });
-
-    it("getTextData returns resource title if present", () => {
-        (getComponentResourceValue as unknown as jest.Mock).mockReturnValue("Resource Title");
-        (hasValue as unknown as jest.Mock).mockReturnValue(true);
-
-        const props = { resourceBindings: { title: "Resource Title" }, text: "Fallback Text" };
-        const instance = new CustomFieldData(props);
-
-        expect(instance.getTextData(props)).toBe("Resource Title");
-    });
-
-    it("getTextData returns text if resource title is not present", () => {
-        (getComponentResourceValue as unknown as jest.Mock).mockReturnValue("");
-        (hasValue as unknown as jest.Mock).mockReturnValue(false);
-
-        const props = { resourceBindings: {}, text: "Fallback Text" };
-        const instance = new CustomFieldData(props);
-
-        expect(instance.getTextData(props)).toBe("Fallback Text");
     });
 
     it("hasContent returns result of hasValue", () => {

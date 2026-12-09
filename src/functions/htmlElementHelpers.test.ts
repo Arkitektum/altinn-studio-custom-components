@@ -16,7 +16,6 @@ describe("getPropsFromElementAttributes", () => {
         const element = createElementWithAttributes({
             formdata: JSON.stringify({ a: 1 }),
             tagName: "custom-tag",
-            text: "Hello",
             texts: JSON.stringify({ title: "World" }),
             inline: "true",
             hideTitle: "true",
@@ -41,7 +40,6 @@ describe("getPropsFromElementAttributes", () => {
 
         expect(props!.formData).toEqual({ a: 1 });
         expect(props!.tagName).toBe("custom-tag");
-        expect(props!.text).toBe("Hello");
         expect(props!.texts).toEqual({ title: "World" });
         expect(props!.inline).toBe(true);
         expect(props!.hideTitle).toBe(true);

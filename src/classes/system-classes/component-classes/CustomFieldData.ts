@@ -1,7 +1,4 @@
 import type { ComponentProps, DataModelBindingKeys } from "../../../types.ts";
-// Dependencies
-import { hasValue } from "@arkitektum/altinn-studio-custom-components-utils";
-
 // Classes
 import CustomComponent from "../CustomComponent.ts";
 
@@ -47,7 +44,7 @@ export default class CustomFieldData extends CustomComponent {
 
         this.isEmpty = isEmpty;
         this.resourceValues = {
-            title: !props?.hideTitle && ((!isDataTitleEmpty && dataTitle) || this.getTextData(props)),
+            title: !props?.hideTitle && ((!isDataTitleEmpty && dataTitle) || getComponentResourceValue(props, "title")),
             data: isEmpty ? getComponentResourceValue(props, "emptyFieldText") : data
         };
     }
@@ -61,19 +58,6 @@ export default class CustomFieldData extends CustomComponent {
     getValueFromFormData(props: ComponentProps): unknown {
         const data = getComponentDataValue(props);
         return formatString(data, props?.format);
-    }
-
-    /**
-     * Retrieves the text data for a component, prioritizing the localized title if available.
-     *
-     * @param {Object} props - The properties object for the component.
-     * @param {string} [props.text] - The fallback text to use if no title is found.
-     * @returns {string|undefined} The component's title if available, otherwise the text property.
-     */
-    getTextData(props: ComponentProps): unknown {
-        const title = getComponentResourceValue(props, "title");
-        const text = props?.text;
-        return hasValue(title) ? title : text;
     }
 
     /**
