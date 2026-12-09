@@ -347,6 +347,16 @@ describe("getResourceUsage", () => {
         expect(result[0].layouts[0].componentsUsingResource.length).toBe(1);
     });
 
+    it("keeps apps apart whose owner and name join the same way with a hyphen", () => {
+        const binding = { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }] } };
+        const layouts = [
+            { appOwner: "a-b", appName: "c", layoutName: "DisplayLayout", layout: binding },
+            { appOwner: "a", appName: "b-c", layoutName: "DisplayLayout", layout: binding }
+        ];
+        const result = validators.getResourceUsage(layouts, { id: "id1" });
+        expect(result.map((usage: ApiValue) => `${usage.appOwner}/${usage.appName}`)).toEqual(["a-b/c", "a/b-c"]);
+    });
+
     it("groups multiple display layouts of the same app under a single entry", () => {
         const layouts = [
             {

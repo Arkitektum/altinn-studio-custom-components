@@ -476,7 +476,7 @@ export function getResourceUsage(layouts: ApiValue, resource: ApiValue) {
         if (componentsUsingResource.length === 0) {
             return;
         }
-        const appKey = `${layout!.appOwner}-${layout!.appName}`;
+        const appKey = `${layout!.appOwner}/${layout!.appName}`;
         if (!appUsageMap[appKey]) {
             appUsageMap[appKey] = {
                 appOwner: layout!.appOwner,
