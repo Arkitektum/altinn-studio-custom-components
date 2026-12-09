@@ -543,6 +543,41 @@ describe("getUsageForResources marking copies with the same value", () => {
     });
 });
 
+describe("getUsageForResources for an id Altinn reads in every app", () => {
+    const naming = { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "pdfPreviewText" } }] } };
+    const app = (appName: string, nb?: string) => ({
+        appOwner: "o",
+        appName,
+        resourceValues: nb === undefined ? [{ id: "other", values: { nb: "Annen" } }] : [{ id: "pdfPreviewText", values: { nb } }]
+    });
+    const resources = [{ id: "pdfPreviewText", values: { nb: "Forhåndsvisning" } }];
+
+    it("lists every app as using it, marked answered by Altinn, with its own copy marked", () => {
+        const [entry] = validators.getUsageForResources([], resources, [app("a", "Forhåndsvisning"), app("b", "Egen"), app("c")]);
+        expect(entry.usage).toEqual([
+            { appOwner: "o", appName: "a", layouts: [], answeredByAltinn: true, overridden: true, sameValue: true },
+            { appOwner: "o", appName: "b", layouts: [], answeredByAltinn: true, overridden: true },
+            { appOwner: "o", appName: "c", layouts: [], answeredByAltinn: true }
+        ]);
+        expect(entry.overriddenEverywhere).toBe(false);
+        expect(entry.overriddenWithSameValue).toBe(true);
+    });
+
+    it("lists an app whose layout names it once, with that layout", () => {
+        const layouts = [{ appOwner: "o", appName: "a", layoutName: "DisplayLayout", layout: naming }];
+        const [entry] = validators.getUsageForResources(layouts, resources, [app("a"), app("b")]);
+        expect(entry.usage.map((appUsage: ApiValue) => [appUsage.appName, appUsage.layouts.length, appUsage.answeredByAltinn])).toEqual([
+            ["a", 1, undefined],
+            ["b", 0, true]
+        ]);
+    });
+
+    it("lists no app without a layout naming it for any other id", () => {
+        const [entry] = validators.getUsageForResources([], [{ id: "id1", values: { nb: "Hei" } }], [app("a")]);
+        expect(entry.usage).toEqual([]);
+    });
+});
+
 describe("getUsageForMissingResources", () => {
     const custom = (id: string) => ({ id, tagName: "X", type: "Custom", resourceBindings: { a: "id1" } });
     const page = (appName: string, layoutName: string, componentId: string) => ({

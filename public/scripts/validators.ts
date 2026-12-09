@@ -18,6 +18,9 @@ import { instantiateComponent } from "../../src/functions/componentHelpers.ts";
 // Altinn-specific resource bindings used across validation logic
 const ALTINN_RESOURCE_BINDINGS = ["signing.summary.title.override", "signing.summary.title", "pdfPreviewText", "appOwner", "appName"];
 
+// The ids Altinn reads in every app without a layout naming them: the PDF's preview notice and the app's owner and name.
+const READ_BY_EVERY_APP = new Set(["pdfPreviewText", "appOwner", "appName"]);
+
 // The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
 const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);
 
@@ -566,7 +569,8 @@ export function appRepeatsResourceValue(appTexts: AppTexts | undefined, resource
  * Each app usage is marked `overridden` when the app's own texts replace the resource, and a resource whose every
  * app usage is overridden is marked `overriddenEverywhere`: no app shows its value. Each app usage is marked
  * `sameValue` when the app's own copy repeats the package's text, and a resource with any such app usage is marked
- * `overriddenWithSameValue`.
+ * `overriddenWithSameValue`. An id Altinn reads in every app, such as pdfPreviewText, is used by every app, and an app
+ * no layout of which names it is marked `answeredByAltinn`.
  *
  * @param {Object} layouts - The layout definitions to search for resource usage.
  * @param {Array} resources - An array of resource identifiers to check usage for.
@@ -575,8 +579,19 @@ export function appRepeatsResourceValue(appTexts: AppTexts | undefined, resource
  */
 export function getUsageForResources(layouts: ApiValue, resources: ApiValue, appResourceValues: ApiValue = []) {
     const appTextsByApp = getAppTextsByApp(appResourceValues);
+    const apps = Array.isArray(appResourceValues) ? appResourceValues : [];
     return resources.map((resource: ApiValue) => {
-        const usage = getResourceUsage(layouts, resource).map((appUsage: ApiValue) => {
+        const layoutUsage = getResourceUsage(layouts, resource);
+        // Altinn reads such an id in every app, so an app no layout of which names it still uses it.
+        const readByAltinnUsage = READ_BY_EVERY_APP.has(resource?.id)
+            ? apps
+                  .filter(
+                      (app: ApiValue) =>
+                          !layoutUsage.some((appUsage: ApiValue) => appUsage.appOwner === app?.appOwner && appUsage.appName === app?.appName)
+                  )
+                  .map((app: ApiValue) => ({ appOwner: app?.appOwner, appName: app?.appName, layouts: [], answeredByAltinn: true }))
+            : [];
+        const usage = [...layoutUsage, ...readByAltinnUsage].map((appUsage: ApiValue) => {
             const appTexts = appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`);
             return {
                 ...appUsage,
