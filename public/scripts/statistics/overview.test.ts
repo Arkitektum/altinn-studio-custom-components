@@ -12,7 +12,6 @@ describe("getOverviewLines", () => {
     it("has a line for every page, in the order of the sidebar", () => {
         expect(getOverviewLines({}).map((line) => line.label)).toEqual([
             "Resource usage",
-            "App texts",
             "Component usage",
             "Data model bindings",
             "Subform data models",
@@ -106,30 +105,6 @@ describe("getOverviewLines", () => {
         expect(summaries({})["local-copies"]).toBe("0 copies of package texts with the package's value, in 0 apps");
     });
 
-    it("counts the text ids not in the package, the ones unused or missing in an app, and the ones several apps share", () => {
-        const app = (appName: string, status: "used" | "unused" | "altinn" | "missing") => ({ appOwner: "o", appName, status, layouts: [] });
-        const appTextUsage = [
-            {
-                id: "a.shared",
-                apps: [app("a", "used"), app("b", "unused")],
-                variants: [{ values: { nb: "A" }, apps: ["o/a", "o/b"], packageIds: [] }]
-            },
-            { id: "b.missing", apps: [app("a", "missing")], variants: [] },
-            {
-                id: "c.differs",
-                apps: [app("a", "used"), app("b", "altinn")],
-                variants: [
-                    { values: { nb: "C" }, apps: ["o/a"], packageIds: [] },
-                    { values: { nb: "D" }, apps: ["o/b"], packageIds: [] }
-                ]
-            }
-        ];
-        expect(summaries({ appTextUsage })["app-texts"]).toBe(
-            "3 text ids not in the package, 1 unused, 1 missing, 1 with the same value in several apps"
-        );
-        expect(summaries({})["app-texts"]).toBe("0 text ids not in the package, 0 unused, 0 missing, 0 with the same value in several apps");
-    });
-
     it("counts nothing when no data is there", () => {
         expect(summaries({})["component-usage"]).toBe("0 of 0 components in use, in 0 apps");
     });
@@ -141,11 +116,11 @@ describe("renderOverviewPage", () => {
         renderOverviewPage(container, { allTextResourceUsage: [{}] });
         expect(container.querySelector("h2")!.textContent).toBe("Overview");
         const links = Array.from(container.querySelectorAll("dt a"));
-        expect(links).toHaveLength(11);
+        expect(links).toHaveLength(10);
         expect(links[0]!.getAttribute("href")).toBe("/statistics/resource-usage");
-        expect(links[1]!.getAttribute("href")).toBe("/statistics/app-texts");
-        expect(links[6]!.getAttribute("href")).toBe("/statistics/local-copies");
-        expect(links[10]!.getAttribute("href")).toBe("/statistics/upgrade-check");
+        expect(links[1]!.getAttribute("href")).toBe("/statistics/component-usage");
+        expect(links[5]!.getAttribute("href")).toBe("/statistics/local-copies");
+        expect(links[9]!.getAttribute("href")).toBe("/statistics/upgrade-check");
         expect(container.querySelector("dd")!.textContent).toBe("1 text resource, 0 missing, 0 missing with local value");
     });
 });

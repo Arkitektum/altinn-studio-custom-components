@@ -184,7 +184,6 @@ export function applyApiData(apiData: ApiData, lastUpdated: string | number | un
         exampleData,
         applicationMetadata,
         allTextResourceUsage,
-        appTextUsage,
         componentUsage,
         dataModelBindingDrift,
         subformDataModels,

@@ -121,7 +121,6 @@ describe("renderAdminSidebar", () => {
         expect(buttons.map((button) => button.textContent)).toEqual([
             "Overview",
             "Resource usage",
-            "App texts",
             "Component usage",
             "Data model bindings",
             "Subform data models",

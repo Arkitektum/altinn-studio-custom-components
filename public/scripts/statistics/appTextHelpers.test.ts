@@ -1,13 +1,7 @@
 import type { AppTextEntry } from "./appTextHelpers.ts";
 import type { FlattenedLayout } from "../types.ts";
 
-import {
-    filterAppTextsBySelectedFilters,
-    getAppTextUsage,
-    getLocalOnlyTextResourceUsage,
-    hasPackageTextWithSameValue,
-    isSharedAppText
-} from "./appTextHelpers.ts";
+import { getAppTextUsage, getLocalOnlyTextResourceUsage } from "./appTextHelpers.ts";
 import { flattenTextSources } from "./displayLayoutHelpers.ts";
 
 function layout(appName: string, layoutName: string, components: unknown[], extra: Partial<FlattenedLayout> = {}): FlattenedLayout {
@@ -110,36 +104,20 @@ describe("getAppTextUsage", () => {
         );
         expect(statuses(entry(result, fileName.id))).toEqual(["dibk/a-v1:used", "dibk/b-v1:unused"]);
         expect(entry(result, fileName.id)!.apps[0]!.layouts.map((usage) => usage.layoutName)).toEqual(["process"]);
-        expect(statuses(entry(result, "altinn.mangler.FileName"))).toEqual(["dibk/a-v1:missing"]);
+        // A key nothing has a text for is the missing list's, not this one's.
+        expect(entry(result, "altinn.mangler.FileName")).toBeUndefined();
     });
 
-    it("finds the ids an app names that neither it nor the package has, but not literal text or the ids Altinn answers", () => {
+    it("leaves out the ids an app names that neither it nor the package has a text for", () => {
         const result = getAppTextUsage(
-            [
-                layout("a-v1", "skjema", [
-                    { id: "i1", type: "Input", textResourceBindings: { title: "planforslag.mangler.title", description: "Skriv inn nummeret" } },
-                    { id: "h1", type: "Header", textResourceBindings: { title: "appName" } },
-                    { id: "b1", type: "NavigationButtons", textResourceBindings: { next: "general.accessibility" } },
-                    { id: "t1", type: "Input", textResourceBindings: { title: "resource.pakke.tittel" } }
-                ])
-            ],
+            [layout("a-v1", "skjema", [{ id: "i1", type: "Input", textResourceBindings: { title: "planforslag.mangler.title" } }])],
             [appTexts("a-v1", [])],
             packageTexts
         );
-        expect(result.map((found) => found.id)).toEqual(["planforslag.mangler.title"]);
-        const missing = entry(result, "planforslag.mangler.title")!;
-        expect(missing.apps).toEqual([
-            {
-                appOwner: "dibk",
-                appName: "a-v1",
-                status: "missing",
-                layouts: [{ layoutName: "skjema", componentsUsingResource: [expect.objectContaining({ id: "i1" })] }]
-            }
-        ]);
-        expect(missing.variants).toEqual([]);
+        expect(result).toEqual([]);
     });
 
-    it("counts an app's own text with an id that is not dotted as used, since only missing ids need to read as ids", () => {
+    it("counts an app's own text with an id that is not dotted as used", () => {
         const result = getAppTextUsage(
             [layout("a-v1", "skjema", [{ id: "i1", type: "Input", textResourceBindings: { title: "kommune" } }])],
             [appTexts("a-v1", [{ id: "kommune", values: { nb: "Kommune" } }])],
@@ -162,7 +140,6 @@ describe("getAppTextUsage", () => {
         // a-v1 comes first by name, but its value is the one fewer apps give.
         expect(shared.apps.map((app) => `${app.appName}:${app.variant}`)).toEqual(["a-v1:1", "b-v1:0", "c-v1:0"]);
         expect(shared.variants.map((variant) => variant.apps)).toEqual([["dibk/b-v1", "dibk/c-v1"], ["dibk/a-v1"]]);
-        expect(isSharedAppText(shared)).toBe(true);
     });
 
     it("keeps the order the values were met in when as many apps give each", () => {
@@ -172,27 +149,6 @@ describe("getAppTextUsage", () => {
             packageTexts
         );
         expect(entry(result, "x.y")!.variants.map((variant) => variant.values.nb)).toEqual(["Først", "Sist"]);
-        expect(isSharedAppText(entry(result, "x.y")!)).toBe(false);
-    });
-
-    it("finds the package texts with the same value under another id, in every language the app gives", () => {
-        const result = getAppTextUsage(
-            [],
-            [
-                appTexts("a-v1", [
-                    { id: "planforslag.saksnummer", values: { nb: "Saksnummer" } },
-                    { id: "planforslag.tittel", values: { nb: "Tittel", nn: "Overskrift" } },
-                    { id: "planforslag.tom", values: { nb: "" } }
-                ])
-            ],
-            packageTexts
-        );
-        expect(entry(result, "planforslag.saksnummer")!.variants[0]!.packageIds).toEqual(["resource.pakke.saksnummer"]);
-        expect(hasPackageTextWithSameValue(entry(result, "planforslag.saksnummer")!)).toBe(true);
-        // The nn value differs from the package's.
-        expect(entry(result, "planforslag.tittel")!.variants[0]!.packageIds).toEqual([]);
-        // An empty text matches nothing.
-        expect(entry(result, "planforslag.tom")!.variants[0]!.packageIds).toEqual([]);
     });
 
     it("credits a subform's layouts to the app carrying it, layout by layout", () => {
@@ -225,77 +181,6 @@ describe("getAppTextUsage", () => {
         );
         expect(entry(result, "to.ganger")!.apps).toHaveLength(1);
         expect(getAppTextUsage(undefined, undefined, undefined)).toEqual([]);
-    });
-});
-
-describe("filterAppTextsBySelectedFilters", () => {
-    const entries = getAppTextUsage(
-        [
-            layout("a-v1", "skjema", [
-                { id: "i1", type: "Input", textResourceBindings: { title: "felles.tekst" } },
-                { id: "i2", type: "Input", textResourceBindings: { title: "mangler.tekst" } }
-            ])
-        ],
-        [
-            appTexts("a-v1", [
-                { id: "felles.tekst", values: { nb: "Felles" } },
-                { id: "egen.tekst", values: { nb: "Saksnummer" } }
-            ]),
-            appTexts("b-v1", [
-                { id: "felles.tekst", values: { nb: "Felles" } },
-                { id: "ulik.tekst", values: { nb: "B" } }
-            ]),
-            appTexts("c-v1", [{ id: "ulik.tekst", values: { nb: "C" } }])
-        ],
-        packageTexts
-    );
-
-    function ids() {
-        return filterAppTextsBySelectedFilters(entries).map((found) => found.id);
-    }
-
-    beforeEach(() => {
-        globalThis.appTextsStatusFilter = "";
-        globalThis.appTextsSelectedApp = "";
-        globalThis.appTextsValueFilter = "";
-        globalThis.appTextsTextFilter = "";
-    });
-
-    it("keeps every id with no filter chosen", () => {
-        expect(ids()).toEqual(["egen.tekst", "felles.tekst", "mangler.tekst", "ulik.tekst"]);
-    });
-
-    it("keeps the ids any app has the chosen status for", () => {
-        globalThis.appTextsStatusFilter = "unused";
-        expect(ids()).toEqual(["egen.tekst", "felles.tekst", "ulik.tekst"]);
-        globalThis.appTextsStatusFilter = "missing";
-        expect(ids()).toEqual(["mangler.tekst"]);
-    });
-
-    it("reads the chosen app's status when an app is chosen", () => {
-        globalThis.appTextsSelectedApp = "dibk/a-v1";
-        expect(ids()).toEqual(["egen.tekst", "felles.tekst", "mangler.tekst"]);
-        globalThis.appTextsStatusFilter = "unused";
-        // b-v1 does not use felles.tekst, but a-v1 does.
-        expect(ids()).toEqual(["egen.tekst"]);
-    });
-
-    it("keeps the ids several apps share, the ids whose values differ, or the ids the package has the text for", () => {
-        globalThis.appTextsValueFilter = "shared";
-        expect(ids()).toEqual(["felles.tekst"]);
-        globalThis.appTextsValueFilter = "differs";
-        expect(ids()).toEqual(["ulik.tekst"]);
-        globalThis.appTextsValueFilter = "package";
-        expect(ids()).toEqual(["egen.tekst"]);
-    });
-
-    it("keeps the ids whose id or any value holds the text, in any case", () => {
-        globalThis.appTextsTextFilter = " SAKS";
-        expect(ids()).toEqual(["egen.tekst"]);
-        globalThis.appTextsTextFilter = "ulik";
-        expect(ids()).toEqual(["ulik.tekst"]);
-        globalThis.appTextsTextFilter = "c";
-        expect(ids()).toEqual(["ulik.tekst"]);
     });
 });
 
