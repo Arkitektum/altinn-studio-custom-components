@@ -107,7 +107,7 @@ describe("flattenTextSources", () => {
                 appName: "a",
                 dataType: "DT",
                 footer: null,
-                processTextResourceKeys: ["altinn.formPdfFileName", "altinn.dispensasjonssoeknadDataV1FileName"]
+                processTextResourceKeys: ["altinn.formPdfFileName", "altinn.dispensasjonssoeknadDataV1PdfFileName"]
             }
         ];
         expect(flattenTextSources(displayLayouts)).toEqual([
@@ -124,7 +124,7 @@ describe("flattenTextSources", () => {
                             {
                                 id: "pdf-2",
                                 type: "PdfConfig",
-                                textResourceBindings: { filenameTextResourceKey: "altinn.dispensasjonssoeknadDataV1FileName" }
+                                textResourceBindings: { filenameTextResourceKey: "altinn.dispensasjonssoeknadDataV1PdfFileName" }
                             }
                         ]
                     }

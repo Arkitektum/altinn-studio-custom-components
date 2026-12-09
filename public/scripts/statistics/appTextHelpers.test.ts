@@ -96,7 +96,7 @@ describe("getAppTextUsage", () => {
     });
 
     it("counts a PDF file name key in the app's process.bpmn as used by that app only", () => {
-        const fileName = { id: "altinn.dispensasjonssoeknadDataV1FileName", values: { nb: "Dispensasjonssøknad" } };
+        const fileName = { id: "altinn.dispensasjonssoeknadDataV1PdfFileName", values: { nb: "Dispensasjonssøknad" } };
         const result = getAppTextUsage(
             flattenTextSources([{ appOwner: "dibk", appName: "a-v1", processTextResourceKeys: [fileName.id, "altinn.mangler.FileName"] }]),
             [appTexts("a-v1", [fileName]), appTexts("b-v1", [fileName])],
