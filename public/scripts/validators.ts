@@ -137,17 +137,34 @@ function addTextExpressionBindings(value: unknown, allResourceBindings: ApiValue
 }
 
 /**
+ * The text ids a text resource binding can name: the binding itself when it is a string, and every value an `if`
+ * expression can give, at any depth. app-frontend looks up whatever such an expression gives as a text id. The
+ * strings in its conditions, such as "BEGR" in ["equals", ..., "BEGR"], are compared, never looked up.
+ *
+ * @param {unknown} bindingValue - The binding's value.
+ * @returns {string[]} The ids.
+ */
+function getPossibleTextIds(bindingValue: unknown): string[] {
+    if (typeof bindingValue === "string") {
+        return [bindingValue];
+    }
+    if (Array.isArray(bindingValue) && bindingValue[0] === "if") {
+        const results = bindingValue[3] === "else" ? [bindingValue[2], bindingValue[4]] : [bindingValue[2]];
+        return results.flatMap(getPossibleTextIds);
+    }
+    return [];
+}
+
+/**
  * Adds the ids in a component's `textResourceBindings` to a set. app-frontend looks these up itself, on Altinn's own
- * components and on custom components alike: a custom component gets its title's text as `text`.
+ * components and on custom components alike: a custom component gets the texts as `texts`.
  *
  * @param {Object} componentProps - The properties of the component.
  * @param {Set<string>} allResourceBindings - The set to add the ids to.
  */
 function addTextResourceBindings(componentProps: ApiValue, allResourceBindings: ApiValue) {
     for (const bindingValue of Object.values(componentProps?.textResourceBindings ?? {})) {
-        if (typeof bindingValue === "string") {
-            allResourceBindings.add(bindingValue);
-        }
+        getPossibleTextIds(bindingValue).forEach((id) => allResourceBindings.add(id));
     }
 }
 

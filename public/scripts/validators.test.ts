@@ -234,6 +234,32 @@ describe("getComponentTextIds", () => {
         expect(ids.has("egen.tittel")).toBe(true);
         expect(ids.has("uttrykk.tekst")).toBe(true);
     });
+    it("reads every text id an if expression in a text resource binding can give, and not the strings it compares", () => {
+        const ids = validators.getComponentTextIds({
+            id: "h1",
+            type: "Header",
+            textResourceBindings: {
+                title: [
+                    "if",
+                    ["equals", ["dataModel", "kode"], "BEGR"],
+                    "tittel.begr",
+                    "else",
+                    ["if", ["equals", ["dataModel", "kode"], "FORE"], "tittel.fore", "else", "tittel.annen"]
+                ],
+                description: ["if", ["equals", ["dataModel", "kode"], "X"], "beskrivelse.x"]
+            }
+        } as ApiValue);
+        expect([...ids].sort()).toEqual(["beskrivelse.x", "tittel.annen", "tittel.begr", "tittel.fore"]);
+    });
+    it("reads no text id from the result of any other expression than if and text", () => {
+        const ids = validators.getComponentTextIds({
+            id: "p1",
+            type: "Custom",
+            tagName: "custom-paragraph-text",
+            textResourceBindings: { title: ["concat", ["text", "felt.navn"], "felt.skille", ["dataModel", "navn"]] }
+        } as ApiValue);
+        expect([...ids]).toEqual(["felt.navn"]);
+    });
     it("reads a custom component's text resource bindings, which app-frontend hands it as text", () => {
         const ids = validators.getComponentTextIds({
             id: "c1",
