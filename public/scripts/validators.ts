@@ -16,14 +16,7 @@ import { getDefaultValueForResource } from "./textResourceGetters.ts";
 import { instantiateComponent } from "../../src/functions/componentHelpers.ts";
 
 // Altinn-specific resource bindings used across validation logic
-const ALTINN_RESOURCE_BINDINGS = [
-    "signing.summary.title.override",
-    "signing.summary.title",
-    "pdfPreviewText",
-    "appOwner",
-    "appName",
-    "resource.attachmentList.title"
-];
+const ALTINN_RESOURCE_BINDINGS = ["signing.summary.title.override", "signing.summary.title", "pdfPreviewText", "appOwner", "appName"];
 
 // The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
 const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);

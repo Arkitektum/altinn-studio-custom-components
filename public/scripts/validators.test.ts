@@ -198,8 +198,9 @@ describe("isAltinnAnsweredTextId", () => {
         expect(validators.isAltinnAnsweredTextId("signing.summary.title")).toBe(true);
         expect(validators.isAltinnAnsweredTextId("general.accessibility")).toBe(true);
     });
-    it("is false for any other id", () => {
+    it("is false for any other id, including resource.attachmentList.title, which nothing reads since it left the package", () => {
         expect(validators.isAltinnAnsweredTextId("resource.fakturamottaker.title")).toBe(false);
+        expect(validators.isAltinnAnsweredTextId("resource.attachmentList.title")).toBe(false);
     });
 });
 
