@@ -1,6 +1,6 @@
 [
     {
-        "id": "altinn.dispensasjonssoeknadDataV1FileName",
+        "id": "altinn.dispensasjonssoeknadDataV1PdfFileName",
         "values": {
             "nb": "Dispensasjonssoeknad",
             "nn": "Dispensasjonssoeknad",
@@ -8,7 +8,7 @@
         }
     },
     {
-        "id": "altinn.dispensasjonsvarselDataV1FileName",
+        "id": "altinn.dispensasjonsvarselDataV1PdfFileName",
         "values": {
             "nb": "Dispensasjonsvarsel",
             "nn": "Dispensasjonsvarsel",
@@ -16,7 +16,7 @@
         }
     },
     {
-        "id": "altinn.eiendommerSomInngaarIPlanomraadetFileNameLocal",
+        "id": "altinn.eiendommerSomInngaarIPlanomraadetFileName",
         "values": {
             "nb": "EiendommerSomInngaarIPlanomraadet",
             "nn": "EigedommarSomInngaarIPlanomraadet",
@@ -24,7 +24,7 @@
         }
     },
     {
-        "id": "altinn.endringAvRolleIByggesakenDataV1FileName",
+        "id": "altinn.endringAvRolleIByggesakenDataV1PdfFileName",
         "values": {
             "nb": "EndringAvRolleIByggesaken",
             "nn": "EndringAvRolleIByggesaka",
@@ -32,7 +32,7 @@
         }
     },
     {
-        "id": "altinn.gjennomfoeringsplanDataV7FileName",
+        "id": "altinn.gjennomfoeringsplanDataV7PdfFileName",
         "values": {
             "nb": "Gjennomfoeringsplan",
             "nn": "Gjennomfoeringsplan",
@@ -40,7 +40,7 @@
         }
     },
     {
-        "id": "altinn.gjenpartNabovarselDataV3FileName",
+        "id": "altinn.gjenpartNabovarselDataV3PdfFileName",
         "values": {
             "nb": "GjenpartNabovarsel",
             "nn": "GjenpartNabovarsel",
