@@ -156,8 +156,9 @@ export function filterTextResourcesByTextInput(resources: ApiValue, textFilter: 
  * Returns an array of resources from the given list that have the same `resource.values.nb`
  * as the specified resource, but a different `resource.id`.
  *
- * For a text an app has on its own (presence "local") these are the package's resources it could be replaced with,
- * and an app's own text is never counted as a duplicate of anything else.
+ * For one of the package's resources and for a text an app has on its own (presence "local"), only the package's
+ * resources count: those are the shared texts that could be used instead. For an app's own text for a missing id
+ * (presence "localValue"), the other such texts and missing ids count too, but never a text an app has on its own.
  *
  * @param {Array<Object>} resources - The array of resource objects to search through.
  * @param {Object} resource - The resource object to compare against.
@@ -170,7 +171,7 @@ export function getResourcesWithSameValue(resources: ApiValue, resource: ApiValu
                   resource?.resource?.values?.nb?.length > 0 &&
                   res?.resource?.values?.nb === resource?.resource?.values?.nb &&
                   res?.resource?.id !== resource?.resource?.id &&
-                  (resource?.presence === "local" ? !res?.presence : res?.presence !== "local")
+                  (resource?.presence === "localValue" ? res?.presence !== "local" : !res?.presence)
               );
           })
         : [];

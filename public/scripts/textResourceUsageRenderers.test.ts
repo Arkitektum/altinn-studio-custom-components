@@ -402,6 +402,15 @@ describe("starting from the filter choices made before", () => {
         expect(globalThis.selectedForm).toBe("");
     });
 
+    it("finds a resource's duplicates in the whole list when a text filter hides them", () => {
+        const twins = [
+            { resource: { id: "resource.a", values: { nb: "Felles" } }, usage: [] },
+            { resource: { id: "resource.b", values: { nb: "Felles" } }, usage: [] }
+        ];
+        store({ selectedFilter: "with-duplicates", textFilter: "resource.a", matchBy: "id" });
+        expect(filterTextResourcesBySelectedFilters(twins).map((entry: ApiValue) => entry.resource.id)).toEqual(["resource.a"]);
+    });
+
     it("filters by every stored choice", () => {
         store({ selectedAppOwner: "o", selectedAppName: "a", selectedForm: "sub-v1" });
         expect(filterTextResourcesBySelectedFilters(textResources).map((entry: ApiValue) => entry.resource.id)).toEqual(["greeting.sub"]);
@@ -479,13 +488,13 @@ describe("a text an app has on its own", () => {
     });
 
     it("marks each resource with the same value as shared or local, so only a shared one is picked", () => {
-        const twin = { resource: { id: "resource.pakke.aar", values: { nb: "Saksår" } }, usage: [] };
         const missingWithLocalValue = { resource: { id: "custom.saksaar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
-        const el = renderDefaultTextResourceListItem(shared, [shared, twin, missingWithLocalValue]);
+        const otherMissing = { resource: { id: "custom.aar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
+        const el = renderDefaultTextResourceListItem(missingWithLocalValue, [shared, missingWithLocalValue, otherMissing]);
         const items = Array.from(el.querySelectorAll(".duplicate-resource-item"));
         expect(items.map((item) => [item.firstChild!.textContent, item.querySelector(".indicator")!.textContent])).toEqual([
-            ["resource.pakke.aar", "Shared"],
-            ["custom.saksaar", "Local"]
+            ["resource.pakke.saksaar", "Shared"],
+            ["custom.aar", "Local"]
         ]);
         expect(items.map((item) => item.querySelector(".indicator")!.className)).toEqual([
             "indicator indicator-shared",

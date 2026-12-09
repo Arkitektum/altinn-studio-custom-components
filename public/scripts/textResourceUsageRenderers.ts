@@ -431,8 +431,9 @@ export function filterTextResourcesBySelectedFilters(textResources: ApiValue) {
     const selectedAppOwner = globalThis.selectedAppOwner || "";
     const selectedAppName = globalThis.selectedAppName || "";
     const selectedForm = globalThis.selectedForm || "";
-    let filteredResources = filterTextResourcesByTextInput(textResources, textFilter, matchBy);
-    filteredResources = filterResources(filteredResources, selectedFilter);
+    // The usage filter goes first, as its duplicate checks compare each resource with the whole list.
+    let filteredResources = filterResources(textResources, selectedFilter);
+    filteredResources = filterTextResourcesByTextInput(filteredResources, textFilter, matchBy);
     filteredResources = filterResourcesByApplication(filteredResources, selectedAppOwner, selectedAppName, selectedForm);
     return selectedFilter === "unused"
         ? filterLocalResourcesUnusedInApplication(filteredResources, selectedAppOwner, selectedAppName)

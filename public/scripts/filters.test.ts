@@ -399,8 +399,24 @@ describe("the texts apps have on their own", () => {
         expect(ids(getResourcesWithSameValue(resources, local))).toEqual(["resource.pakke.saksaar", "resource.pakke.aar"]);
     });
 
-    it("are never counted as duplicates of anything else", () => {
-        expect(ids(getResourcesWithSameValue(resources, shared))).toEqual(["resource.pakke.aar", "custom.saksaar"]);
+    it("are never counted as duplicates of the package's resources, nor are the missing ids apps have a text for", () => {
+        expect(ids(getResourcesWithSameValue(resources, shared))).toEqual(["resource.pakke.aar"]);
+        expect(filterResources(resources, "with-duplicates").map((res: ApiValue) => res.resource.id)).toEqual([
+            "resource.pakke.saksaar",
+            "resource.pakke.aar",
+            "planforslag.saksaar",
+            "varsel.saksaar",
+            "custom.saksaar"
+        ]);
+    });
+
+    it("are never counted as duplicates of a missing id's local value, which counts the package's resources", () => {
+        const otherMissing = { resource: { id: "custom.aar", values: { nb: "Saksår" } }, usage: [{}], presence: "localValue" };
+        expect(ids(getResourcesWithSameValue([...resources, otherMissing], missingWithLocalValue))).toEqual([
+            "resource.pakke.saksaar",
+            "resource.pakke.aar",
+            "custom.aar"
+        ]);
     });
 
     it("are listed on their own, and with a shared duplicate", () => {
