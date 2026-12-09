@@ -77,9 +77,8 @@ describe("filterResources", () => {
         expect(filterResources(withSameValue, "overridden-with-same-value").map((r: ApiValue) => r.resource.id)).toEqual(["id9"]);
     });
 
-    it("filters used-once resources", () => {
-        const result = filterResources(resources, "used-once");
-        expect(result.some((r: ApiValue) => r.resource.id === "id2")).toBe(true);
+    it("filters the package's resources used by one app, and no missing id or app text", () => {
+        expect(filterResources(resources, "used-once").map((r: ApiValue) => r.resource.id)).toEqual(["id2", "id3", "id7"]);
     });
 
     it("filters with-duplicates", () => {
@@ -100,19 +99,11 @@ describe("filterResources", () => {
         expect(result[0].resource.id).toBe("id6");
     });
 
-    it("filters missing-nb-translations", () => {
-        const result = filterResources(resources, "missing-nb-translations");
-        expect(result.some((r: ApiValue) => r.resource.id === "id7")).toBe(true);
-    });
-
-    it("filters missing-nn-translations", () => {
-        const result = filterResources(resources, "missing-nn-translations");
-        expect(result.some((r: ApiValue) => r.resource.id === "id7")).toBe(true);
-    });
-
-    it("filters missing-en-translations", () => {
-        const result = filterResources(resources, "missing-en-translations");
-        expect(result.some((r: ApiValue) => r.resource.id === "id7")).toBe(true);
+    it("filters the package's resources missing a translation, and no missing id or app text", () => {
+        const local = { usage: [{}], presence: "local", resource: { values: { nb: "Lokal" }, id: "id8" } };
+        for (const language of ["nb", "nn", "en"]) {
+            expect(filterResources([...resources, local], `missing-${language}-translations`).map((r: ApiValue) => r.resource.id)).toEqual(["id7"]);
+        }
     });
 
     it("filters all", () => {
@@ -417,14 +408,10 @@ describe("the texts apps have on their own", () => {
         expect(ids(filterResources(resources, "local-with-shared-duplicate"))).toEqual(["planforslag.saksaar", "varsel.saksaar"]);
     });
 
-    it("are left out of the checks of the package's resources", () => {
-        expect(ids(filterResources(resources, "used-once"))).toEqual(["resource.pakke.saksaar", "custom.saksaar"]);
-        expect(ids(filterResources(resources, "missing-nn-translations"))).toEqual(["resource.pakke.aar", "custom.saksaar"]);
+    it("are left out of the checks of the package's resources, as are the missing ids apps have a text for", () => {
+        expect(ids(filterResources(resources, "used-once"))).toEqual(["resource.pakke.saksaar"]);
+        expect(ids(filterResources(resources, "missing-nn-translations"))).toEqual(["resource.pakke.aar"]);
         expect(ids(filterResources(resources, "missing-nb-translations"))).toEqual([]);
-        expect(ids(filterResources(resources, "missing-en-translations"))).toEqual([
-            "resource.pakke.saksaar",
-            "resource.pakke.aar",
-            "custom.saksaar"
-        ]);
+        expect(ids(filterResources(resources, "missing-en-translations"))).toEqual(["resource.pakke.saksaar", "resource.pakke.aar"]);
     });
 });

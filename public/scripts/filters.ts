@@ -7,13 +7,13 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  *   - "unused": Returns resources with no usage, other than those the package itself shows (usedByPackage), and the texts apps have on their own that at least one of those apps does not name.
  *   - "overridden": Returns resources every app using them replaces with its own text.
  *   - "overridden-with-same-value": Returns resources some app using them has its own copy of with the same text.
- *   - "used-once": Returns resources used exactly once.
+ *   - "used-once": Returns the package's resources used by exactly one app.
  *   - "with-duplicates": Returns resources that have duplicate values.
  *   - "missing": Returns the ids layouts name that neither the package nor the app has a text for.
  *   - "missing-with-local-value": Returns resources that are missing but have a local value.
- *   - "missing-nb-translations": Returns resources missing Norwegian Bokmål translations.
- *   - "missing-nn-translations": Returns resources missing Norwegian Nynorsk translations.
- *   - "missing-en-translations": Returns resources missing English translations.
+ *   - "missing-nb-translations": Returns the package's resources missing Norwegian Bokmål translations.
+ *   - "missing-nn-translations": Returns the package's resources missing Norwegian Nynorsk translations.
+ *   - "missing-en-translations": Returns the package's resources missing English translations.
  *   - "deprecated": Returns resources that are deprecated.
  *   - "local": Returns the texts apps have that the package does not.
  *   - "local-with-shared-duplicate": Returns those of them with the same value as one of the package's resources.
@@ -21,8 +21,9 @@ import type { ApiValue, LayoutComponent } from "./types.ts";
  * @returns {Array<Object>} The filtered array of resources.
  */
 export function filterResources(resources: ApiValue, filterValue: string) {
-    // A text an app has on its own is not the package's, so the checks of the package's resources leave it out.
-    const isPackageCheck = (res: ApiValue) => res?.presence !== "local";
+    // The package's own resources are the rows with no presence. Missing ids and apps' own texts are not the
+    // package's, so the checks of the package's resources leave them out.
+    const isPackageResource = (res: ApiValue) => !res?.presence;
     switch (filterValue) {
         case "unused":
             return resources.filter((res: ApiValue) =>
@@ -35,7 +36,7 @@ export function filterResources(resources: ApiValue, filterValue: string) {
         case "overridden-with-same-value":
             return resources.filter((res: ApiValue) => res?.overriddenWithSameValue === true);
         case "used-once":
-            return resources.filter((res: ApiValue) => res?.usage?.length === 1 && isPackageCheck(res));
+            return resources.filter((res: ApiValue) => res?.usage?.length === 1 && isPackageResource(res));
         case "with-duplicates":
             return resources.filter((res: ApiValue) => getResourcesWithSameValue(resources, res).length > 0);
         case "deprecated":
@@ -49,11 +50,11 @@ export function filterResources(resources: ApiValue, filterValue: string) {
         case "local-with-shared-duplicate":
             return resources.filter((res: ApiValue) => res?.presence === "local" && getResourcesWithSameValue(resources, res).length > 0);
         case "missing-nb-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.nb && isPackageCheck(res));
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.nb && isPackageResource(res));
         case "missing-nn-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.nn && isPackageCheck(res));
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.nn && isPackageResource(res));
         case "missing-en-translations":
-            return resources.filter((res: ApiValue) => !res?.resource?.values?.en && isPackageCheck(res));
+            return resources.filter((res: ApiValue) => !res?.resource?.values?.en && isPackageResource(res));
         default:
             return resources;
     }
