@@ -1,9 +1,10 @@
 import type { ApiValue, Layout, LayoutComponent } from "./types.ts";
 import {
-    filterLocalResourcesUnusedInApplication,
     filterResources,
+    filterResourcesByAppUsageFlag,
     filterResourcesByApplication,
     filterTextResourcesByTextInput,
+    getAppUsageFlag,
     getResourcesWithSameValue
 } from "./filters.ts";
 import {
@@ -431,13 +432,13 @@ export function filterTextResourcesBySelectedFilters(textResources: ApiValue) {
     const selectedAppOwner = globalThis.selectedAppOwner || "";
     const selectedAppName = globalThis.selectedAppName || "";
     const selectedForm = globalThis.selectedForm || "";
+    // With an app chosen, these usage filters read that app's own usage, so they are applied by the app's flag instead.
+    const appFlag = selectedAppOwner || selectedAppName ? getAppUsageFlag(selectedFilter) : undefined;
     // The usage filter goes first, as its duplicate checks compare each resource with the whole list.
-    let filteredResources = filterResources(textResources, selectedFilter);
+    let filteredResources = appFlag ? textResources : filterResources(textResources, selectedFilter);
     filteredResources = filterTextResourcesByTextInput(filteredResources, textFilter, matchBy);
     filteredResources = filterResourcesByApplication(filteredResources, selectedAppOwner, selectedAppName, selectedForm);
-    return selectedFilter === "unused"
-        ? filterLocalResourcesUnusedInApplication(filteredResources, selectedAppOwner, selectedAppName)
-        : filteredResources;
+    return appFlag ? filterResourcesByAppUsageFlag(filteredResources, appFlag, selectedAppOwner, selectedAppName) : filteredResources;
 }
 
 /**

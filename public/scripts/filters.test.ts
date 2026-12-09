@@ -6,8 +6,8 @@ import {
     filterComponentsByTextInput,
     filterComponentsByType,
     filterComponentsByUsage,
-    filterLocalResourcesUnusedInApplication,
     filterResources,
+    filterResourcesByAppUsageFlag,
     filterResourcesByApplication,
     filterTextResourcesByTextInput,
     getComponentType,
@@ -118,7 +118,7 @@ describe("filterResources", () => {
     });
 });
 
-describe("filterLocalResourcesUnusedInApplication", () => {
+describe("filterResourcesByAppUsageFlag", () => {
     const resources = [
         { usage: [], resource: { id: "package.unused" } },
         {
@@ -129,18 +129,24 @@ describe("filterLocalResourcesUnusedInApplication", () => {
             presence: "local",
             resource: { id: "unused.in.b" }
         },
-        { usage: [{ appOwner: "p", appName: "a", layouts: [], unused: true }], presence: "local", resource: { id: "unused.in.other.owner" } }
+        { usage: [{ appOwner: "p", appName: "a", layouts: [], unused: true }], presence: "local", resource: { id: "unused.in.other.owner" } },
+        {
+            usage: [
+                { appOwner: "o", appName: "a", overridden: true, sameValue: true },
+                { appOwner: "o", appName: "b", overridden: true }
+            ],
+            resource: { id: "overridden.by.both" }
+        }
     ];
     const ids = (result: ApiValue) => result.map((r: ApiValue) => r.resource.id);
 
-    it("keeps a local text only where the chosen app's own copy is unused", () => {
-        expect(ids(filterLocalResourcesUnusedInApplication(resources, "o", "b"))).toEqual(["package.unused", "unused.in.b"]);
-        expect(ids(filterLocalResourcesUnusedInApplication(resources, "o", "a"))).toEqual(["package.unused"]);
-        expect(ids(filterLocalResourcesUnusedInApplication(resources, undefined, "a"))).toEqual(["package.unused", "unused.in.other.owner"]);
-    });
-
-    it("keeps everything when no app is chosen", () => {
-        expect(filterLocalResourcesUnusedInApplication(resources, "", "")).toBe(resources);
+    it("keeps a resource only where the chosen app's own usage carries the flag", () => {
+        expect(ids(filterResourcesByAppUsageFlag(resources, "unused", "o", "b"))).toEqual(["unused.in.b"]);
+        expect(ids(filterResourcesByAppUsageFlag(resources, "unused", "o", "a"))).toEqual([]);
+        expect(ids(filterResourcesByAppUsageFlag(resources, "unused", undefined, "a"))).toEqual(["unused.in.other.owner"]);
+        expect(ids(filterResourcesByAppUsageFlag(resources, "overridden", "o", "b"))).toEqual(["overridden.by.both"]);
+        expect(ids(filterResourcesByAppUsageFlag(resources, "sameValue", "o", "a"))).toEqual(["overridden.by.both"]);
+        expect(ids(filterResourcesByAppUsageFlag(resources, "sameValue", "o", "b"))).toEqual([]);
     });
 });
 

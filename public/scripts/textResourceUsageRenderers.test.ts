@@ -411,6 +411,40 @@ describe("starting from the filter choices made before", () => {
         expect(filterTextResourcesBySelectedFilters(twins).map((entry: ApiValue) => entry.resource.id)).toEqual(["resource.a"]);
     });
 
+    it("reads only the chosen app's own copy for the overridden filters", () => {
+        // Every app using it overrides it, but only a-v1's copy repeats the package's text.
+        const both = {
+            resource: { id: "resource.both", values: { nb: "Felles" } },
+            usage: [
+                { appOwner: "o", appName: "a", layouts: [], overridden: true, sameValue: true },
+                { appOwner: "o", appName: "b", layouts: [], overridden: true }
+            ],
+            overriddenEverywhere: true,
+            overriddenWithSameValue: true
+        };
+        // Only b-v1 overrides it, so it is not overridden everywhere.
+        const onlyB = {
+            resource: { id: "resource.only.b", values: { nb: "Annen" } },
+            usage: [
+                { appOwner: "o", appName: "a", layouts: [] },
+                { appOwner: "o", appName: "b", layouts: [], overridden: true }
+            ],
+            overriddenEverywhere: false,
+            overriddenWithSameValue: false
+        };
+        const ids = () => filterTextResourcesBySelectedFilters([both, onlyB]).map((entry: ApiValue) => entry.resource.id);
+        store({ selectedFilter: "overridden-with-same-value", selectedAppOwner: "o", selectedAppName: "b" });
+        expect(ids()).toEqual([]);
+        store({ selectedFilter: "overridden-with-same-value", selectedAppOwner: "o", selectedAppName: "a" });
+        expect(ids()).toEqual(["resource.both"]);
+        store({ selectedFilter: "overridden", selectedAppOwner: "o", selectedAppName: "b" });
+        expect(ids()).toEqual(["resource.both", "resource.only.b"]);
+        store({ selectedFilter: "overridden", selectedAppOwner: "o", selectedAppName: "a" });
+        expect(ids()).toEqual(["resource.both"]);
+        store({ selectedFilter: "overridden" });
+        expect(ids()).toEqual(["resource.both"]);
+    });
+
     it("filters by every stored choice", () => {
         store({ selectedAppOwner: "o", selectedAppName: "a", selectedForm: "sub-v1" });
         expect(filterTextResourcesBySelectedFilters(textResources).map((entry: ApiValue) => entry.resource.id)).toEqual(["greeting.sub"]);

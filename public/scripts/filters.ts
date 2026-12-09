@@ -107,23 +107,42 @@ export function filterResourcesByApplication(resources: ApiValue, appOwner: stri
 }
 
 /**
- * Narrows the unused filter to one app: a text apps have on their own (presence "local") is kept only when the chosen app's own copy is unused, since each app's copy is its own and only that app can use it. The package's resources pass through.
+ * The usage filters that, with an app chosen, read that app's own usage rather than every app's: the flag on its
+ * usage each one reads. Each app's own copy of a text is its own, so only its own flag says whether the filter holds
+ * for it.
+ */
+const APP_USAGE_FLAGS: Record<string, string> = {
+    unused: "unused",
+    overridden: "overridden",
+    "overridden-with-same-value": "sameValue"
+};
+
+/**
+ * The flag a usage filter reads on the chosen app's usage, for the filters that read that app's own usage.
  *
- * @param {Array<Object>} resources - The resources the unused filter kept.
+ * @param {string} filterValue - The usage filter.
+ * @returns {string|undefined} The flag, or undefined for a filter that reads every app.
+ */
+export function getAppUsageFlag(filterValue: string): string | undefined {
+    return APP_USAGE_FLAGS[filterValue];
+}
+
+/**
+ * Keeps the resources whose usage by the chosen app carries a flag: `unused` on a text the app has on its own that
+ * nothing in it names, `overridden` where the app's own texts replace a package resource, and `sameValue` where its
+ * own copy repeats the package's text.
+ *
+ * @param {Array<Object>} resources - The resources to filter.
+ * @param {string} flag - The flag to look for, as getAppUsageFlag answers it.
  * @param {string} appOwner - The owner of the chosen app, or falsy for any.
  * @param {string} appName - The name of the chosen app, or falsy for any.
- * @returns {Array<Object>} The resources unused in the chosen app.
+ * @returns {Array<Object>} The resources the chosen app's usage carries the flag on.
  */
-export function filterLocalResourcesUnusedInApplication(resources: ApiValue, appOwner: string | undefined, appName: string | undefined) {
-    if (!appOwner && !appName) {
-        return resources;
-    }
-    return resources.filter(
-        (res: ApiValue) =>
-            res?.presence !== "local" ||
-            res?.usage?.some(
-                (usage: ApiValue) => usage?.unused === true && (!appOwner || usage.appOwner === appOwner) && (!appName || usage.appName === appName)
-            )
+export function filterResourcesByAppUsageFlag(resources: ApiValue, flag: string, appOwner: string | undefined, appName: string | undefined) {
+    return resources.filter((res: ApiValue) =>
+        res?.usage?.some(
+            (usage: ApiValue) => usage?.[flag] === true && (!appOwner || usage.appOwner === appOwner) && (!appName || usage.appName === appName)
+        )
     );
 }
 
