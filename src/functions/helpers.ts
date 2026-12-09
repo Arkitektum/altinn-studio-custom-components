@@ -288,6 +288,9 @@ export function getComponentBooleanTextValues(component: ComponentProps, resourc
  * Retrieves the value of a resource for a given component and resource key.
  * If the value exists in the component's `resourceValues`, it is returned.
  * Otherwise, attempts to retrieve the value from the component's `resourceBindings`.
+ * With no resource binding for the key, it is the text app-frontend hands the component for the same key in its
+ * `textResourceBindings`, as the `texts` property. app-frontend evaluates expressions there and fills in the texts'
+ * variables, neither of which a resource binding can do.
  *
  * The keys this is asked for are text resources, `title` and `emptyFieldText`, so what comes back is the text either
  * way. The value already on the component is cast rather than checked, because a caller that puts something other
@@ -300,9 +303,13 @@ export function getComponentBooleanTextValues(component: ComponentProps, resourc
 export function getComponentResourceValue(component: ComponentProps, resourceKey: string): string | undefined {
     if (hasValue(component?.resourceValues?.[resourceKey])) {
         return component?.resourceValues?.[resourceKey] as string | undefined;
-    } else {
-        return getTextResourceFromResourceBinding(component?.resourceBindings?.[resourceKey] as string | undefined);
     }
+    const resourceBinding = component?.resourceBindings?.[resourceKey] as string | undefined;
+    const text = (component?.texts as Record<string, unknown> | undefined)?.[resourceKey];
+    if (!hasValue(resourceBinding) && typeof text === "string" && hasValue(text)) {
+        return text;
+    }
+    return getTextResourceFromResourceBinding(resourceBinding);
 }
 
 /**

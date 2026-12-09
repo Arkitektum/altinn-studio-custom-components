@@ -467,4 +467,21 @@ describe("getComponentResourceValue", () => {
         const comp = { resourceValues: {}, resourceBindings: { foo: "foo" } };
         expect(getComponentResourceValue(comp, "foo")).toBe("bar");
     });
+    it("returns the text app-frontend hands the component when there is no resource binding for the key", () => {
+        const comp = { resourceBindings: { other: "foo" }, texts: { foo: "Evaluert tekst" } };
+        expect(getComponentResourceValue(comp, "foo")).toBe("Evaluert tekst");
+    });
+    it("prefers the resource binding to the text app-frontend hands the component", () => {
+        const comp = { resourceBindings: { foo: "foo" }, texts: { foo: "Evaluert tekst" } };
+        expect(getComponentResourceValue(comp, "foo")).toBe("bar");
+    });
+    it("prefers resourceValues to the text app-frontend hands the component", () => {
+        const comp = { resourceValues: { foo: "baz" }, texts: { foo: "Evaluert tekst" } };
+        expect(getComponentResourceValue(comp, "foo")).toBe("baz");
+    });
+    it("ignores an empty or non-text value in texts", () => {
+        expect(getComponentResourceValue({ texts: { foo: "" } }, "foo")).toBeUndefined();
+        expect(getComponentResourceValue({ texts: { foo: { nb: "x" } } }, "foo")).toBeUndefined();
+        expect(getComponentResourceValue({ texts: false }, "foo")).toBeUndefined();
+    });
 });

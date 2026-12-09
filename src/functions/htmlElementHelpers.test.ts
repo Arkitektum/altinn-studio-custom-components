@@ -1,4 +1,5 @@
 import { addBodyClassNamesForApplication, getPropsFromElementAttributes, observeHostProperties } from "./htmlElementHelpers.ts";
+import { instantiateComponent } from "./componentHelpers.ts";
 
 /* @jest-environment jsdom */
 
@@ -149,6 +150,17 @@ describe("observeHostProperties", () => {
 
         expect(props.formData).toEqual({ simpleBinding: "verdi" });
         expect(props.texts).toEqual({ title: "Tittel" });
+    });
+
+    test("gives a component without a resource binding for its title the title app-frontend evaluated", () => {
+        const element = connectedElement();
+        element.setAttribute("tagName", "custom-header-text");
+        observeHostProperties(element, () => {});
+
+        Object.assign(element, { texts: { title: "Frist 1. mars 2027" } });
+        const component = instantiateComponent(element) as { resourceValues?: { title?: unknown } };
+
+        expect(component.resourceValues?.title).toBe("Frist 1. mars 2027");
     });
 
     test("prefers the attributes over the properties", () => {
