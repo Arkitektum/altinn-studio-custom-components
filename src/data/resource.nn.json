@@ -2,27 +2,27 @@
     "language": "nn",
     "resources": [
         {
-            "id": "altinn.dispensasjonssoeknadDataV1FileName",
+            "id": "altinn.dispensasjonssoeknadDataV1PdfFileName",
             "value": "Dispensasjonssoeknad"
         },
         {
-            "id": "altinn.dispensasjonsvarselDataV1FileName",
+            "id": "altinn.dispensasjonsvarselDataV1PdfFileName",
             "value": "Dispensasjonsvarsel"
         },
         {
-            "id": "altinn.eiendommerSomInngaarIPlanomraadetFileNameLocal",
+            "id": "altinn.eiendommerSomInngaarIPlanomraadetFileName",
             "value": "EigedommarSomInngaarIPlanomraadet"
         },
         {
-            "id": "altinn.endringAvRolleIByggesakenDataV1FileName",
+            "id": "altinn.endringAvRolleIByggesakenDataV1PdfFileName",
             "value": "EndringAvRolleIByggesaka"
         },
         {
-            "id": "altinn.gjennomfoeringsplanDataV7FileName",
+            "id": "altinn.gjennomfoeringsplanDataV7PdfFileName",
             "value": "Gjennomfoeringsplan"
         },
         {
-            "id": "altinn.gjenpartNabovarselDataV3FileName",
+            "id": "altinn.gjenpartNabovarselDataV3PdfFileName",
             "value": "GjenpartNabovarsel"
         },
         {
