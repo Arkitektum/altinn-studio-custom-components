@@ -158,16 +158,16 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
                 title: props?.resourceBindings?.planerGjeldendePlanNavn?.title || "resource.planer.gjeldendePlan.navn.title"
             },
             planerGjeldendePlanPlantype: {
-                title: props?.resourceBindings?.planerGjeldendePlanPlantype?.title || "resource.planer.gjeldendePlan.plantype.title"
+                title: props?.resourceBindings?.planerGjeldendePlanPlantype?.title || "resource.typePlan.title"
             },
             planerAndrePlaner: {
-                title: props?.resourceBindings?.planerAndrePlaner?.title || "resource.planer.andrePlaner.title"
+                title: props?.resourceBindings?.planerAndrePlaner?.title || "resource.andrePlaner.title"
             },
             planerAndrePlanerNavn: {
-                title: props?.resourceBindings?.planerAndrePlanerNavn?.title || "resource.planer.andrePlaner.plan.navn.title"
+                title: props?.resourceBindings?.planerAndrePlanerNavn?.title || "resource.navnPaaPlan.title"
             },
             planerAndrePlanerPlantype: {
-                title: props?.resourceBindings?.planerAndrePlanerPlantype?.title || "resource.planer.andrePlaner.plan.plantype.title"
+                title: props?.resourceBindings?.planerAndrePlanerPlantype?.title || "resource.typePlan.title"
             },
             kontaktpersonForNabovarselet: {
                 title: props?.resourceBindings?.kontaktpersonForNabovarselet?.title || "resource.kontaktpersonForNabovarselet.title",

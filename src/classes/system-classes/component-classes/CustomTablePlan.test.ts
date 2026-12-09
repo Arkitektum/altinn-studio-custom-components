@@ -105,11 +105,11 @@ describe("CustomTablePlan", () => {
         it("returns default bindings when no props are provided", () => {
             const instance = new CustomTablePlan({});
             const bindings = instance.getResourceBindings({});
-            expect(bindings.navn!.title).toBe("resource.planer.andrePlaner.plan.navn.title");
+            expect(bindings.navn!.title).toBe("resource.navnPaaPlan.title");
             expect(bindings.navn!.emptyFieldText).toBe("resource.emptyFieldText.default");
-            expect(bindings.plantype!.title).toBe("resource.planer.andrePlaner.plan.plantype.title");
+            expect(bindings.plantype!.title).toBe("resource.typePlan.title");
             expect(bindings.plantype!.emptyFieldText).toBe("resource.emptyFieldText.default");
-            expect(bindings.plan!.title).toBe("resource.planer.andrePlaner.title");
+            expect(bindings.plan!.title).toBe("resource.andrePlaner.title");
             expect(bindings.plan!.emptyFieldText).toBe("resource.emptyFieldText.default");
         });
 
@@ -144,7 +144,7 @@ describe("CustomTablePlan", () => {
             const props = { hideIfEmpty: true };
             const instance = new CustomTablePlan(props);
             const bindings = instance.getResourceBindings(props);
-            expect(bindings.plan!.title).toBe("resource.planer.andrePlaner.title");
+            expect(bindings.plan!.title).toBe("resource.andrePlaner.title");
             expect(bindings.plan!.emptyFieldText).toBeUndefined();
         });
 

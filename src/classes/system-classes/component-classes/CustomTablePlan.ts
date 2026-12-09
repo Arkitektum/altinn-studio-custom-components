@@ -97,17 +97,17 @@ export default class CustomTablePlan extends CustomComponent {
         const resourceBindings: Record<string, ResourceBindingGroup> = {
             plan: {},
             navn: {
-                title: props?.resourceBindings?.navn?.title || `resource.planer.andrePlaner.plan.navn.title`,
+                title: props?.resourceBindings?.navn?.title || `resource.navnPaaPlan.title`,
                 emptyFieldText: props?.resourceBindings?.navn?.emptyFieldText || "resource.emptyFieldText.default"
             },
             plantype: {
-                title: props?.resourceBindings?.plantype?.title || `resource.planer.andrePlaner.plan.plantype.title`,
+                title: props?.resourceBindings?.plantype?.title || `resource.typePlan.title`,
                 emptyFieldText: props?.resourceBindings?.plantype?.emptyFieldText || "resource.emptyFieldText.default"
             }
         };
         if (props?.hideTitle !== true && props?.hideTitle !== "true") {
             resourceBindings.plan = {
-                title: props?.resourceBindings?.title || "resource.planer.andrePlaner.title"
+                title: props?.resourceBindings?.title || "resource.andrePlaner.title"
             };
         }
         if (props?.hideIfEmpty !== true && props?.hideIfEmpty !== "true") {

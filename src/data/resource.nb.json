@@ -50,6 +50,14 @@
             "value": "Alternativ referanse"
         },
         {
+            "id": "resource.andrePlaner.title",
+            "value": "Andre planer"
+        },
+        {
+            "id": "resource.andreRelevanteKrav.title",
+            "value": "Andre relevante krav"
+        },
+        {
             "id": "resource.anleggstype.title",
             "value": "Anleggstype"
         },
@@ -826,6 +834,10 @@
             "value": "Navn på ansvarlig søker"
         },
         {
+            "id": "resource.navnPaaPlan.title",
+            "value": "Navn på plan"
+        },
+        {
             "id": "resource.navnPaaPlanen.title",
             "value": "Navn på planen"
         },
@@ -1214,6 +1226,10 @@
             "value": "Referanse"
         },
         {
+            "id": "resource.reguleringsformaal.title",
+            "value": "Reguleringsformål"
+        },
+        {
             "id": "resource.reguleringsplan.title",
             "value": "Reguleringsplan"
         },
@@ -1444,6 +1460,10 @@
         {
             "id": "resource.typeArbeider.title",
             "value": "Vi vil utføre følgende arbeid for å oppnå tilstrekkelig sikkerhetsnivå"
+        },
+        {
+            "id": "resource.typePlan.title",
+            "value": "Type plan"
         },
         {
             "id": "resource.unit.meterSquared",

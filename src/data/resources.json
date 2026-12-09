@@ -96,6 +96,22 @@
         }
     },
     {
+        "id": "resource.andrePlaner.title",
+        "values": {
+            "nb": "Andre planer",
+            "nn": "Andre planar",
+            "en": "Other plans"
+        }
+    },
+    {
+        "id": "resource.andreRelevanteKrav.title",
+        "values": {
+            "nb": "Andre relevante krav",
+            "nn": "Andre relevante krav",
+            "en": "Other relevant requirements"
+        }
+    },
+    {
         "id": "resource.anleggstype.title",
         "values": {
             "nb": "Anleggstype",
@@ -1654,6 +1670,14 @@
         }
     },
     {
+        "id": "resource.navnPaaPlan.title",
+        "values": {
+            "nb": "Navn på plan",
+            "nn": "Namn på plan",
+            "en": "Name of plan"
+        }
+    },
+    {
         "id": "resource.navnPaaPlanen.title",
         "values": {
             "nb": "Navn på planen",
@@ -1827,7 +1851,8 @@
             "nb": "Navn på plan",
             "nn": "Namn på plan",
             "en": "Plan name"
-        }
+        },
+        "replacedWithId": "resource.navnPaaPlan.title"
     },
     {
         "id": "resource.planer.andrePlaner.plan.plantype.title",
@@ -1835,7 +1860,8 @@
             "nb": "Type plan",
             "nn": "Type plan",
             "en": "Plan type"
-        }
+        },
+        "replacedWithId": "resource.typePlan.title"
     },
     {
         "id": "resource.planer.andrePlaner.title",
@@ -1843,7 +1869,8 @@
             "nb": "Andre planer",
             "nn": "Andre planar",
             "en": "Other plans"
-        }
+        },
+        "replacedWithId": "resource.andrePlaner.title"
     },
     {
         "id": "resource.planer.andreRelevanteKrav.title",
@@ -1851,7 +1878,8 @@
             "nb": "Andre relevante krav",
             "nn": "Andre relevante krav",
             "en": "Other relevant requirements"
-        }
+        },
+        "replacedWithId": "resource.andreRelevanteKrav.title"
     },
     {
         "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
@@ -1867,7 +1895,8 @@
             "nb": "Reguleringsformål",
             "nn": "Reguleringsføremål",
             "en": "Zoning purpose"
-        }
+        },
+        "replacedWithId": "resource.reguleringsformaal.title"
     },
     {
         "id": "resource.planer.gjeldendePlan.navn.title",
@@ -1883,7 +1912,8 @@
             "nb": "Type plan",
             "nn": "Type plan",
             "en": "Plan type"
-        }
+        },
+        "replacedWithId": "resource.typePlan.title"
     },
     {
         "id": "resource.planer.gjeldendePlan.title",
@@ -2430,6 +2460,14 @@
         }
     },
     {
+        "id": "resource.reguleringsformaal.title",
+        "values": {
+            "nb": "Reguleringsformål",
+            "nn": "Reguleringsføremål",
+            "en": "Zoning purpose"
+        }
+    },
+    {
         "id": "resource.reguleringsplan.title",
         "values": {
             "nb": "Reguleringsplan",
@@ -2891,6 +2929,14 @@
             "nb": "Vi vil utføre følgende arbeid for å oppnå tilstrekkelig sikkerhetsnivå",
             "nn": "Vi vil utføre følgjande arbeid for å oppnå tilstrekkeleg tryggleiksnivå",
             "en": "We will carry out the following work to achieve an adequate safety level"
+        }
+    },
+    {
+        "id": "resource.typePlan.title",
+        "values": {
+            "nb": "Type plan",
+            "nn": "Type plan",
+            "en": "Plan type"
         }
     },
     {

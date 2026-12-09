@@ -50,6 +50,14 @@
             "value": "Alternative reference"
         },
         {
+            "id": "resource.andrePlaner.title",
+            "value": "Other plans"
+        },
+        {
+            "id": "resource.andreRelevanteKrav.title",
+            "value": "Other relevant requirements"
+        },
+        {
             "id": "resource.anleggstype.title",
             "value": "Facility type"
         },
@@ -826,6 +834,10 @@
             "value": "Name of responsible applicant"
         },
         {
+            "id": "resource.navnPaaPlan.title",
+            "value": "Name of plan"
+        },
+        {
             "id": "resource.navnPaaPlanen.title",
             "value": "Name of the plan"
         },
@@ -1214,6 +1226,10 @@
             "value": "Reference"
         },
         {
+            "id": "resource.reguleringsformaal.title",
+            "value": "Zoning purpose"
+        },
+        {
             "id": "resource.reguleringsplan.title",
             "value": "Zoning plan"
         },
@@ -1444,6 +1460,10 @@
         {
             "id": "resource.typeArbeider.title",
             "value": "We will carry out the following work to achieve an adequate safety level"
+        },
+        {
+            "id": "resource.typePlan.title",
+            "value": "Plan type"
         },
         {
             "id": "resource.unit.meterSquared",
