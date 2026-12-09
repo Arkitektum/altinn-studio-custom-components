@@ -175,8 +175,8 @@ function renderAppUsageDetailsListItem(appUsage: ApiValue) {
 }
 
 /**
- * Creates and returns a list item element representing a duplicate resource, marked shared when it is one of the
- * package's resources and local otherwise.
+ * Creates and returns a list item element representing a duplicate resource, which is always one of the package's
+ * resources.
  *
  * @param {Object} duplicateResource - The duplicate resource object to render.
  * @param {Object} [duplicateResource.resource] - The resource object within the duplicate resource.
@@ -187,13 +187,6 @@ function renderDuplicateResourcesListItem(duplicateResource: ApiValue) {
     const duplicateResourceElement = document.createElement("li");
     duplicateResourceElement.classList.add("duplicate-resource-item");
     duplicateResourceElement.textContent = `${duplicateResource?.resource?.id}`;
-    // Only the package's resources are shared, so only they are safe to replace an app's own text with.
-    const isShared = !duplicateResource?.presence;
-    const sourceElement = document.createElement("span");
-    sourceElement.classList.add("indicator", isShared ? "indicator-shared" : "indicator-not-shared");
-    sourceElement.textContent = isShared ? "Shared" : "Local";
-    sourceElement.title = isShared ? "A text resource in the package" : "A text an app has on its own, not in the package";
-    duplicateResourceElement.appendChild(sourceElement);
     return duplicateResourceElement;
 }
 

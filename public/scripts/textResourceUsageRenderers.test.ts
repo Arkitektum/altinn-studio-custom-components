@@ -474,7 +474,7 @@ describe("a text an app has on its own", () => {
         expect(el.querySelector(".resource-id .indicator-local")!.textContent).toBe("Local only");
         expect(el.querySelector(".duplicate-usage .usage-count")!.textContent).toBe("1");
         expect(el.querySelector(".duplicate-resources-container h4")!.textContent).toBe("Shared resources with the same value");
-        expect(Array.from(el.querySelectorAll(".duplicate-resource-item")).map((item) => item.textContent)).toEqual(["resource.pakke.saksaarShared"]);
+        expect(Array.from(el.querySelectorAll(".duplicate-resource-item")).map((item) => item.textContent)).toEqual(["resource.pakke.saksaar"]);
     });
 
     it("marks each app that does not name the id", () => {
@@ -521,19 +521,14 @@ describe("a text an app has on its own", () => {
         expect(el.querySelector(".resource-value")!.textContent).toBe("<b>fet</b>");
     });
 
-    it("marks each resource with the same value as shared or local, so only a shared one is picked", () => {
+    it("lists only the package's resources as resources with the same value, with no marker", () => {
         const missingWithLocalValue = { resource: { id: "custom.saksaar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
         const otherMissing = { resource: { id: "custom.aar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
-        const el = renderDefaultTextResourceListItem(missingWithLocalValue, [shared, missingWithLocalValue, otherMissing]);
+        const el = renderDefaultTextResourceListItem(missingWithLocalValue, [shared, missingWithLocalValue, otherMissing, local]);
         const items = Array.from(el.querySelectorAll(".duplicate-resource-item"));
-        expect(items.map((item) => [item.firstChild!.textContent, item.querySelector(".indicator")!.textContent])).toEqual([
-            ["resource.pakke.saksaar", "Shared"],
-            ["custom.aar", "Local"]
-        ]);
-        expect(items.map((item) => item.querySelector(".indicator")!.className)).toEqual([
-            "indicator indicator-shared",
-            "indicator indicator-not-shared"
-        ]);
+        expect(items.map((item) => item.textContent)).toEqual(["resource.pakke.saksaar"]);
+        expect(el.querySelector(".duplicate-resource-item .indicator")).toBeNull();
+        expect(el.querySelector(".duplicate-usage .usage-count")!.textContent).toBe("1");
     });
 
     it("keeps the package's duplicates title for a package resource", () => {

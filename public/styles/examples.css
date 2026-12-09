@@ -1116,12 +1116,6 @@ svg.icon {
                         background-color: var(--color-info-muted);
                         color: var(--color-info-default);
                     }
-                    /* In a list of resources with the same value: shared is safe to switch to, local is not. */
-                    &.indicator-shared {
-                        background-color: var(--color-success-muted);
-                        color: var(--color-success-default);
-                    }
-                    &.indicator-not-shared,
                     &.indicator-unused,
                     &.indicator-overridden,
                     &.indicator-deprecated {

@@ -416,12 +416,11 @@ describe("the texts apps have on their own", () => {
         ]);
     });
 
-    it("are never counted as duplicates of a missing id's local value, which counts the package's resources", () => {
+    it("are never counted as duplicates of a missing id's local value, which counts only the package's resources", () => {
         const otherMissing = { resource: { id: "custom.aar", values: { nb: "Saksår" } }, usage: [{}], presence: "localValue" };
         expect(ids(getResourcesWithSameValue([...resources, otherMissing], missingWithLocalValue))).toEqual([
             "resource.pakke.saksaar",
-            "resource.pakke.aar",
-            "custom.aar"
+            "resource.pakke.aar"
         ]);
     });
 
