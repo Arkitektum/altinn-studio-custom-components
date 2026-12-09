@@ -533,15 +533,49 @@ describe("getUsageForResources marking copies with the same value", () => {
 });
 
 describe("getUsageForMissingResources", () => {
-    it("returns missing usages and with local value", () => {
-        const layouts = [
-            { appOwner: "o", appName: "a", layout: { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }] } } }
+    const custom = (id: string) => ({ id, tagName: "X", type: "Custom", resourceBindings: { a: "id1" } });
+    const page = (appName: string, layoutName: string, componentId: string) => ({
+        appOwner: "o",
+        appName,
+        layoutName,
+        layout: { data: { layout: [custom(componentId)] } }
+    });
+    const texts = (appName: string, values: Record<string, string>) => ({ appOwner: "o", appName, resourceValues: [{ id: "id1", values }] });
+    const apps = (row: ApiValue) =>
+        row.usage.map((usage: ApiValue) => `${usage.appName}:${usage.layouts.map((layout: ApiValue) => layout.layoutName).join("+")}`);
+
+    it("gives an id the apps have no text for one row, each app once with every layout that names it", () => {
+        const layouts = [page("a", "p1", "c1"), page("a", "p2", "c2"), page("b", "p1", "c3")];
+        const { missingResourcesUsage, missingResourcesWithLocalValueUsage } = validators.getUsageForMissingResources(layouts, ["id1"], []);
+        expect(missingResourcesUsage).toHaveLength(1);
+        expect(missingResourcesUsage[0].resource).toEqual({ id: "id1" });
+        expect(missingResourcesUsage[0].presence).toBe("missing");
+        expect(apps(missingResourcesUsage[0])).toEqual(["a:p1+p2", "b:p1"]);
+        expect(missingResourcesWithLocalValueUsage).toEqual([]);
+    });
+
+    it("gives the apps with their own text one row per value, compared in every language, each app once", () => {
+        const layouts = [page("a", "p1", "c1"), page("a", "p2", "c2"), page("b", "p1", "c3"), page("c", "p1", "c4"), page("d", "p1", "c5")];
+        const appResourceValues = [
+            texts("a", { nb: "Hei", nn: "Hei" }),
+            texts("b", { nn: "Hei", nb: "Hei" }),
+            texts("c", { nb: "Hei", nn: "Hallo" })
         ];
-        const missingResourceBindings = ["id1"];
-        const appResourceValues = [{ appName: "a", appOwner: "o", resourceValues: [{ id: "id1", values: { nb: "Hei" } }] }];
-        const result = validators.getUsageForMissingResources(layouts, missingResourceBindings, appResourceValues);
-        expect(Array.isArray(result.missingResourcesUsage)).toBe(true);
-        expect(Array.isArray(result.missingResourcesWithLocalValueUsage)).toBe(true);
+        const { missingResourcesUsage, missingResourcesWithLocalValueUsage } = validators.getUsageForMissingResources(
+            layouts,
+            ["id1"],
+            appResourceValues
+        );
+        expect(missingResourcesWithLocalValueUsage.map((row: ApiValue) => [row.resource, row.presence, apps(row)])).toEqual([
+            [{ id: "id1", values: { nb: "Hei", nn: "Hei" } }, "localValue", ["a:p1+p2", "b:p1"]],
+            [{ id: "id1", values: { nb: "Hei", nn: "Hallo" } }, "localValue", ["c:p1"]]
+        ]);
+        expect(missingResourcesUsage.map(apps)).toEqual([["d:p1"]]);
+    });
+
+    it("answers nothing for an id no layout names", () => {
+        const result = validators.getUsageForMissingResources([page("a", "p1", "c1")], ["id2"], [texts("a", { nb: "Hei" })]);
+        expect(result).toEqual({ missingResourcesUsage: [], missingResourcesWithLocalValueUsage: [] });
     });
 
     it("names the subform on a subform layout's usage, and nothing on a main layout's", () => {
@@ -551,7 +585,7 @@ describe("getUsageForMissingResources", () => {
             { appOwner: "o", appName: "a", layoutName: "sub-v1", subformAppName: "sub-v1", layout: binding }
         ];
         const result = validators.getUsageForMissingResources(layouts, ["id1"], []);
-        const usageLayouts = result.missingResourcesUsage.map((entry: ApiValue) => entry.usage[0].layouts[0]);
+        const usageLayouts = result.missingResourcesUsage[0].usage[0].layouts;
         expect(Object.keys(usageLayouts[0])).not.toContain("subformAppName");
         expect(usageLayouts[1].subformAppName).toBe("sub-v1");
     });

@@ -601,88 +601,6 @@ export function getUsageForResources(layouts: ApiValue, resources: ApiValue, app
 }
 
 /**
- * Retrieves a specific resource from the app resource values that matches the given layout and resource.
- *
- * @param {Object} layout - The layout object containing appName and appOwner properties.
- * @param {Object} resource - The resource object containing an id property.
- * @param {Array<Object>} appResourceValues - An array of app resource value objects, each containing appName, appOwner, and resourceValues.
- * @returns {Object|undefined} The matching resource object if found, otherwise undefined.
- */
-function getAppResourceForLayout(layout: Layout | undefined, resource: ApiValue, appResourceValues: ApiValue) {
-    const appResourceForLayout =
-        appResourceValues?.find((res: ApiValue) => res.appName === layout!.appName && res.appOwner === layout!.appOwner) || null;
-    return appResourceForLayout?.resourceValues?.find((res: ApiValue) => res.id === resource.id);
-}
-
-/**
- * Analyzes the usage of a specific resource across multiple layouts and identifies
- * where the resource is missing or has a local value.
- *
- * @param {Array<Object>} layouts - The list of layout objects to check for resource usage.
- * @param {Object} resource - The resource object to check for usage and presence.
- * @param {Object} appResourceValues - An object containing resource values for each layout.
- * @returns {Object} An object containing two arrays:
- *   - missingResourceUsageWithLocalValue: Entries where the resource has a local value.
- *   - missingResourceUsage: Entries where the resource is missing.
- */
-function getMissingResourceUsage(layouts: ApiValue, resource: ApiValue, appResourceValues: ApiValue) {
-    const missingResourceUsage: ApiValue[] = [];
-    const missingResourceUsageWithLocalValue: ApiValue[] = [];
-    const missingResourceUsageWithLocalValueMap = new Map();
-    layouts.forEach((layout: Layout | undefined) => {
-        const appOwner = layout!.appOwner;
-        const appName = layout!.appName;
-        const componentsUsingResource = getResourceUsageForLayout(layout, resource);
-        const localAppResource = getAppResourceForLayout(layout, resource, appResourceValues);
-        if (componentsUsingResource.length > 0) {
-            const usageEntry = {
-                appOwner,
-                appName,
-                layouts: [
-                    {
-                        layoutName: layout!.layoutName,
-                        ...(layout!.subformAppName ? { subformAppName: layout!.subformAppName } : {}),
-                        componentsUsingResource
-                    }
-                ]
-            };
-            if (localAppResource) {
-                const values = localAppResource.values || {};
-                // Prefer 'nb' for backward compatibility, otherwise use the first available language code.
-                const valueKeys = Object.keys(values);
-                const languageCodeForDedup = Object.prototype.hasOwnProperty.call(values, "nb")
-                    ? "nb"
-                    : valueKeys.length > 0
-                      ? valueKeys[0]
-                      : undefined;
-                const dedupValue = languageCodeForDedup ? values[languageCodeForDedup] : "";
-                // Use a structured, JSON-stringified key to avoid collisions from delimiter characters.
-                const key = JSON.stringify({ id: resource.id, value: dedupValue ?? "" });
-                const existingEntry = missingResourceUsageWithLocalValueMap.get(key);
-                if (existingEntry) {
-                    existingEntry.usage.push(usageEntry);
-                } else {
-                    const newEntry = {
-                        resource: localAppResource,
-                        usage: [usageEntry],
-                        presence: "localValue"
-                    };
-                    missingResourceUsageWithLocalValue.push(newEntry);
-                    missingResourceUsageWithLocalValueMap.set(key, newEntry);
-                }
-            } else {
-                missingResourceUsage.push({
-                    resource,
-                    usage: [usageEntry],
-                    presence: "missing"
-                });
-            }
-        }
-    });
-    return { missingResourceUsageWithLocalValue, missingResourceUsage };
-}
-
-/**
  * The text resource ids Altinn's own components and text expressions bind that neither the package nor any custom
  * component's resource bindings account for. Only bindings that are text resource ids count (see isTextResourceId),
  * and the ids Altinn answers itself, such as appName and app-frontend's own texts, are left out. Whether an app has its own text for an id is for getUsageForMissingResources to tell.
@@ -710,26 +628,50 @@ export function getMissingAltinnResourceBindings(layouts: ApiValue, defaultTextR
 }
 
 /**
- * Retrieves usage information for missing resources within the provided layouts.
+ * A text's values by language in a fixed order, so two texts can be compared as a string.
  *
- * Iterates over each missing resource binding and collects usage data, including
- * usages where a local value is present.
+ * @param {Object} values - The values by language.
+ * @returns {string} The key.
+ */
+export function textValuesKey(values: Record<string, unknown>) {
+    return JSON.stringify(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/**
+ * The usage of the ids the package does not have, one row per id and value. The apps that name an id and have no
+ * text for it share one "missing" row, and the apps that have their own text for it share a "localValue" row per value
+ * they give, compared in every language. Each app is listed once, with every layout that names the id.
  *
- * @param {Object} layouts - The layout definitions to search for resource usage.
- * @param {Array} missingResourceBindings - An array of resource identifiers that are missing.
- * @param {Object} appResourceValues - An object containing application resource values.
+ * @param {Array<Object>} layouts - The layouts to read, one entry per layout.
+ * @param {string[]} missingResourceBindings - The ids the package does not have.
+ * @param {Array<Object>} appResourceValues - Each app's own text resources: { appOwner, appName, resourceValues: [{ id, values }] }.
  * @returns {Object} An object containing:
- *   - {Array} missingResourcesUsage: Usages of missing resources.
- *   - {Array} missingResourcesWithLocalValueUsage: Usages of missing resources that have a local value.
+ *   - {Array} missingResourcesUsage: One row per id, for the apps with no text for it.
+ *   - {Array} missingResourcesWithLocalValueUsage: One row per id and value, for the apps with their own text for it.
  */
 export function getUsageForMissingResources(layouts: ApiValue, missingResourceBindings: ApiValue, appResourceValues: ApiValue) {
+    const appTextsByApp = getAppTextsByApp(appResourceValues);
     const missingResourcesUsage: ApiValue[] = [];
     const missingResourcesWithLocalValueUsage: ApiValue[] = [];
-    missingResourceBindings.forEach((resourceId: string) => {
-        const resource = { id: resourceId };
-        const { missingResourceUsageWithLocalValue, missingResourceUsage } = getMissingResourceUsage(layouts, resource, appResourceValues);
-        missingResourcesUsage.push(...missingResourceUsage);
-        missingResourcesWithLocalValueUsage.push(...missingResourceUsageWithLocalValue);
+    missingResourceBindings.forEach((id: string) => {
+        const appsWithoutText: ApiValue[] = [];
+        const rowsByValue: Map<string, ApiValue> = new Map();
+        getResourceUsage(layouts, { id }).forEach((appUsage: ApiValue) => {
+            const values = appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`)?.valuesById.get(id);
+            if (!values) {
+                appsWithoutText.push(appUsage);
+                return;
+            }
+            const key = textValuesKey(values);
+            if (!rowsByValue.has(key)) {
+                rowsByValue.set(key, { resource: { id, values }, usage: [], presence: "localValue" });
+            }
+            rowsByValue.get(key).usage.push(appUsage);
+        });
+        if (appsWithoutText.length > 0) {
+            missingResourcesUsage.push({ resource: { id }, usage: appsWithoutText, presence: "missing" });
+        }
+        missingResourcesWithLocalValueUsage.push(...rowsByValue.values());
     });
     return { missingResourcesUsage, missingResourcesWithLocalValueUsage };
 }

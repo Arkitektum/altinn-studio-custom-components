@@ -1,5 +1,5 @@
 import type { ApiValue, FlattenedLayout, LayoutComponent } from "../types.ts";
-import { getComponentTextIds, isAltinnAnsweredTextId } from "../validators.ts";
+import { getComponentTextIds, isAltinnAnsweredTextId, textValuesKey } from "../validators.ts";
 
 /**
  * How an app stands with a text it has that the package does not:
@@ -45,11 +45,6 @@ export interface AppTextEntry {
 /** An app as `owner/name`. */
 export function appTextAppKey(app: { appOwner?: string; appName?: string }): string {
     return `${app.appOwner}/${app.appName}`;
-}
-
-/** The values in a fixed order, so two apps' values can be compared as a string. */
-function valueKey(values: Record<string, unknown>): string {
-    return JSON.stringify(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 /**
@@ -129,7 +124,7 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
             const sortedApps = [...apps].sort((a, b) => appTextAppKey(a).localeCompare(appTextAppKey(b)));
             const variantsByKey: Map<string, AppTextVariant> = new Map();
             for (const app of sortedApps) {
-                const key = valueKey(app.values);
+                const key = textValuesKey(app.values);
                 if (!variantsByKey.has(key)) variantsByKey.set(key, { values: app.values, apps: [] });
                 variantsByKey.get(key)!.apps.push(appTextAppKey(app));
             }
@@ -138,7 +133,7 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
             const variantIndex = new Map([...variantsByKey.keys()].map((key) => [key, variants.indexOf(variantsByKey.get(key)!)]));
             return {
                 id,
-                apps: sortedApps.map((app) => ({ ...app, variant: variantIndex.get(valueKey(app.values))! })),
+                apps: sortedApps.map((app) => ({ ...app, variant: variantIndex.get(textValuesKey(app.values))! })),
                 variants
             };
         });
