@@ -94,9 +94,10 @@ describe("CustomDispensasjon", () => {
             expect(lov.isAnnetLovForskrift).toBe(true);
         });
 
-        it("reads annetTema as an optional binding", () => {
-            expect(CustomDispensasjon.dataModelBindingKeys.optional).toEqual(["annetTema"]);
+        it("reads annetTema and ansvarligSoeker as optional bindings", () => {
+            expect(CustomDispensasjon.dataModelBindingKeys.optional).toEqual(["annetTema", "ansvarligSoeker"]);
             expect(CustomDispensasjon.dataModelBindingKeys.expected).not.toContain("annetTema");
+            expect(CustomDispensasjon.dataModelBindingKeys.expected).not.toContain("ansvarligSoeker");
         });
     });
 

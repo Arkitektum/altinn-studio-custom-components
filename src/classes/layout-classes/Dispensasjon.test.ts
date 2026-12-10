@@ -2,10 +2,12 @@ import Dispensasjon from "./Dispensasjon.ts";
 import type { GenerelleVilkaarProps } from "../data-classes/GenerelleVilkaar.ts";
 import Kode from "../data-classes/Kode.ts";
 import NasjonalArealplanId from "../data-classes/NasjonalArealplanId.ts";
+import Part from "../data-classes/Part.ts";
 
 describe("Dispensasjon", () => {
     const baseProps = {
         annetTema: "Fjerning av tre",
+        ansvarligSoeker: { navn: "Kari" },
         begrunnelse: { hensynBakBestemmelsen: "test" },
         beregningsregelGradAvUtnytting: { kodeverdi: "%BYA", kodebeskrivelse: "Prosent bebygd areal" },
         bestemmelsesoverskrift: "Byggegrense mot vei",
@@ -32,6 +34,8 @@ describe("Dispensasjon", () => {
     it("should construct with all properties", () => {
         const disp = new Dispensasjon(baseProps);
         expect(disp.annetTema).toBe("Fjerning av tre");
+        expect(disp.ansvarligSoeker).toBeInstanceOf(Part);
+        expect(disp.ansvarligSoeker!.navn).toBe("Kari");
         expect(disp.begrunnelse).toBeDefined();
         expect(disp.beregningsregelGradAvUtnytting).toBeInstanceOf(Kode);
         expect(disp.beregningsregelGradAvUtnytting!.kodebeskrivelse).toBe("Prosent bebygd areal");
