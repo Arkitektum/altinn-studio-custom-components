@@ -252,3 +252,18 @@ describe("CustomGrouplistUtfallSvar tema and vedleggsliste overrides", () => {
         expect(result.vedleggsliste.title).toBe("custom.vedlegg");
     });
 });
+
+describe("CustomGrouplistUtfallSvar utfallSvarStatus overrides", () => {
+    it("reads them from the utfallSvarStatus group it builds and passes on", () => {
+        const overrides = {
+            title: "custom.status.title",
+            status: "custom.status.status",
+            erUtfallBesvaresSenere: "custom.status.erUtfallBesvaresSenere",
+            erUtfallBesvart: "custom.status.erUtfallBesvart"
+        };
+
+        const instance = new CustomGrouplistUtfallSvar({ resourceBindings: { utfallSvarStatus: overrides } });
+
+        expect(instance.resourceBindings.utfallSvarStatus).toEqual(overrides);
+    });
+});

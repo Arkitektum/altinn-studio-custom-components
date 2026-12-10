@@ -71,11 +71,11 @@ export default class CustomGroupUtfallSvar extends CustomComponent {
      *
      * @param {Object} props - The properties object containing optional resourceBindings and configuration flags.
      * @param {Object} [props.resourceBindings] - Optional resource binding overrides for various fields.
-     * @param {Object} [props.resourceBindings.status] - Optional overrides for utfallSvarStatus.
-     * @param {string} [props.resourceBindings.status.title] - Custom resource key for status title.
-     * @param {string} [props.resourceBindings.status.status] - Custom resource key for status.
-     * @param {string} [props.resourceBindings.erUtfallBesvaresSenere] - Custom resource key for erUtfallBesvaresSenere.
-     * @param {string} [props.resourceBindings.erUtfallBesvart] - Custom resource key for erUtfallBesvart.
+     * @param {Object} [props.resourceBindings.utfallSvarStatus] - Optional overrides for utfallSvarStatus.
+     * @param {string} [props.resourceBindings.utfallSvarStatus.title] - Custom resource key for status title.
+     * @param {string} [props.resourceBindings.utfallSvarStatus.status] - Custom resource key for status.
+     * @param {string} [props.resourceBindings.utfallSvarStatus.erUtfallBesvaresSenere] - Custom resource key for erUtfallBesvaresSenere.
+     * @param {string} [props.resourceBindings.utfallSvarStatus.erUtfallBesvart] - Custom resource key for erUtfallBesvart.
      * @param {Object} [props.resourceBindings.tema] - Optional overrides for tema.
      * @param {string} [props.resourceBindings.tema.title] - Title for 'tema'.
      * @param {Object} [props.resourceBindings.kommentar] - Optional overrides for kommentar.
@@ -89,11 +89,12 @@ export default class CustomGroupUtfallSvar extends CustomComponent {
     getResourceBindings(props?: ComponentProps) {
         const resourceBindings: Record<string, ResourceBindingGroup> = {
             utfallSvarStatus: {
-                title: props?.resourceBindings?.status?.title || "resource.status.title",
-                status: props?.resourceBindings?.status?.status || "resource.utfallBesvarelse.utfallSvar.status",
+                title: props?.resourceBindings?.utfallSvarStatus?.title || "resource.status.title",
+                status: props?.resourceBindings?.utfallSvarStatus?.status || "resource.utfallBesvarelse.utfallSvar.status",
                 erUtfallBesvaresSenere:
-                    props?.resourceBindings?.erUtfallBesvaresSenere || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvaresSenere",
-                erUtfallBesvart: props?.resourceBindings?.erUtfallBesvart || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvart"
+                    props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvaresSenere ||
+                    "resource.utfallBesvarelse.utfallSvar.erUtfallBesvaresSenere",
+                erUtfallBesvart: props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvart || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvart"
             },
             tema: {
                 title: props?.resourceBindings?.tema?.title || "resource.tema.title"

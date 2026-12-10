@@ -89,3 +89,18 @@ describe("CustomGroupUtfallSvarType", () => {
         expect(getComponentDataValue).toHaveBeenCalledWith(props as unknown as ComponentProps);
     });
 });
+
+describe("CustomGroupUtfallSvarType utfallSvarStatus overrides", () => {
+    it("reads them from the utfallSvarStatus group it builds and passes on", () => {
+        const overrides = {
+            title: "custom.status.title",
+            status: "custom.status.status",
+            erUtfallBesvaresSenere: "custom.status.erUtfallBesvaresSenere",
+            erUtfallBesvart: "custom.status.erUtfallBesvart"
+        };
+
+        const instance = new CustomGroupUtfallSvarType({ resourceBindings: { utfallSvarStatus: overrides } });
+
+        expect(instance.resourceBindings.utfallSvarStatus).toEqual(overrides);
+    });
+});

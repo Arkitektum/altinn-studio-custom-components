@@ -85,11 +85,12 @@ export default class CustomGrouplistUtfallSvar extends CustomComponent {
     getResourceBindings(props?: ComponentProps) {
         const resourceBindings: Record<string, ResourceBindingGroup> = {
             utfallSvarStatus: {
-                title: props?.resourceBindings?.status?.title || "resource.status.title",
-                status: props?.resourceBindings?.status?.status || "resource.utfallBesvarelse.utfallSvar.status",
+                title: props?.resourceBindings?.utfallSvarStatus?.title || "resource.status.title",
+                status: props?.resourceBindings?.utfallSvarStatus?.status || "resource.utfallBesvarelse.utfallSvar.status",
                 erUtfallBesvaresSenere:
-                    props?.resourceBindings?.erUtfallBesvaresSenere || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvaresSenere",
-                erUtfallBesvart: props?.resourceBindings?.erUtfallBesvart || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvart"
+                    props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvaresSenere ||
+                    "resource.utfallBesvarelse.utfallSvar.erUtfallBesvaresSenere",
+                erUtfallBesvart: props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvart || "resource.utfallBesvarelse.utfallSvar.erUtfallBesvart"
             },
             tema: {
                 title: props?.resourceBindings?.tema?.title || "resource.tema.title"

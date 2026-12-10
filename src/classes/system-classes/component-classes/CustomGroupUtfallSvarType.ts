@@ -90,7 +90,12 @@ export default class CustomGroupUtfallSvarType extends CustomComponent {
                 title: props?.resourceBindings?.tema?.title || `resource.tema.title`
             },
             utfallSvarStatus: {
-                title: props?.resourceBindings?.utfallSvarStatus?.title || `resource.status.title`
+                title: props?.resourceBindings?.utfallSvarStatus?.title || `resource.status.title`,
+                status: props?.resourceBindings?.utfallSvarStatus?.status || `resource.utfallBesvarelse.utfallSvar.status`,
+                erUtfallBesvaresSenere:
+                    props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvaresSenere ||
+                    `resource.utfallBesvarelse.utfallSvar.erUtfallBesvaresSenere`,
+                erUtfallBesvart: props?.resourceBindings?.utfallSvarStatus?.erUtfallBesvart || `resource.utfallBesvarelse.utfallSvar.erUtfallBesvart`
             },
             vedleggsliste: {
                 title: props?.resourceBindings?.vedleggsliste?.title || `resource.vedlegg.title`
