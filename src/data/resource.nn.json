@@ -686,6 +686,10 @@
             "value": "Kontaktperson"
         },
         {
+            "id": "resource.kontaktpersonForAnsvarligSoeker.title",
+            "value": "Kontaktperson for ansvarleg søkar"
+        },
+        {
             "id": "resource.kontaktpersonForNabovarselet.header",
             "value": "Har du spørsmål til nabovarselet?"
         },

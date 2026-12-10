@@ -57,7 +57,7 @@ export default class CustomDispensasjon extends CustomComponent {
             "tiltakstyper",
             "varighet"
         ],
-        optional: ["annetTema"],
+        optional: ["annetTema", "ansvarligSoeker"],
         deprecated: {}
     };
 
@@ -184,6 +184,43 @@ export default class CustomDispensasjon extends CustomComponent {
             },
             tiltakstyperKode: {
                 title: props?.resourceBindings?.tiltakstyperKode?.title || "resource.tiltakstyper.type.kode.title"
+            },
+            ansvarligSoeker: {
+                title: props?.resourceBindings?.ansvarligSoeker?.title || "resource.ansvarligSoeker.title"
+            },
+            ansvarligSoekerNavn: {
+                title: props?.resourceBindings?.ansvarligSoekerNavn?.title || "resource.navn.title",
+                emptyFieldText: props?.resourceBindings?.ansvarligSoekerNavn?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerTelefonnummer: {
+                title: props?.resourceBindings?.ansvarligSoekerTelefonnummer?.title || "resource.telefonnummer.title",
+                emptyFieldText: props?.resourceBindings?.ansvarligSoekerTelefonnummer?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerEpost: {
+                title: props?.resourceBindings?.ansvarligSoekerEpost?.title || "resource.epostadresse.title",
+                emptyFieldText: props?.resourceBindings?.ansvarligSoekerEpost?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerAdresse: {
+                title: props?.resourceBindings?.ansvarligSoekerAdresse?.title || "resource.adresse.title"
+            },
+            ansvarligSoekerKontaktperson: {
+                title: props?.resourceBindings?.ansvarligSoekerKontaktperson?.title || "resource.kontaktpersonForAnsvarligSoeker.title"
+            },
+            ansvarligSoekerKontaktpersonNavn: {
+                title: props?.resourceBindings?.ansvarligSoekerKontaktpersonNavn?.title || "resource.navn.title",
+                emptyFieldText: props?.resourceBindings?.ansvarligSoekerKontaktpersonNavn?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerKontaktpersonTelefonnummer: {
+                title: props?.resourceBindings?.ansvarligSoekerKontaktpersonTelefonnummer?.title || "resource.telefonnummer.title",
+                emptyFieldText:
+                    props?.resourceBindings?.ansvarligSoekerKontaktpersonTelefonnummer?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerKontaktpersonEpost: {
+                title: props?.resourceBindings?.ansvarligSoekerKontaktpersonEpost?.title || "resource.epostadresse.title",
+                emptyFieldText: props?.resourceBindings?.ansvarligSoekerKontaktpersonEpost?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            ansvarligSoekerKontaktpersonAdresse: {
+                title: props?.resourceBindings?.ansvarligSoekerKontaktpersonAdresse?.title || "resource.adresse.title"
             },
             tiltakshaver: {
                 title: props?.resourceBindings?.tiltakshaver?.title || "resource.tiltakshaver.title"

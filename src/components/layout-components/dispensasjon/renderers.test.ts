@@ -19,9 +19,17 @@ const component = {
         tiltakstyper: { title: "Tiltakstyper" },
         tiltakstyperKode: { title: "Type" },
         tiltakshaver: { title: "Tiltakshaver" },
+        tiltakshaverNavn: { title: "Tiltakshavers navn" },
         tiltakshaverAdresse: { title: "Adresse" },
         tiltakshaverKontaktperson: { title: "Kontaktperson" },
+        tiltakshaverKontaktpersonNavn: { title: "Kontaktpersonens navn" },
         tiltakshaverKontaktpersonAdresse: { title: "Kontaktpersonens adresse" },
+        ansvarligSoeker: { title: "Ansvarlig søker" },
+        ansvarligSoekerNavn: { title: "Ansvarlig søkers navn" },
+        ansvarligSoekerAdresse: { title: "Ansvarlig søkers adresse" },
+        ansvarligSoekerKontaktperson: { title: "Ansvarlig søkers kontaktperson" },
+        ansvarligSoekerKontaktpersonNavn: { title: "Navn på ansvarlig søkers kontaktperson" },
+        ansvarligSoekerKontaktpersonAdresse: { title: "Adressen til ansvarlig søkers kontaktperson" },
         eiendomByggested: { title: "Eiendom" },
         dispensasjonsbeskrivelse: { title: "Beskrivelse" },
         beregningsregelGradAvUtnytting: { title: "Beregningsregel" },
@@ -124,9 +132,9 @@ const fields: [string, string, unknown, Record<string, unknown>][] = [
     ["renderMetadataFtbId", "custom-field-data", data.metadata.ftbId, { title: bindings.metadataFtbId.title }],
     ["renderKommunensSaksnummer", "custom-field-kommunens-saksnummer", data.kommunensSaksnummer, { title: bindings.kommunensSaksnummer.title }],
     ["renderTiltakstyperKode", "custom-list-data", data.tiltakstyper.kode, { title: bindings.tiltakstyperKode.title }],
-    ["renderTiltakshaverAdresse", "custom-field-adresse", data.tiltakshaver.adresse, { title: bindings.tiltakshaverAdresse.title }],
+    ["renderSoekerAdresse", "custom-field-adresse", data.tiltakshaver.adresse, { title: bindings.tiltakshaverAdresse.title }],
     [
-        "renderTiltakshaverKontaktpersonAdresse",
+        "renderSoekerKontaktpersonAdresse",
         "custom-field-adresse",
         data.tiltakshaver.kontaktperson.adresse,
         { title: bindings.tiltakshaverKontaktpersonAdresse.title }
@@ -346,15 +354,56 @@ describe("the tables", () => {
         });
     });
 
-    it("renders the developer and the contact person as parts, each from its own level of the data", () => {
-        // The contact person sits inside the developer, so these two differ only by one step down the path.
-        expect(attributes(renderers.renderTiltakshaver(component))).toMatchObject({
+    it("renders the tiltakshaver and the contact person as parts, each from its own level of the data", () => {
+        // The contact person sits inside the tiltakshaver, so these two differ only by one step down the path.
+        expect(attributes(renderers.renderSoeker(component))).toMatchObject({
             tagName: "custom-table-part",
+            resourceBindings: { title: bindings.tiltakshaver.title, navn: { title: bindings.tiltakshaverNavn.title } },
             resourceValues: { data: data.tiltakshaver }
         });
-        expect(attributes(renderers.renderTiltakshaverKontaktperson(component))).toMatchObject({
+        expect(attributes(renderers.renderSoekerKontaktperson(component))).toMatchObject({
             tagName: "custom-table-part",
+            resourceBindings: { title: bindings.tiltakshaverKontaktperson.title, navn: { title: bindings.tiltakshaverKontaktpersonNavn.title } },
             resourceValues: { data: data.tiltakshaver.kontaktperson }
+        });
+    });
+});
+
+describe("the applicant", () => {
+    const ansvarligSoeker = {
+        navn: "Arkitekt AS",
+        adresse: { adresselinje1: "Kirkegata 3" },
+        kontaktperson: { navn: "Kari Nordmann", adresse: { adresselinje1: "Bakkeveien 4" } }
+    };
+    const withAnsvarligSoeker = { ...component, resourceValues: { data: { ...data, ansvarligSoeker } } };
+
+    it("is the ansvarlig søker when the dispensation names one, with its own texts at every level", () => {
+        expect(attributes(renderers.renderSoeker(withAnsvarligSoeker))).toMatchObject({
+            resourceBindings: { title: bindings.ansvarligSoeker.title, navn: { title: bindings.ansvarligSoekerNavn.title } },
+            resourceValues: { data: ansvarligSoeker }
+        });
+        expect(attributes(renderers.renderSoekerAdresse(withAnsvarligSoeker))).toMatchObject({
+            resourceBindings: { title: bindings.ansvarligSoekerAdresse.title },
+            resourceValues: { data: ansvarligSoeker.adresse }
+        });
+        expect(attributes(renderers.renderSoekerKontaktperson(withAnsvarligSoeker))).toMatchObject({
+            resourceBindings: {
+                title: bindings.ansvarligSoekerKontaktperson.title,
+                navn: { title: bindings.ansvarligSoekerKontaktpersonNavn.title }
+            },
+            resourceValues: { data: ansvarligSoeker.kontaktperson }
+        });
+        expect(attributes(renderers.renderSoekerKontaktpersonAdresse(withAnsvarligSoeker))).toMatchObject({
+            resourceBindings: { title: bindings.ansvarligSoekerKontaktpersonAdresse.title },
+            resourceValues: { data: ansvarligSoeker.kontaktperson.adresse }
+        });
+    });
+
+    it("falls back to the tiltakshaver when the ansvarlig søker is there but empty", () => {
+        const withEmptyAnsvarligSoeker = { ...component, resourceValues: { data: { ...data, ansvarligSoeker: { navn: "" } } } };
+        expect(attributes(renderers.renderSoeker(withEmptyAnsvarligSoeker))).toMatchObject({
+            resourceBindings: { title: bindings.tiltakshaver.title },
+            resourceValues: { data: data.tiltakshaver }
         });
     });
 });
