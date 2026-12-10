@@ -155,7 +155,7 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
                 title: props?.resourceBindings?.planerGjeldendePlan?.title || "resource.planer.gjeldendePlan.title"
             },
             planerGjeldendePlanNavn: {
-                title: props?.resourceBindings?.planerGjeldendePlanNavn?.title || "resource.planer.gjeldendePlan.navn.title"
+                title: props?.resourceBindings?.planerGjeldendePlanNavn?.title || "resource.navnPaaPlan.title"
             },
             planerGjeldendePlanPlantype: {
                 title: props?.resourceBindings?.planerGjeldendePlanPlantype?.title || "resource.typePlan.title"
