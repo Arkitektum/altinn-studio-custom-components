@@ -194,6 +194,7 @@ For the full list of components, with examples, see the documentation site:
 | `main.js` and `main.css`                                             | `.` and `./styles.css`                           | The components, loaded by the app                                                       |
 | `resource.<lang>.json` for `nb`, `nn` and `en`, and `resources.json` | `./resources/<lang>.json` and `./resources.json` | The default text resources, per language and all languages in one file                  |
 | `dataModelBindingKeys.json`                                          | `./dataModelBindingKeys.json`                    | The `dataModelBindings` keys each component reads, see below                            |
+| `resourceBindingDefaults.json`                                       | `./resourceBindingDefaults.json`                 | The default text for each `resourceBindings` key each component reads, see below        |
 | `layout.schema.json`                                                 | `./layout.schema.json`                           | The schema for app layout files, see [step 6](#6-optional-editor-help-for-layout-files) |
 
 ### `dataModelBindingKeys.json`
@@ -217,6 +218,22 @@ One entry for each component that declares the keys it reads:
 ```
 
 The docs gallery checks its examples against it, and the Data model bindings page of the Statistics dashboard checks every app's layouts against the same keys.
+
+### `resourceBindingDefaults.json`
+
+One entry for each component, with every `resourceBindings` key it reads, written as a layout writes it (`title`, `navn.title`), and the text resource id it uses when the layout leaves the key out. `null` means the component reads the key but uses nothing when it is left out.
+
+```json
+{
+    "custom-table-part": {
+        "title": "resource.tiltakshaver.title",
+        "navn.title": "resource.navn.title",
+        "navn.emptyFieldText": "resource.emptyFieldText.default"
+    }
+}
+```
+
+The docs gallery checks the defaults its examples list against it. Keys named after the data, such as the per-type headings of `custom-grouplist-utfall-svar-type`, are not included.
 
 ### `layout.schema.json`
 

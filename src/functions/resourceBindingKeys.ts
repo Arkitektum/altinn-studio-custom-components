@@ -54,16 +54,23 @@ function recordReads(ComponentClass: ComponentClass, tagName: string, groupKey?:
             }
         }
     );
+    quietly(() => new ComponentClass({ tagName, resourceBindings, formData: {} } as ComponentProps));
+    return { keys, keysInGroup };
+}
+
+/**
+ * Runs `build` with the console quiet, since a component warns about the empty data it is given, and puts the console back afterwards.
+ */
+function quietly<T>(build: () => T): T {
     const { warn, error } = console;
     console.warn = () => {};
     console.error = () => {};
     try {
-        new ComponentClass({ tagName, resourceBindings, formData: {} } as ComponentProps);
+        return build();
     } finally {
         console.warn = warn;
         console.error = error;
     }
-    return { keys, keysInGroup };
 }
 
 /**
@@ -95,5 +102,80 @@ export function getResourceBindingKeysByTagName(): Record<string, ResourceBindin
         Object.entries(componentMap)
             .filter(([tagName]) => tagName !== "custom-component")
             .map(([tagName, ComponentClass]) => [tagName, getResourceBindingKeys(ComponentClass as ComponentClass, tagName)])
+    );
+}
+
+/**
+ * The default text resource id for each `resourceBindings` key a component reads, keyed by path as a layout writes it (`title`, `navn.title`), or `null` for a key the component reads but has no default for.
+ *
+ * For example `custom-table-part` gives `{ title: "resource.tiltakshaver.title", "navn.title": "resource.navn.title", ... }`.
+ */
+export type ResourceBindingDefaults = Record<string, string | null>;
+
+/** The resource bindings a component works out from the ones it is given, which is where its defaults are filled in. */
+function buildResourceBindings(ComponentClass: ComponentClass, tagName: string, resourceBindings: Record<string, unknown>): unknown {
+    const props = { tagName, resourceBindings, formData: {} } as ComponentProps;
+    return quietly(() => {
+        const component = new ComponentClass(props) as { getResourceBindings?: (props: ComponentProps) => unknown; resourceBindings?: unknown };
+        return typeof component.getResourceBindings === "function" ? component.getResourceBindings(props) : component.resourceBindings;
+    });
+}
+
+/** Every path in `value` at which `needle` is found. */
+function pathsTo(value: unknown, needle: string, path: string[] = []): string[][] {
+    if (value === needle) return [path];
+    if (value && typeof value === "object") {
+        return Object.entries(value).flatMap(([key, child]) => pathsTo(child, needle, [...path, key]));
+    }
+    return [];
+}
+
+/** The value at `path` in `value`, if there is one. */
+function valueAt(value: unknown, path: string[]): unknown {
+    let current: unknown = value;
+    for (const key of path) {
+        current = current && typeof current === "object" ? (current as Record<string, unknown>)[key] : undefined;
+    }
+    return current;
+}
+
+/**
+ * Finds the default for each `resourceBindings` key a component reads: it sets the key to a marker, sees where the marker lands in what the component works out, and reads the default from that place when the key is not set.
+ *
+ * Keys come from getResourceBindingKeys, so keys named after the data are not covered (see resourceBindingGroupsFromData).
+ *
+ * @param {Function} ComponentClass - The component class.
+ * @param {string} tagName - Its tag name.
+ * @returns {ResourceBindingDefaults} The default for each key, in the order getResourceBindingKeys lists them.
+ */
+export function getResourceBindingDefaults(ComponentClass: ComponentClass, tagName: string): ResourceBindingDefaults {
+    const keyPaths: { key: string; keyInGroup?: string }[] = Object.entries(getResourceBindingKeys(ComponentClass, tagName)).flatMap(
+        ([key, keysInGroup]) => (keysInGroup ? keysInGroup.map((keyInGroup) => ({ key, keyInGroup })) : [{ key }])
+    );
+    const defaults = buildResourceBindings(ComponentClass, tagName, {});
+    return Object.fromEntries(
+        keyPaths.map(({ key, keyInGroup }) => {
+            const path = keyInGroup ? `${key}.${keyInGroup}` : key;
+            const marker = `marker:${path}`;
+            const resourceBindings = keyInGroup ? { [key]: { [keyInGroup]: marker } } : { [key]: marker };
+            const landedAt = pathsTo(buildResourceBindings(ComponentClass, tagName, resourceBindings), marker);
+            const defaultValue = landedAt.map((landed) => valueAt(defaults, landed)).find((value) => typeof value === "string");
+            return [path, typeof defaultValue === "string" ? defaultValue : null];
+        })
+    );
+}
+
+/**
+ * The default for each `resourceBindings` key every component reads, by tag name, in the order `componentMap` lists them.
+ *
+ * Written to `dist/resourceBindingDefaults.json` at build, so a package that only installs the bundle, such as the docs gallery, can check its examples against them.
+ *
+ * @returns {Record<string, ResourceBindingDefaults>} The defaults for each component, an empty object for one that reads no resourceBindings.
+ */
+export function getResourceBindingDefaultsByTagName(): Record<string, ResourceBindingDefaults> {
+    return Object.fromEntries(
+        Object.entries(componentMap)
+            .filter(([tagName]) => tagName !== "custom-component")
+            .map(([tagName, ComponentClass]) => [tagName, getResourceBindingDefaults(ComponentClass as ComponentClass, tagName)])
     );
 }

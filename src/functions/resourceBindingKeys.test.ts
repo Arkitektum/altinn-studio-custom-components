@@ -1,5 +1,14 @@
-import { getResourceBindingKeys, getResourceBindingKeysByTagName, resourceBindingGroupsFromData } from "./resourceBindingKeys.ts";
+import {
+    getResourceBindingDefaults,
+    getResourceBindingDefaultsByTagName,
+    getResourceBindingKeys,
+    getResourceBindingKeysByTagName,
+    resourceBindingGroupsFromData
+} from "./resourceBindingKeys.ts";
+import CustomFieldAdresse from "../classes/system-classes/component-classes/CustomFieldAdresse.ts";
+import CustomFieldData from "../classes/system-classes/component-classes/CustomFieldData.ts";
 import CustomFieldListData from "../classes/system-classes/component-classes/CustomFieldListData.ts";
+import CustomGroupSamsvarAnsvarsomraade from "../classes/system-classes/component-classes/CustomGroupSamsvarAnsvarsomraade.ts";
 import CustomTablePart from "../classes/system-classes/component-classes/CustomTablePart.ts";
 import { componentMap } from "./componentHelpers.ts";
 
@@ -59,5 +68,57 @@ describe("resourceBindingGroupsFromData", () => {
     it("declares the groups of every component whose keys come from the data, and of no other", () => {
         expect(Object.keys(resourceBindingGroupsFromData)).toEqual(["custom-grouplist-utfall-svar-type"]);
         expect(Object.keys(resourceBindingGroupsFromData).every((tagName) => tagName in componentMap)).toBe(true);
+    });
+});
+
+describe("getResourceBindingDefaults", () => {
+    it("gives the default for each key, keyed as a layout writes it, even where the component files it under another name", () => {
+        // The title is read as resourceBindings.title but kept in the part group, so its default has to be found where it lands.
+        expect(getResourceBindingDefaults(CustomTablePart, "custom-table-part")).toEqual({
+            emptyFieldText: "resource.emptyFieldText.default",
+            "epost.emptyFieldText": "resource.emptyFieldText.default",
+            "epost.title": "resource.epostadresse.title",
+            "navn.emptyFieldText": "resource.emptyFieldText.default",
+            "navn.title": "resource.navn.title",
+            "telefonnummer.emptyFieldText": "resource.emptyFieldText.default",
+            "telefonnummer.title": "resource.telefonnummer.title",
+            title: "resource.tiltakshaver.title"
+        });
+    });
+
+    it("finds defaults that only getResourceBindings gives, not the constructed component", () => {
+        expect(getResourceBindingDefaults(CustomFieldAdresse, "custom-field-adresse")).toEqual({
+            emptyFieldText: "resource.emptyFieldText.address",
+            title: "resource.adresse.title"
+        });
+    });
+
+    it("gives null for a key the component reads but adds only when it is set", () => {
+        const defaults = getResourceBindingDefaults(CustomGroupSamsvarAnsvarsomraade, "custom-group-samsvar-ansvarsomraade");
+        expect(defaults["erAnsvarsomraadetAvsluttet.defaultText"]).toBeNull();
+        expect(defaults["erAnsvarsomraadetAvsluttet.trueText"]).toBe("resource.trueText.default");
+    });
+
+    it("gives null for each key of a component that has no defaults", () => {
+        expect(getResourceBindingDefaults(CustomFieldData, "custom-field-data")).toEqual({ emptyFieldText: null, title: null });
+    });
+
+    it("leaves the console as it found it", () => {
+        const { warn, error } = console;
+        getResourceBindingDefaults(CustomTablePart, "custom-table-part");
+        expect(console.warn).toBe(warn);
+        expect(console.error).toBe(error);
+    });
+
+    it("covers every key getResourceBindingKeys finds, for every component but the fallback", () => {
+        const defaultsByTagName = getResourceBindingDefaultsByTagName();
+        const keysByTagName = getResourceBindingKeysByTagName();
+        expect(Object.keys(defaultsByTagName)).toEqual(Object.keys(keysByTagName));
+        for (const [tagName, keys] of Object.entries(keysByTagName)) {
+            const paths = Object.entries(keys).flatMap(([key, keysInGroup]) =>
+                keysInGroup ? keysInGroup.map((keyInGroup) => `${key}.${keyInGroup}`) : [key]
+            );
+            expect(Object.keys(defaultsByTagName[tagName] ?? {})).toEqual(paths);
+        }
     });
 });

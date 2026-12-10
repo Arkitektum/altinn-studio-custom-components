@@ -182,11 +182,12 @@ Browser-side logging goes through `@arkitektum/client-logger`, wrapped in `src/f
 The `build` script runs five steps:
 
 ```text
-yarn symlinks                          # create-symlinks.js   → link generated resources into public/data
-NODE_ENV=production webpack            # bundle to dist/  (uses webpack.config.js)
-yarn copy-dist-resources               # copy src/data/resource.*.json + resources.json into dist/
-yarn generate-data-model-binding-keys  # write dist/dataModelBindingKeys.json
-yarn generate-layout-schema            # write dist/layout.schema.json
+yarn symlinks                            # create-symlinks.js   → link generated resources into public/data
+NODE_ENV=production webpack              # bundle to dist/  (uses webpack.config.js)
+yarn copy-dist-resources                 # copy src/data/resource.*.json + resources.json into dist/
+yarn generate-data-model-binding-keys    # write dist/dataModelBindingKeys.json
+yarn generate-resource-binding-defaults  # write dist/resourceBindingDefaults.json
+yarn generate-layout-schema              # write dist/layout.schema.json
 ```
 
 Only `dist/` and `README.md` are published (`package.json#files`). `dist/main.js` is the package entry (`main` / `module`).
