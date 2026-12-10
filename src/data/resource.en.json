@@ -834,6 +834,10 @@
             "value": "Neighbour notification"
         },
         {
+            "id": "resource.naermereBeskrivelseAvEndringen.title",
+            "value": "Further description of the change"
+        },
+        {
             "id": "resource.navn.title",
             "value": "Name"
         },

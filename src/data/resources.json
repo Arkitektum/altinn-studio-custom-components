@@ -1670,6 +1670,14 @@
         }
     },
     {
+        "id": "resource.naermereBeskrivelseAvEndringen.title",
+        "values": {
+            "nb": "Nærmere beskrivelse av endringen",
+            "nn": "Nærare skildring av endringa",
+            "en": "Further description of the change"
+        }
+    },
+    {
         "id": "resource.navn.title",
         "values": {
             "nb": "Navn",

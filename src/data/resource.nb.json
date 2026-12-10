@@ -834,6 +834,10 @@
             "value": "Nabovarsling"
         },
         {
+            "id": "resource.naermereBeskrivelseAvEndringen.title",
+            "value": "Nærmere beskrivelse av endringen"
+        },
+        {
             "id": "resource.navn.title",
             "value": "Navn"
         },
