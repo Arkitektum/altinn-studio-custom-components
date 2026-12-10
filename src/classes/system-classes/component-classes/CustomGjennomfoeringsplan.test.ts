@@ -103,3 +103,13 @@ describe("CustomGjennomfoeringsplan", () => {
         expect(bindings.ansvarsfordeling.title).toBe("resource.ansvarsfordeling.title");
     });
 });
+
+describe("CustomGjennomfoeringsplan emptyFieldTextAvsluttet override", () => {
+    it("reads it from the planlagteSamsvarKontrollErklaeringer group that carries it", () => {
+        const resourceBindings = new CustomGjennomfoeringsplan({}).getResourceBindings({
+            resourceBindings: { planlagteSamsvarKontrollErklaeringer: { emptyFieldTextAvsluttet: "custom.avsluttet" } }
+        });
+
+        expect(resourceBindings.planlagteSamsvarKontrollErklaeringer?.emptyFieldTextAvsluttet).toBe("custom.avsluttet");
+    });
+});

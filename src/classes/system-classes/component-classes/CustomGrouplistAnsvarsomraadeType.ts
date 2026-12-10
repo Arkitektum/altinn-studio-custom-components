@@ -113,7 +113,8 @@ export default class CustomGrouplistAnsvarsomraadeType extends CustomComponent {
                 emptyFieldText:
                     props?.resourceBindings?.planlagteSamsvarKontrollErklaeringer?.emptyFieldText ||
                     "resource.planlagteSamsvarKontrollErklaeringer.emptyFieldText.default",
-                emptyFieldTextAvsluttet: props?.resourceBindings?.ansvarsomraadeStatus?.emptyFieldTextAvsluttet || "resource.emptyFieldText.default"
+                emptyFieldTextAvsluttet:
+                    props?.resourceBindings?.planlagteSamsvarKontrollErklaeringer?.emptyFieldTextAvsluttet || "resource.emptyFieldText.default"
             },
             ansvarsomraadeStatus: {
                 title: props?.resourceBindings?.ansvarsomraadeStatus?.title || "resource.ansvarsomraadeStatus.title",

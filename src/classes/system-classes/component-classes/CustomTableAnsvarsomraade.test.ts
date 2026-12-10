@@ -231,3 +231,13 @@ describe("CustomTableAnsvarsomraade", () => {
         });
     });
 });
+
+describe("CustomTableAnsvarsomraade emptyFieldTextAvsluttet override", () => {
+    it("reads it from the planlagteSamsvarKontrollErklaeringer group that carries it", () => {
+        const resourceBindings = new CustomTableAnsvarsomraade({}).getResourceBindings({
+            resourceBindings: { planlagteSamsvarKontrollErklaeringer: { emptyFieldTextAvsluttet: "custom.avsluttet" } }
+        });
+
+        expect(resourceBindings.planlagteSamsvarKontrollErklaeringer?.emptyFieldTextAvsluttet).toBe("custom.avsluttet");
+    });
+});

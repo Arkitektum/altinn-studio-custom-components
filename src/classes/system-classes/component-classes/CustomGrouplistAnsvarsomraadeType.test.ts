@@ -212,3 +212,13 @@ describe("CustomGrouplistAnsvarsomraadeType", () => {
         });
     });
 });
+
+describe("CustomGrouplistAnsvarsomraadeType emptyFieldTextAvsluttet override", () => {
+    it("reads it from the planlagteSamsvarKontrollErklaeringer group that carries it", () => {
+        const resourceBindings = new CustomGrouplistAnsvarsomraadeType({}).getResourceBindings({
+            resourceBindings: { planlagteSamsvarKontrollErklaeringer: { emptyFieldTextAvsluttet: "custom.avsluttet" } }
+        });
+
+        expect(resourceBindings.planlagteSamsvarKontrollErklaeringer?.emptyFieldTextAvsluttet).toBe("custom.avsluttet");
+    });
+});
