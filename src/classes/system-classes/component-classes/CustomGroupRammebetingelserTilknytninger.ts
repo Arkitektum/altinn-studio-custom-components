@@ -91,52 +91,49 @@ export default class CustomGroupRammebetingelserTilknytninger extends CustomComp
             },
             adkomstErNyEllerEndretAdkomst: {
                 title:
-                    props?.resourceBindings?.adkomst?.erNyEllerEndretAdkomst?.title ||
-                    "resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title",
-                trueText: props?.resourceBindings?.adkomst?.erNyEllerEndretAdkomst?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.adkomst?.erNyEllerEndretAdkomst?.falseText || "resource.falseText.default"
+                    props?.resourceBindings?.adkomstErNyEllerEndretAdkomst?.title || "resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title",
+                trueText: props?.resourceBindings?.adkomstErNyEllerEndretAdkomst?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.adkomstErNyEllerEndretAdkomst?.falseText || "resource.falseText.default"
             },
             adkomstVegtype: {
-                title: props?.resourceBindings?.adkomst?.vegtype?.title || "resource.rammebetingelser.adkomst.vegtype.title"
+                title: props?.resourceBindings?.adkomstVegtype?.title || "resource.rammebetingelser.adkomst.vegtype.title"
             },
             adkomstErTillatelseGitt: {
-                title: props?.resourceBindings?.adkomst?.erTillatelseGitt?.title || "resource.rammebetingelser.adkomst.erTillatelseGitt.title",
-                trueText: props?.resourceBindings?.adkomst?.erTillatelseGitt?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.adkomst?.erTillatelseGitt?.falseText || "resource.falseText.default",
-                defaultText: props?.resourceBindings?.adkomst?.erTillatelseGitt?.defaultText || "resource.emptyFieldText.default"
+                title: props?.resourceBindings?.adkomstErTillatelseGitt?.title || "resource.rammebetingelser.adkomst.erTillatelseGitt.title",
+                trueText: props?.resourceBindings?.adkomstErTillatelseGitt?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.adkomstErTillatelseGitt?.falseText || "resource.falseText.default",
+                defaultText: props?.resourceBindings?.adkomstErTillatelseGitt?.defaultText || "resource.emptyFieldText.default"
             },
             avloep: {
                 title: props?.resourceBindings?.avloep?.title || "resource.avloep.title",
                 emptyFieldText: props?.resourceBindings?.avloep?.emptyFieldText || "resource.emptyFieldText.default"
             },
             avloepHarTinglystErklaering: {
-                title:
-                    props?.resourceBindings?.avloep?.harTinglystErklaering?.title || "resource.rammebetingelser.avloep.harTinglystErklaering.title",
-                trueText: props?.resourceBindings?.avloep?.harTinglystErklaering?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.avloep?.harTinglystErklaering?.falseText || "resource.falseText.default"
+                title: props?.resourceBindings?.avloepHarTinglystErklaering?.title || "resource.rammebetingelser.avloep.harTinglystErklaering.title",
+                trueText: props?.resourceBindings?.avloepHarTinglystErklaering?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.avloepHarTinglystErklaering?.falseText || "resource.falseText.default"
             },
             avloepKrysserAvloepAnnensGrunn: {
                 title:
-                    props?.resourceBindings?.avloep?.krysserAvloepAnnensGrunn?.title ||
+                    props?.resourceBindings?.avloepKrysserAvloepAnnensGrunn?.title ||
                     "resource.rammebetingelser.avloep.krysserAvloepAnnensGrunn.title",
-                trueText: props?.resourceBindings?.avloep?.krysserAvloepAnnensGrunn?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.avloep?.krysserAvloepAnnensGrunn?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.avloepKrysserAvloepAnnensGrunn?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.avloepKrysserAvloepAnnensGrunn?.falseText || "resource.falseText.default"
             },
             avloepTilknytningstype: {
-                title: props?.resourceBindings?.avloep?.tilknytningstype?.title || "resource.tilknytning.title"
+                title: props?.resourceBindings?.avloepTilknytningstype?.title || "resource.tilknytning.title"
             },
             avloepSkalInstallereVannklosett: {
                 title:
-                    props?.resourceBindings?.avloep?.skalInstallereVannklosett?.title ||
+                    props?.resourceBindings?.avloepSkalInstallereVannklosett?.title ||
                     "resource.rammebetingelser.avloep.skalInstallereVannklosett.title",
-                trueText: props?.resourceBindings?.avloep?.skalInstallereVannklosett?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.avloep?.skalInstallereVannklosett?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.avloepSkalInstallereVannklosett?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.avloepSkalInstallereVannklosett?.falseText || "resource.falseText.default"
             },
             avloepHarUtslippstillatelse: {
-                title:
-                    props?.resourceBindings?.avloep?.harUtslippstillatelse?.title || "resource.rammebetingelser.avloep.harUtslippstillatelse.title",
-                trueText: props?.resourceBindings?.avloep?.harUtslippstillatelse?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.avloep?.harUtslippstillatelse?.falseText || "resource.falseText.default"
+                title: props?.resourceBindings?.avloepHarUtslippstillatelse?.title || "resource.rammebetingelser.avloep.harUtslippstillatelse.title",
+                trueText: props?.resourceBindings?.avloepHarUtslippstillatelse?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.avloepHarUtslippstillatelse?.falseText || "resource.falseText.default"
             },
             overvann: {
                 title: props?.resourceBindings?.overvann?.title || "resource.overvann.title",
@@ -144,41 +141,41 @@ export default class CustomGroupRammebetingelserTilknytninger extends CustomComp
             },
             overvannLedesOvervannTilTerreng: {
                 title:
-                    props?.resourceBindings?.overvann?.ledesOvervannTilTerreng?.title ||
+                    props?.resourceBindings?.overvannLedesOvervannTilTerreng?.title ||
                     "resource.rammebetingelser.overvann.ledesOvervannTilTerreng.title",
-                trueText: props?.resourceBindings?.overvann?.ledesOvervannTilTerreng?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.overvann?.ledesOvervannTilTerreng?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.overvannLedesOvervannTilTerreng?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.overvannLedesOvervannTilTerreng?.falseText || "resource.falseText.default"
             },
             overvannLedesOvervannTilAvloepssystem: {
                 title:
-                    props?.resourceBindings?.overvann?.ledesOvervannTilAvloepssystem?.title ||
+                    props?.resourceBindings?.overvannLedesOvervannTilAvloepssystem?.title ||
                     "resource.rammebetingelser.overvann.ledesOvervannTilAvloepssystem.title",
-                trueText: props?.resourceBindings?.overvann?.ledesOvervannTilAvloepssystem?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.overvann?.ledesOvervannTilAvloepssystem?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.overvannLedesOvervannTilAvloepssystem?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.overvannLedesOvervannTilAvloepssystem?.falseText || "resource.falseText.default"
             },
             vannforsyning: {
                 title: props?.resourceBindings?.vannforsyning?.title || "resource.vannforsyning.title",
                 emptyFieldText: props?.resourceBindings?.vannforsyning?.emptyFieldText || "resource.emptyFieldText.default"
             },
             vannforsyningBeskrivelse: {
-                title: props?.resourceBindings?.vannforsyning?.beskrivelse?.title || "resource.beskrivelse.title"
+                title: props?.resourceBindings?.vannforsyningBeskrivelse?.title || "resource.beskrivelse.title"
             },
             vannforsyningHarTinglystErklaering: {
                 title:
-                    props?.resourceBindings?.vannforsyning?.harTinglystErklaering?.title ||
+                    props?.resourceBindings?.vannforsyningHarTinglystErklaering?.title ||
                     "resource.rammebetingelser.vannforsyning.harTinglystErklaering.title",
-                trueText: props?.resourceBindings?.vannforsyning?.harTinglystErklaering?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.vannforsyning?.harTinglystErklaering?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.vannforsyningHarTinglystErklaering?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.vannforsyningHarTinglystErklaering?.falseText || "resource.falseText.default"
             },
             vannforsyningKrysserVannforsyningAnnensGrunn: {
                 title:
-                    props?.resourceBindings?.vannforsyning?.krysserVannforsyningAnnensGrunn?.title ||
+                    props?.resourceBindings?.vannforsyningKrysserVannforsyningAnnensGrunn?.title ||
                     "resource.rammebetingelser.vannforsyning.krysserVannforsyningAnnensGrunn.title",
-                trueText: props?.resourceBindings?.vannforsyning?.krysserVannforsyningAnnensGrunn?.trueText || "resource.trueText.default",
-                falseText: props?.resourceBindings?.vannforsyning?.krysserVannforsyningAnnensGrunn?.falseText || "resource.falseText.default"
+                trueText: props?.resourceBindings?.vannforsyningKrysserVannforsyningAnnensGrunn?.trueText || "resource.trueText.default",
+                falseText: props?.resourceBindings?.vannforsyningKrysserVannforsyningAnnensGrunn?.falseText || "resource.falseText.default"
             },
             vannforsyningTilknytningstype: {
-                title: props?.resourceBindings?.vannforsyning?.tilknytningstype?.title || "resource.tilknytning.title"
+                title: props?.resourceBindings?.vannforsyningTilknytningstype?.title || "resource.tilknytning.title"
             }
         };
         if (props?.hideTitle !== true && props?.hideTitle !== "true") {

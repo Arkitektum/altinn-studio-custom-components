@@ -123,6 +123,30 @@ describe("CustomGroupRammebetingelserTilknytninger", () => {
         expect(instance.resourceBindings.rammebetingelserTilknytninger).toBeDefined();
     });
 
+    it("reads each override under the flat name it builds, such as adkomstErNyEllerEndretAdkomst", () => {
+        const groups = Object.entries(new CustomGroupRammebetingelserTilknytninger({}).resourceBindings).filter(
+            ([name]) => name !== "rammebetingelserTilknytninger"
+        );
+        const overrides = Object.fromEntries(
+            groups.map(([name, group]) => [name, Object.fromEntries(Object.keys(group || {}).map((key) => [key, `custom.${name}.${key}`]))])
+        );
+
+        const instance = new CustomGroupRammebetingelserTilknytninger({ resourceBindings: overrides });
+
+        expect(groups.map(([name]) => name)).toContain("adkomstErNyEllerEndretAdkomst");
+        for (const [name] of groups) {
+            expect(instance.resourceBindings[name]).toEqual(overrides[name]);
+        }
+    });
+
+    it("ignores the nested shape, such as adkomst.erNyEllerEndretAdkomst", () => {
+        const instance = new CustomGroupRammebetingelserTilknytninger({
+            resourceBindings: { adkomst: { erNyEllerEndretAdkomst: { title: "custom.nested.title" } } }
+        });
+
+        expect(instance.resourceBindings.adkomstErNyEllerEndretAdkomst?.title).toBe("resource.rammebetingelser.adkomst.erNyEllerEndretAdkomst.title");
+    });
+
     it("should handle undefined props gracefully", () => {
         getComponentDataValue.mockReturnValue(undefined);
         (hasValue as unknown as jest.Mock).mockReturnValue(false);
