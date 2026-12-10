@@ -349,3 +349,29 @@ body.org-dat {
         }
     }
 }
+
+body.org-hb {
+    & #pdfView,
+    & #admin-main {
+        & > div[data-testid="pdf-logo"],
+        & > .page {
+            & img {
+                position: absolute;
+                width: 100px;
+                height: auto;
+            }
+        }
+        & > div[data-testid="pdf-logo"] {
+            & img {
+                top: 0;
+                left: 0;
+            }
+        }
+        & > .page {
+            & img {
+                top: 1cm;
+                left: 1.25cm;
+            }
+        }
+    }
+}
