@@ -686,6 +686,10 @@
             "value": "Contact person"
         },
         {
+            "id": "resource.kontaktpersonForAnsvarligSoeker.title",
+            "value": "Contact person for the responsible applicant"
+        },
+        {
             "id": "resource.kontaktpersonForNabovarselet.header",
             "value": "Do you have questions about the neighbour notification?"
         },

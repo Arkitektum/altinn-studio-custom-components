@@ -1370,6 +1370,14 @@
         }
     },
     {
+        "id": "resource.kontaktpersonForAnsvarligSoeker.title",
+        "values": {
+            "nb": "Kontaktperson for ansvarlig søker",
+            "nn": "Kontaktperson for ansvarleg søkar",
+            "en": "Contact person for the responsible applicant"
+        }
+    },
+    {
         "id": "resource.kontaktpersonForNabovarselet.header",
         "values": {
             "nb": "Har du spørsmål til nabovarselet?",
