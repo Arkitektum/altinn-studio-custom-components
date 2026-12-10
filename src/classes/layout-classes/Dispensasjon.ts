@@ -37,6 +37,7 @@ export interface DispensasjonTiltakstyper {
 /** What the form data holds for a Dispensasjon, before it is read into the class. */
 export interface DispensasjonProps {
     annetTema?: string | null;
+    ansvarligSoeker?: PartProps | null;
     begrunnelse?: BegrunnelseProps | null;
     beregningsregelGradAvUtnytting?: KodeProps | null;
     bestemmelsesoverskrift?: string | null;
@@ -68,6 +69,7 @@ export interface DispensasjonProps {
  */
 export default class Dispensasjon {
     declare annetTema?: string | null;
+    declare ansvarligSoeker: Part | undefined | null;
     declare begrunnelse: Begrunnelse | undefined | null;
     declare beregningsregelGradAvUtnytting: Kode | undefined | null;
     declare bestemmelsesoverskrift?: string | null;
@@ -118,6 +120,7 @@ export default class Dispensasjon {
     constructor(props?: DispensasjonProps) {
         const tiltakstyper = props ? this.getTiltakstyperFromProps(props) : null;
         this.annetTema = props?.annetTema;
+        this.ansvarligSoeker = props?.ansvarligSoeker && new Part(props.ansvarligSoeker);
         this.begrunnelse = props?.begrunnelse && new Begrunnelse(props.begrunnelse);
         this.beregningsregelGradAvUtnytting = props?.beregningsregelGradAvUtnytting && new Kode(props.beregningsregelGradAvUtnytting);
         this.bestemmelsesoverskrift = props?.bestemmelsesoverskrift;

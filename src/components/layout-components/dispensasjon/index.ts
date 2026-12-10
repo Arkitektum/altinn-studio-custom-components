@@ -34,15 +34,15 @@ import {
     renderOensketVarighet,
     renderParagrafnummer,
     renderPlannavn,
+    renderSoeker,
+    renderSoekerAdresse,
+    renderSoekerKontaktperson,
+    renderSoekerKontaktpersonAdresse,
     renderSoeknadGjelderHeader,
     renderStedfestingHeader,
     renderStedfestingPosisjonKoordinater,
     renderStedfestingPosisjonKoordinatsystem,
     renderStedfestingVertikalnivaa,
-    renderTiltakshaver,
-    renderTiltakshaverAdresse,
-    renderTiltakshaverKontaktperson,
-    renderTiltakshaverKontaktpersonAdresse,
     renderTiltakstyperHeader,
     renderTiltakstyperKode,
     renderVarighetHeader
@@ -64,10 +64,10 @@ export default customElements.define(
                     const eiendomByggestedElement = renderEiendomByggestedElement(component);
                     const tiltakstyperHeaderElement = renderTiltakstyperHeader(component);
                     const tiltakstyperKodeElement = renderTiltakstyperKode(component);
-                    const tiltakshaverElement = renderTiltakshaver(component);
-                    const tiltakshaverAdresseElement = renderTiltakshaverAdresse(component);
-                    const tiltakshaverKontaktpersonElement = renderTiltakshaverKontaktperson(component);
-                    const tiltakshaverKontaktpersonAdresseElement = renderTiltakshaverKontaktpersonAdresse(component);
+                    const soekerElement = renderSoeker(component);
+                    const soekerAdresseElement = renderSoekerAdresse(component);
+                    const soekerKontaktpersonElement = renderSoekerKontaktperson(component);
+                    const soekerKontaktpersonAdresseElement = renderSoekerKontaktpersonAdresse(component);
                     const dispensasjonHeader2Element = renderDispensasjonHeader(component, "h2");
                     const dispensasjonsbeskrivelseElement = renderDispensasjonsbeskrivelse(component);
                     const beregningsregelGradAvUtnyttingElement = renderBeregningsregelGradAvUtnytting(component);
@@ -113,12 +113,12 @@ export default customElements.define(
                         tiltakstyperKodeElement
                     ]);
 
-                    // Tiltakshaver
+                    // Ansvarlig soeker, or tiltakshaver when there is none
                     appendChildren(layoutContainerElement, [
-                        tiltakshaverElement,
-                        tiltakshaverAdresseElement,
-                        tiltakshaverKontaktpersonElement,
-                        tiltakshaverKontaktpersonAdresseElement
+                        soekerElement,
+                        soekerAdresseElement,
+                        soekerKontaktpersonElement,
+                        soekerKontaktpersonAdresseElement
                     ]);
 
                     // Dispensasjonsbeskrivelse / Grad av utnytting

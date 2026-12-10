@@ -255,38 +255,52 @@ export function renderTiltakstyperKode(component?: InstantiatedComponent | null)
     return addContainerElement(createCustomElement("custom-list-data", htmlAttributes));
 }
 
+/** The party a dispensation names as its applicant, and the prefix of the resource bindings for it. */
+type Soeker = "ansvarligSoeker" | "tiltakshaver";
+
 /**
- * Renders a custom table part for the "tiltakshaver" data.
+ * Which party the applicant section shows: the ansvarlig søker when the dispensation names one, otherwise the tiltakshaver.
  *
  * @param {Object} component - The component object containing resource values.
- * @param {Object} component?.resourceValues - The resource values associated with the component.
- * @param {Object} component?.resourceValues.data - The data object containing "tiltakshaver".
- * @returns {HTMLElement} The custom table part element for "tiltakshaver".
+ * @returns {string} "ansvarligSoeker" or "tiltakshaver".
  */
-export function renderTiltakshaver(component?: InstantiatedComponent | null) {
+function getSoeker(component?: InstantiatedComponent | null): Soeker {
     // Drawn only on the non-empty branch, where the data is the model rather than the empty-field text.
     const data = component?.resourceValues?.data as Dispensasjon | undefined;
+    return hasValue(data?.ansvarligSoeker) ? "ansvarligSoeker" : "tiltakshaver";
+}
+
+/**
+ * Renders a custom table part for the applicant: the ansvarlig søker when there is one, otherwise the tiltakshaver.
+ *
+ * @param {Object} component - The component object containing resource values and bindings.
+ * @returns {HTMLElement} The custom table part element for the applicant.
+ */
+export function renderSoeker(component?: InstantiatedComponent | null) {
+    const soeker = getSoeker(component);
+    const data = component?.resourceValues?.data as Dispensasjon | undefined;
+    const bindings = component?.resourceBindings;
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
         hideIfEmpty: true,
         size: "h2",
         resourceBindings: {
-            title: component?.resourceBindings?.tiltakshaver?.title,
+            title: bindings?.[soeker]?.title,
             navn: {
-                title: component?.resourceBindings?.tiltakshaverNavn?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverNavn?.emptyFieldText
+                title: bindings?.[`${soeker}Navn`]?.title,
+                emptyFieldText: bindings?.[`${soeker}Navn`]?.emptyFieldText
             },
             telefonnummer: {
-                title: component?.resourceBindings?.tiltakshaverTelefonnummer?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverTelefonnummer?.emptyFieldText
+                title: bindings?.[`${soeker}Telefonnummer`]?.title,
+                emptyFieldText: bindings?.[`${soeker}Telefonnummer`]?.emptyFieldText
             },
             epost: {
-                title: component?.resourceBindings?.tiltakshaverEpost?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverEpost?.emptyFieldText
+                title: bindings?.[`${soeker}Epost`]?.title,
+                emptyFieldText: bindings?.[`${soeker}Epost`]?.emptyFieldText
             }
         },
         resourceValues: {
-            data: data?.tiltakshaver
+            data: data?.[soeker]
         }
     });
 
@@ -294,27 +308,22 @@ export function renderTiltakshaver(component?: InstantiatedComponent | null) {
 }
 
 /**
- * Renders the "Tiltakshaver Adresse" custom field component.
+ * Renders the applicant's address as a custom field, for the same party as renderSoeker.
  *
- * @param {Object} component - The component configuration object.
- * @param {Object} [component?.resourceValues] - The resource values for the component.
- * @param {Object} [component?.resourceValues.data] - The data object containing tiltakshaver information.
- * @param {Object} [component?.resourceBindings] - The resource bindings for the component.
- * @param {Object} [component?.resourceBindings.tiltakshaverAdresse] - The resource binding for the tiltakshaver address.
- * @param {string} [component?.resourceBindings.tiltakshaverAdresse.title] - The title for the tiltakshaver address field.
+ * @param {Object} component - The component object containing resource values and bindings.
  * @returns {HTMLElement} The rendered custom address field wrapped in a container element.
  */
-export function renderTiltakshaverAdresse(component?: InstantiatedComponent | null) {
-    // Drawn only on the non-empty branch, where the data is the model rather than the empty-field text.
+export function renderSoekerAdresse(component?: InstantiatedComponent | null) {
+    const soeker = getSoeker(component);
     const data = component?.resourceValues?.data as Dispensasjon | undefined;
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
         hideIfEmpty: true,
         resourceBindings: {
-            title: component?.resourceBindings?.tiltakshaverAdresse?.title
+            title: component?.resourceBindings?.[`${soeker}Adresse`]?.title
         },
         resourceValues: {
-            data: data?.tiltakshaver?.adresse
+            data: data?.[soeker]?.adresse
         }
     });
 
@@ -322,37 +331,36 @@ export function renderTiltakshaverAdresse(component?: InstantiatedComponent | nu
 }
 
 /**
- * Renders a custom table part for the "tiltakshaver.kontaktperson" data.
+ * Renders a custom table part for the applicant's contact person, for the same party as renderSoeker.
  *
- * @param {Object} component - The component object containing resource values.
- * @param {Object} component?.resourceValues - The resource values associated with the component.
- * @param {Object} component?.resourceValues.data - The data object containing "tiltakshaver.kontaktperson".
- * @returns {HTMLElement} The custom table part element for "tiltakshaver.kontaktperson".
+ * @param {Object} component - The component object containing resource values and bindings.
+ * @returns {HTMLElement} The custom table part element for the contact person.
  */
-export function renderTiltakshaverKontaktperson(component?: InstantiatedComponent | null) {
-    // Drawn only on the non-empty branch, where the data is the model rather than the empty-field text.
+export function renderSoekerKontaktperson(component?: InstantiatedComponent | null) {
+    const soeker = getSoeker(component);
     const data = component?.resourceValues?.data as Dispensasjon | undefined;
+    const bindings = component?.resourceBindings;
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
         hideIfEmpty: true,
         size: "h2",
         resourceBindings: {
-            title: component?.resourceBindings?.tiltakshaverKontaktperson?.title,
+            title: bindings?.[`${soeker}Kontaktperson`]?.title,
             navn: {
-                title: component?.resourceBindings?.tiltakshaverKontaktpersonNavn?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverKontaktpersonNavn?.emptyFieldText
+                title: bindings?.[`${soeker}KontaktpersonNavn`]?.title,
+                emptyFieldText: bindings?.[`${soeker}KontaktpersonNavn`]?.emptyFieldText
             },
             telefonnummer: {
-                title: component?.resourceBindings?.tiltakshaverKontaktpersonTelefonnummer?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverKontaktpersonTelefonnummer?.emptyFieldText
+                title: bindings?.[`${soeker}KontaktpersonTelefonnummer`]?.title,
+                emptyFieldText: bindings?.[`${soeker}KontaktpersonTelefonnummer`]?.emptyFieldText
             },
             epost: {
-                title: component?.resourceBindings?.tiltakshaverKontaktpersonEpost?.title,
-                emptyFieldText: component?.resourceBindings?.tiltakshaverKontaktpersonEpost?.emptyFieldText
+                title: bindings?.[`${soeker}KontaktpersonEpost`]?.title,
+                emptyFieldText: bindings?.[`${soeker}KontaktpersonEpost`]?.emptyFieldText
             }
         },
         resourceValues: {
-            data: data?.tiltakshaver?.kontaktperson
+            data: data?.[soeker]?.kontaktperson
         }
     });
 
@@ -360,27 +368,22 @@ export function renderTiltakshaverKontaktperson(component?: InstantiatedComponen
 }
 
 /**
- * Renders a custom field for the "tiltakshaver.kontaktperson.adresse" data.
+ * Renders the address of the applicant's contact person as a custom field, for the same party as renderSoeker.
  *
  * @param {Object} component - The component object containing resource values and bindings.
- * @param {Object} component?.resourceValues - The resource values associated with the component.
- * @param {Object} component?.resourceValues.data - The data object containing "tiltakshaver.kontaktperson.adresse".
- * @param {Object} component?.resourceBindings - The resource bindings for the component.
- * @param {Object} component?.resourceBindings.tiltakshaverKontaktpersonAdresse - The resource binding for the title.
- * @param {string} component?.resourceBindings.tiltakshaverKontaktpersonAdresse.title - The title for the custom field.
- * @returns {HTMLElement} The rendered custom field element for "tiltakshaver.kontaktperson.adresse".
+ * @returns {HTMLElement} The rendered custom address field wrapped in a container element.
  */
-export function renderTiltakshaverKontaktpersonAdresse(component?: InstantiatedComponent | null) {
-    // Drawn only on the non-empty branch, where the data is the model rather than the empty-field text.
+export function renderSoekerKontaktpersonAdresse(component?: InstantiatedComponent | null) {
+    const soeker = getSoeker(component);
     const data = component?.resourceValues?.data as Dispensasjon | undefined;
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
         hideIfEmpty: true,
         resourceBindings: {
-            title: component?.resourceBindings?.tiltakshaverKontaktpersonAdresse?.title
+            title: component?.resourceBindings?.[`${soeker}KontaktpersonAdresse`]?.title
         },
         resourceValues: {
-            data: data?.tiltakshaver?.kontaktperson?.adresse
+            data: data?.[soeker]?.kontaktperson?.adresse
         }
     });
 
