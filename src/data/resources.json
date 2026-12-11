@@ -1653,15 +1653,6 @@
         }
     },
     {
-        "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
-        "values": {
-            "nb": "Naboeiendom",
-            "nn": "Naboeigedom",
-            "en": "Neighbouring property"
-        },
-        "replacedWithId": "resource.naboeiendom.title"
-    },
-    {
         "id": "resource.naboGjenboer.title",
         "values": {
             "nb": "Nabovarsel med vedlegg er sendt til følgende naboer",
@@ -1798,22 +1789,6 @@
         }
     },
     {
-        "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
-        "values": {
-            "nb": "Oversendelse av reguleringsplanforslag (XML)",
-            "nn": "Oversending av reguleringsplanforslag (XML)",
-            "en": "Submission of zoning plan proposal (XML)"
-        }
-    },
-    {
-        "id": "resource.oversendelseErLastetOpp.title",
-        "values": {
-            "nb": "Oversendelse er lastet opp",
-            "nn": "Oversending er lasta opp",
-            "en": "Submission has been uploaded"
-        }
-    },
-    {
         "id": "resource.oversiktOverVedlegg.title",
         "values": {
             "nb": "Oversikt over vedlegg",
@@ -1878,42 +1853,6 @@
         }
     },
     {
-        "id": "resource.planer.andrePlaner.plan.navn.title",
-        "values": {
-            "nb": "Navn på plan",
-            "nn": "Namn på plan",
-            "en": "Plan name"
-        },
-        "replacedWithId": "resource.navnPaaPlan.title"
-    },
-    {
-        "id": "resource.planer.andrePlaner.plan.plantype.title",
-        "values": {
-            "nb": "Type plan",
-            "nn": "Type plan",
-            "en": "Plan type"
-        },
-        "replacedWithId": "resource.typePlan.title"
-    },
-    {
-        "id": "resource.planer.andrePlaner.title",
-        "values": {
-            "nb": "Andre planer",
-            "nn": "Andre planar",
-            "en": "Other plans"
-        },
-        "replacedWithId": "resource.andrePlaner.title"
-    },
-    {
-        "id": "resource.planer.andreRelevanteKrav.title",
-        "values": {
-            "nb": "Andre relevante krav",
-            "nn": "Andre relevante krav",
-            "en": "Other relevant requirements"
-        },
-        "replacedWithId": "resource.andreRelevanteKrav.title"
-    },
-    {
         "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
         "values": {
             "nb": "Beregningsregel angitt i gjeldende plan",
@@ -1922,30 +1861,12 @@
         }
     },
     {
-        "id": "resource.planer.gjeldendePlan.formaal.title",
-        "values": {
-            "nb": "Reguleringsformål",
-            "nn": "Reguleringsføremål",
-            "en": "Zoning purpose"
-        },
-        "replacedWithId": "resource.reguleringsformaal.title"
-    },
-    {
         "id": "resource.planer.gjeldendePlan.navn.title",
         "values": {
             "nb": "Navn på plan",
             "nn": "Namn på plan",
             "en": "Plan name"
         }
-    },
-    {
-        "id": "resource.planer.gjeldendePlan.plantype.title",
-        "values": {
-            "nb": "Type plan",
-            "nn": "Type plan",
-            "en": "Plan type"
-        },
-        "replacedWithId": "resource.typePlan.title"
     },
     {
         "id": "resource.planer.gjeldendePlan.title",
@@ -3009,14 +2930,6 @@
             "nb": "Besvares nå",
             "nn": "Blir svart på no",
             "en": "Answered now"
-        }
-    },
-    {
-        "id": "resource.utfallBesvarelse.utfallSvar.title",
-        "values": {
-            "nb": "Svar på mangler",
-            "nn": "Svar på manglar",
-            "en": "Response to deficiencies"
         }
     },
     {

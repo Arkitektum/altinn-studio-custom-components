@@ -826,10 +826,6 @@
             "value": "Naboeigedom"
         },
         {
-            "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
-            "value": "Naboeigedom"
-        },
-        {
             "id": "resource.naboGjenboer.title",
             "value": "Nabovarsel med vedlegg er sendt til følgjande naboar"
         },
@@ -898,14 +894,6 @@
             "value": "Organisasjonsnummer til tiltakshavar"
         },
         {
-            "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
-            "value": "Oversending av reguleringsplanforslag (XML)"
-        },
-        {
-            "id": "resource.oversendelseErLastetOpp.title",
-            "value": "Oversending er lasta opp"
-        },
-        {
             "id": "resource.oversiktOverVedlegg.title",
             "value": "Oversikt over vedlegg"
         },
@@ -938,36 +926,12 @@
             "value": "Planen gjeld"
         },
         {
-            "id": "resource.planer.andrePlaner.plan.navn.title",
-            "value": "Namn på plan"
-        },
-        {
-            "id": "resource.planer.andrePlaner.plan.plantype.title",
-            "value": "Type plan"
-        },
-        {
-            "id": "resource.planer.andrePlaner.title",
-            "value": "Andre planar"
-        },
-        {
-            "id": "resource.planer.andreRelevanteKrav.title",
-            "value": "Andre relevante krav"
-        },
-        {
             "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
             "value": "Berekningsregel som er sett i gjeldande plan"
         },
         {
-            "id": "resource.planer.gjeldendePlan.formaal.title",
-            "value": "Reguleringsføremål"
-        },
-        {
             "id": "resource.planer.gjeldendePlan.navn.title",
             "value": "Namn på plan"
-        },
-        {
-            "id": "resource.planer.gjeldendePlan.plantype.title",
-            "value": "Type plan"
         },
         {
             "id": "resource.planer.gjeldendePlan.title",
@@ -1500,10 +1464,6 @@
         {
             "id": "resource.utfallBesvarelse.utfallSvar.status",
             "value": "Blir svart på no"
-        },
-        {
-            "id": "resource.utfallBesvarelse.utfallSvar.title",
-            "value": "Svar på manglar"
         },
         {
             "id": "resource.utfoereInnen.title",

@@ -826,10 +826,6 @@
             "value": "Neighbouring property"
         },
         {
-            "id": "resource.naboGjenboer.eiendommer.eiendom.matrikkelinformasjon.title",
-            "value": "Neighbouring property"
-        },
-        {
             "id": "resource.naboGjenboer.title",
             "value": "Neighbour notification with attachments has been sent to the following neighbours"
         },
@@ -898,14 +894,6 @@
             "value": "Organisation number of the developer"
         },
         {
-            "id": "resource.oversendelseAvReguleringsplanforslagXml.title",
-            "value": "Submission of zoning plan proposal (XML)"
-        },
-        {
-            "id": "resource.oversendelseErLastetOpp.title",
-            "value": "Submission has been uploaded"
-        },
-        {
             "id": "resource.oversiktOverVedlegg.title",
             "value": "Overview of attachments"
         },
@@ -938,36 +926,12 @@
             "value": "The plan concerns"
         },
         {
-            "id": "resource.planer.andrePlaner.plan.navn.title",
-            "value": "Plan name"
-        },
-        {
-            "id": "resource.planer.andrePlaner.plan.plantype.title",
-            "value": "Plan type"
-        },
-        {
-            "id": "resource.planer.andrePlaner.title",
-            "value": "Other plans"
-        },
-        {
-            "id": "resource.planer.andreRelevanteKrav.title",
-            "value": "Other relevant requirements"
-        },
-        {
             "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
             "value": "Calculation rule specified in the applicable plan"
         },
         {
-            "id": "resource.planer.gjeldendePlan.formaal.title",
-            "value": "Zoning purpose"
-        },
-        {
             "id": "resource.planer.gjeldendePlan.navn.title",
             "value": "Plan name"
-        },
-        {
-            "id": "resource.planer.gjeldendePlan.plantype.title",
-            "value": "Plan type"
         },
         {
             "id": "resource.planer.gjeldendePlan.title",
@@ -1500,10 +1464,6 @@
         {
             "id": "resource.utfallBesvarelse.utfallSvar.status",
             "value": "Answered now"
-        },
-        {
-            "id": "resource.utfallBesvarelse.utfallSvar.title",
-            "value": "Response to deficiencies"
         },
         {
             "id": "resource.utfoereInnen.title",
