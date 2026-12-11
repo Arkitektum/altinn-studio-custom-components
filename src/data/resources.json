@@ -703,7 +703,7 @@
             "nn": "Eigedom/byggestad",
             "en": "Property/building site"
         },
-        "replacedWithId": "resource.naboeiendom.title"
+        "replacedWithId": "resource.eiendomByggested.title"
     },
     {
         "id": "resource.eiendomByggested.title",
@@ -1234,11 +1234,27 @@
         }
     },
     {
+        "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
+        "values": {
+            "nb": "Høring og offentlig ettersyn er sendt inn",
+            "nn": "Høyring og offentleg ettersyn er sendt inn",
+            "en": "The consultation and public review have been submitted"
+        }
+    },
+    {
         "id": "resource.hovedinnsendingsnummer.title",
         "values": {
             "nb": "Hovedinnsendingsnummer",
             "nn": "Hovudinnsendingsnummer",
             "en": "Main submission number"
+        }
+    },
+    {
+        "id": "resource.hvaGaarPlanforslagetUtPaa.title",
+        "values": {
+            "nb": "Hva går planforslaget ut på?",
+            "nn": "Kva går planforslaget ut på?",
+            "en": "What is the plan proposal about?"
         }
     },
     {
@@ -1263,6 +1279,22 @@
             "nb": "Vi kan også velge å endre byggeprosjektet på bakgrunn av merknadene. Dette kan føre til at det blir nødvendig å sende deg et nytt nabovarsel.",
             "nn": "Vi kan også velje å endre byggjeprosjektet på bakgrunn av merknadene. Dette kan føre til at det blir naudsynt å sende deg eit nytt nabovarsel.",
             "en": "We may also choose to change the building project based on the comments. This may make it necessary to send you a new neighbour notification."
+        }
+    },
+    {
+        "id": "resource.hvaSkjerVidere.title",
+        "values": {
+            "nb": "Hva skjer videre?",
+            "nn": "Kva skjer vidare?",
+            "en": "What happens next?"
+        }
+    },
+    {
+        "id": "resource.hvorFinnerDuPlanforslaget.title",
+        "values": {
+            "nb": "Hvor finner du planforslaget?",
+            "nn": "Kor finn du planforslaget?",
+            "en": "Where can you find the plan proposal?"
         }
     },
     {
@@ -1303,6 +1335,14 @@
             "nb": "Juridisk bindende illustrasjoner",
             "nn": "Juridisk bindande illustrasjoner",
             "en": "Legally binding illustrations"
+        }
+    },
+    {
+        "id": "resource.kartutsnitt.title",
+        "values": {
+            "nb": "Kartutsnitt",
+            "nn": "Kartutsnitt",
+            "en": "Map extract"
         }
     },
     {
@@ -1575,6 +1615,22 @@
             "nb": "Mangler preutfylling av TS",
             "nn": "Manglar føreutfylling av TS",
             "en": "Missing pre-filling of TS"
+        }
+    },
+    {
+        "id": "resource.medHilsen.title",
+        "values": {
+            "nb": "Med hilsen",
+            "nn": "Med helsing",
+            "en": "Yours sincerely"
+        }
+    },
+    {
+        "id": "resource.medvirkning.title",
+        "values": {
+            "nb": "Medvirkning",
+            "nn": "Medverknad",
+            "en": "Participation"
         }
     },
     {

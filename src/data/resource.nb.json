@@ -618,8 +618,16 @@
             "value": "Planforslaget er vedlagt denne meldingen. I tillegg er hele planforslaget gjort tilgjengelig på internett:"
         },
         {
+            "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
+            "value": "Høring og offentlig ettersyn er sendt inn"
+        },
+        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Hovedinnsendingsnummer"
+        },
+        {
+            "id": "resource.hvaGaarPlanforslagetUtPaa.title",
+            "value": "Hva går planforslaget ut på?"
         },
         {
             "id": "resource.hvaSkjer.header",
@@ -632,6 +640,14 @@
         {
             "id": "resource.hvaSkjer2.paragraph",
             "value": "Vi kan også velge å endre byggeprosjektet på bakgrunn av merknadene. Dette kan føre til at det blir nødvendig å sende deg et nytt nabovarsel."
+        },
+        {
+            "id": "resource.hvaSkjerVidere.title",
+            "value": "Hva skjer videre?"
+        },
+        {
+            "id": "resource.hvorFinnerDuPlanforslaget.title",
+            "value": "Hvor finner du planforslaget?"
         },
         {
             "id": "resource.igangsettingstillatelse.title",
@@ -652,6 +668,10 @@
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
             "value": "Juridisk bindende illustrasjoner"
+        },
+        {
+            "id": "resource.kartutsnitt.title",
+            "value": "Kartutsnitt"
         },
         {
             "id": "resource.kartutsnittAvPlanomraadet.title",
@@ -788,6 +808,14 @@
         {
             "id": "resource.manglerPreutfyllingAvTS.title",
             "value": "Mangler preutfylling av TS"
+        },
+        {
+            "id": "resource.medHilsen.title",
+            "value": "Med hilsen"
+        },
+        {
+            "id": "resource.medvirkning.title",
+            "value": "Medvirkning"
         },
         {
             "id": "resource.merknaderNabovarsel.header",

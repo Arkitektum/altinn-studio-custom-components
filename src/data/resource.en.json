@@ -618,8 +618,16 @@
             "value": "The plan proposal is attached to this message. In addition, the full plan proposal is available online:"
         },
         {
+            "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
+            "value": "The consultation and public review have been submitted"
+        },
+        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Main submission number"
+        },
+        {
+            "id": "resource.hvaGaarPlanforslagetUtPaa.title",
+            "value": "What is the plan proposal about?"
         },
         {
             "id": "resource.hvaSkjer.header",
@@ -632,6 +640,14 @@
         {
             "id": "resource.hvaSkjer2.paragraph",
             "value": "We may also choose to change the building project based on the comments. This may make it necessary to send you a new neighbour notification."
+        },
+        {
+            "id": "resource.hvaSkjerVidere.title",
+            "value": "What happens next?"
+        },
+        {
+            "id": "resource.hvorFinnerDuPlanforslaget.title",
+            "value": "Where can you find the plan proposal?"
         },
         {
             "id": "resource.igangsettingstillatelse.title",
@@ -652,6 +668,10 @@
         {
             "id": "resource.juridiskBindendeIllustrasjoner.title",
             "value": "Legally binding illustrations"
+        },
+        {
+            "id": "resource.kartutsnitt.title",
+            "value": "Map extract"
         },
         {
             "id": "resource.kartutsnittAvPlanomraadet.title",
@@ -788,6 +808,14 @@
         {
             "id": "resource.manglerPreutfyllingAvTS.title",
             "value": "Missing pre-filling of TS"
+        },
+        {
+            "id": "resource.medHilsen.title",
+            "value": "Yours sincerely"
+        },
+        {
+            "id": "resource.medvirkning.title",
+            "value": "Participation"
         },
         {
             "id": "resource.merknaderNabovarsel.header",
