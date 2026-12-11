@@ -472,6 +472,14 @@
         }
     },
     {
+        "id": "resource.bruksareal-bra.title",
+        "values": {
+            "nb": "Bruksareal (BRA)",
+            "nn": "Bruksareal (BRA)",
+            "en": "Gross floor area (GFA)"
+        }
+    },
+    {
         "id": "resource.bygge-endre-rive.header",
         "values": {
             "nb": "Her skal vi bygge, rive eller endre",

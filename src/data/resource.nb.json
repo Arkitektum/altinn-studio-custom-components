@@ -238,6 +238,10 @@
             "value": "Bestillerreferanse"
         },
         {
+            "id": "resource.bruksareal-bra.title",
+            "value": "Bruksareal (BRA)"
+        },
+        {
             "id": "resource.bygge-endre-rive.header",
             "value": "Her skal vi bygge, rive eller endre"
         },

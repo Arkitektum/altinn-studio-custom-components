@@ -238,6 +238,10 @@
             "value": "Customer reference"
         },
         {
+            "id": "resource.bruksareal-bra.title",
+            "value": "Gross floor area (GFA)"
+        },
+        {
             "id": "resource.bygge-endre-rive.header",
             "value": "Here we will build, demolish or alter"
         },
