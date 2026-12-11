@@ -2933,6 +2933,15 @@
         }
     },
     {
+        "id": "resource.utfallBesvarelse.utfallSvar.title",
+        "values": {
+            "nb": "Svar på mangler",
+            "nn": "Svar på manglar",
+            "en": "Response to deficiencies"
+        },
+        "usedByPackage": true
+    },
+    {
         "id": "resource.utfoereInnen.title",
         "values": {
             "nb": "Vi vil utføre arbeidene innen",
