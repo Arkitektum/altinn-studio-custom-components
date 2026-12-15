@@ -350,10 +350,6 @@
             "value": "Section number"
         },
         {
-            "id": "resource.eiendomByggested.eiendom.title",
-            "value": "Property/building site"
-        },
-        {
             "id": "resource.eiendomByggested.title",
             "value": "Property/building site"
         },
@@ -618,10 +614,6 @@
             "value": "The plan proposal is attached to this message. In addition, the full plan proposal is available online:"
         },
         {
-            "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
-            "value": "The consultation and public review have been submitted"
-        },
-        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Main submission number"
         },
@@ -834,10 +826,6 @@
             "value": "Project"
         },
         {
-            "id": "resource.metadata.prosjektnavn",
-            "value": "Project name"
-        },
-        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Temporary occupancy permit"
         },
@@ -956,10 +944,6 @@
         {
             "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
             "value": "Calculation rule specified in the applicable plan"
-        },
-        {
-            "id": "resource.planer.gjeldendePlan.navn.title",
-            "value": "Plan name"
         },
         {
             "id": "resource.planer.gjeldendePlan.title",

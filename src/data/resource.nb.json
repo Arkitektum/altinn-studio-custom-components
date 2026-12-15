@@ -350,10 +350,6 @@
             "value": "Seksjons-nummer"
         },
         {
-            "id": "resource.eiendomByggested.eiendom.title",
-            "value": "Eiendom/byggested"
-        },
-        {
             "id": "resource.eiendomByggested.title",
             "value": "Eiendom/byggested"
         },
@@ -618,10 +614,6 @@
             "value": "Planforslaget er vedlagt denne meldingen. I tillegg er hele planforslaget gjort tilgjengelig på internett:"
         },
         {
-            "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
-            "value": "Høring og offentlig ettersyn er sendt inn"
-        },
-        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Hovedinnsendingsnummer"
         },
@@ -834,10 +826,6 @@
             "value": "Prosjekt"
         },
         {
-            "id": "resource.metadata.prosjektnavn",
-            "value": "Prosjektnavn"
-        },
-        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Midlertidig brukstillatelse"
         },
@@ -956,10 +944,6 @@
         {
             "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
             "value": "Beregningsregel angitt i gjeldende plan"
-        },
-        {
-            "id": "resource.planer.gjeldendePlan.navn.title",
-            "value": "Navn på plan"
         },
         {
             "id": "resource.planer.gjeldendePlan.title",

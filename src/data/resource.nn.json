@@ -350,10 +350,6 @@
             "value": "Seksjons-nummer"
         },
         {
-            "id": "resource.eiendomByggested.eiendom.title",
-            "value": "Eigedom/byggestad"
-        },
-        {
             "id": "resource.eiendomByggested.title",
             "value": "Eigedom/byggestad"
         },
@@ -618,10 +614,6 @@
             "value": "Planforslaget er vedlagt denne meldinga. I tillegg er heile planforslaget gjort tilgjengeleg på internett:"
         },
         {
-            "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
-            "value": "Høyring og offentleg ettersyn er sendt inn"
-        },
-        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Hovudinnsendingsnummer"
         },
@@ -834,10 +826,6 @@
             "value": "Prosjekt"
         },
         {
-            "id": "resource.metadata.prosjektnavn",
-            "value": "Prosjektnamn"
-        },
-        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Mellombels bruksløyve"
         },
@@ -956,10 +944,6 @@
         {
             "id": "resource.planer.gjeldendePlan.beregningsregelGradAvUtnytting.title",
             "value": "Berekningsregel som er sett i gjeldande plan"
-        },
-        {
-            "id": "resource.planer.gjeldendePlan.navn.title",
-            "value": "Namn på plan"
         },
         {
             "id": "resource.planer.gjeldendePlan.title",

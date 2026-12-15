@@ -697,15 +697,6 @@
         }
     },
     {
-        "id": "resource.eiendomByggested.eiendom.title",
-        "values": {
-            "nb": "Eiendom/byggested",
-            "nn": "Eigedom/byggestad",
-            "en": "Property/building site"
-        },
-        "replacedWithId": "resource.eiendomByggested.title"
-    },
-    {
         "id": "resource.eiendomByggested.title",
         "values": {
             "nb": "Eiendom/byggested",
@@ -1234,14 +1225,6 @@
         }
     },
     {
-        "id": "resource.hoeringOgOffentligEttersynErSendtInn.title",
-        "values": {
-            "nb": "Høring og offentlig ettersyn er sendt inn",
-            "nn": "Høyring og offentleg ettersyn er sendt inn",
-            "en": "The consultation and public review have been submitted"
-        }
-    },
-    {
         "id": "resource.hovedinnsendingsnummer.title",
         "values": {
             "nb": "Hovedinnsendingsnummer",
@@ -1668,15 +1651,6 @@
         "replacedWithId": "resource.prosjekt.title"
     },
     {
-        "id": "resource.metadata.prosjektnavn",
-        "values": {
-            "nb": "Prosjektnavn",
-            "nn": "Prosjektnamn",
-            "en": "Project name"
-        },
-        "replacedWithId": "resource.prosjektnavn.title"
-    },
-    {
         "id": "resource.midlertidigBrukstillatelse.title",
         "values": {
             "nb": "Midlertidig brukstillatelse",
@@ -1914,14 +1888,6 @@
             "nb": "Beregningsregel angitt i gjeldende plan",
             "nn": "Berekningsregel som er sett i gjeldande plan",
             "en": "Calculation rule specified in the applicable plan"
-        }
-    },
-    {
-        "id": "resource.planer.gjeldendePlan.navn.title",
-        "values": {
-            "nb": "Navn på plan",
-            "nn": "Namn på plan",
-            "en": "Plan name"
         }
     },
     {
