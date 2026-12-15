@@ -212,6 +212,18 @@ export function instantiateComponent(element: unknown): InstantiatedComponent | 
 }
 
 /**
+ * The pattern of the text ids each component that builds ids from its form data can show, by tag name. No layout names
+ * such an id, so the statistics take an app's text matching the pattern as used where the app places the component.
+ *
+ * @returns {Record<string, RegExp>} The patterns, in the order `componentMap` lists the components.
+ */
+export function getFormDataResourceIdPatternsByTagName(): Record<string, RegExp> {
+    const componentClasses = Object.entries(componentMap) as [string, { formDataResourceIdPattern?: RegExp }][];
+    const declaringClasses = componentClasses.filter(([, ComponentClass]) => ComponentClass.formDataResourceIdPattern);
+    return Object.fromEntries(declaringClasses.map(([tagName, ComponentClass]) => [tagName, ComponentClass.formDataResourceIdPattern!]));
+}
+
+/**
  * The `dataModelBindings` keys every component that declares them reads, by tag name.
  *
  * Written to `dist/dataModelBindingKeys.json` at build, so a package that only installs the bundle, such as the docs gallery, can check its examples against them.

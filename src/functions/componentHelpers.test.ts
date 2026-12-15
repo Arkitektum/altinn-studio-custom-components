@@ -1,7 +1,14 @@
 import { customElementTagNames } from "@arkitektum/altinn-studio-custom-components-utils";
 
-import { componentMap, getComponentForTagName, getDataModelBindingKeysByTagName, instantiateComponent } from "./componentHelpers.ts";
+import {
+    componentMap,
+    getComponentForTagName,
+    getDataModelBindingKeysByTagName,
+    getFormDataResourceIdPatternsByTagName,
+    instantiateComponent
+} from "./componentHelpers.ts";
 import CustomDispensasjon from "../classes/system-classes/component-classes/CustomDispensasjon.ts";
+import CustomGrouplistUtfallSvarType from "../classes/system-classes/component-classes/CustomGrouplistUtfallSvarType.ts";
 
 /**
  * The `custom-component` key is the internal base/fallback and is intentionally not part of the public tag allow-list.
@@ -66,6 +73,14 @@ describe("instantiateComponent", () => {
         expect(instantiateComponent({ tagName: "constructor" })).toBeNull();
         expect(warnSpy).toHaveBeenCalled();
         jest.mocked(warnSpy).mockRestore();
+    });
+});
+
+describe("getFormDataResourceIdPatternsByTagName", () => {
+    it("lists the components that build text ids from their form data, with the pattern each class declares", () => {
+        const patterns = getFormDataResourceIdPatternsByTagName();
+        expect(Object.keys(patterns)).toEqual(["custom-grouplist-utfall-svar-type"]);
+        expect(patterns["custom-grouplist-utfall-svar-type"]).toBe(CustomGrouplistUtfallSvarType.formDataResourceIdPattern);
     });
 });
 

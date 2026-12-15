@@ -178,6 +178,30 @@ describe("CustomGrouplistUtfallSvarType", () => {
     });
 });
 
+describe("CustomGrouplistUtfallSvarType header ids built from the form data", () => {
+    it("builds each utfall type's header id in the shape its formDataResourceIdPattern declares, and only that shape", () => {
+        jest.mocked(hasValue).mockReturnValue(true);
+        const instance = Object.create(CustomGrouplistUtfallSvarType.prototype);
+        instance.getValueFromFormData = () => ({ MKV: [], Krav: [] });
+        const result = instance.getResourceBindings({ resourceBindings: { krav: { title: "custom.krav.header" } } });
+        const pattern = CustomGrouplistUtfallSvarType.formDataResourceIdPattern;
+
+        expect(result.mkv.title).toBe("resource.utfallBesvarelse.utfallSvar.mkv.header");
+        expect(pattern.test(result.mkv.title)).toBe(true);
+        expect(result.krav.title).toBe("custom.krav.header");
+        expect(
+            [
+                "resource.utfallBesvarelse.utfallSvar.status",
+                "resource.utfallBesvarelse.utfallSvar.title",
+                "resource.utfallBesvarelse.utfallSvar.mkv.title",
+                "resource.utfallBesvarelse.utfallSvar.a.b.header",
+                "resource.utfallBesvarelse.utfallSvar.mkv.header.title",
+                "x.resource.utfallBesvarelse.utfallSvar.mkv.header"
+            ].filter((id) => pattern.test(id))
+        ).toEqual([]);
+    });
+});
+
 describe("CustomGrouplistUtfallSvarType tema and vedleggsliste overrides", () => {
     it("reads them as documented, as tema.title and vedleggsliste.title", () => {
         const instance = Object.create(CustomGrouplistUtfallSvarType.prototype);

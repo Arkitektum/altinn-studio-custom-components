@@ -127,6 +127,53 @@ describe("getAppTextUsage", () => {
         });
     });
 
+    it("counts a text a placed component builds from the form data as used where the app places it", () => {
+        const utfall = { id: "utfall", type: "Custom", tagName: "Custom-Grouplist-Utfall-Svar-Type" };
+        const header = "resource.utfallBesvarelse.utfallSvar.mkv.header";
+        const result = getAppTextUsage(
+            [
+                layout("a-v1", "skjema", [utfall]),
+                layout("a-v1", "skjema", [{ ...utfall, id: "utfall2" }]),
+                layout("a-v1", "vedlegg", [
+                    { id: "i1", type: "Input", textResourceBindings: { title: "resource.utfallBesvarelse.utfallSvar.krav.header" } }
+                ]),
+                layout("a-v1", "dispensasjon-v1", [{ ...utfall, id: "utfall3" }], { subformAppName: "dispensasjon-v1" }),
+                layout("a-v1", "dispensasjon-v1", [{ ...utfall, id: "utfall4" }]),
+                layout("b-v1", "skjema", [
+                    { id: "f1", type: "Custom", tagName: "custom-field-data" },
+                    { id: "f2", type: "Custom", tagName: "constructor" },
+                    { id: "f3", type: "Custom", tagName: "__proto__" }
+                ])
+            ],
+            [
+                appTexts("a-v1", [
+                    { id: header, values: { nb: "Mangel" } },
+                    { id: "resource.utfallBesvarelse.utfallSvar.krav.header", values: { nb: "Krav" } },
+                    { id: "resource.utfallBesvarelse.utfallSvar.mkv.title", values: { nb: "Tittel" } }
+                ]),
+                appTexts("b-v1", [{ id: header, values: { nb: "Mangel" } }])
+            ],
+            packageTexts
+        );
+        expect(statuses(entry(result, header))).toEqual(["dibk/a-v1:used", "dibk/b-v1:unused"]);
+        expect(entry(result, header)!.apps[0]!.layouts).toEqual([
+            {
+                layoutName: "skjema",
+                componentsUsingResource: [expect.objectContaining({ id: "utfall" }), expect.objectContaining({ id: "utfall2" })]
+            },
+            {
+                layoutName: "dispensasjon-v1",
+                subformAppName: "dispensasjon-v1",
+                componentsUsingResource: [expect.objectContaining({ id: "utfall3" })]
+            },
+            { layoutName: "dispensasjon-v1", componentsUsingResource: [expect.objectContaining({ id: "utfall4" })] }
+        ]);
+        expect(entry(result, "resource.utfallBesvarelse.utfallSvar.krav.header")!.apps[0]!.layouts).toEqual([
+            { layoutName: "vedlegg", componentsUsingResource: [expect.objectContaining({ id: "i1" })] }
+        ]);
+        expect(statuses(entry(result, "resource.utfallBesvarelse.utfallSvar.mkv.title"))).toEqual(["dibk/a-v1:unused"]);
+    });
+
     it("counts a PDF file name key in the app's process.bpmn as used by that app only", () => {
         const fileName = { id: "altinn.dispensasjonssoeknadDataV1PdfFileName", values: { nb: "Dispensasjonssøknad" } };
         const result = getAppTextUsage(

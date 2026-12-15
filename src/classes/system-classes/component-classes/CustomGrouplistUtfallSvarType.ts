@@ -28,6 +28,12 @@ import { SIMPLE_BINDING_OR_DATA } from "../../../constants/dataModelBindingKeys.
 export default class CustomGrouplistUtfallSvarType extends CustomComponent {
     static dataModelBindingKeys = SIMPLE_BINDING_OR_DATA;
 
+    /**
+     * The ids this component builds from the form data, which no layout names: the default title of each utfall type's
+     * group, `resource.utfallBesvarelse.utfallSvar.<type>.header`, with the type's code in lower case.
+     */
+    static formDataResourceIdPattern = /^resource\.utfallBesvarelse\.utfallSvar\.[^.]+\.header$/;
+
     declare resourceValues: { data?: unknown };
     declare resourceBindings: Record<string, ResourceBindingGroup | undefined>;
 

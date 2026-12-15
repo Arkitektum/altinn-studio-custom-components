@@ -1,9 +1,11 @@
 import type { ApiValue, FlattenedLayout, LayoutComponent } from "../types.ts";
 import { getComponentTextIds, isAltinnAnsweredTextId, textValuesKey } from "../validators.ts";
+import { getFormDataResourceIdPatternsByTagName } from "../../../src/functions/componentHelpers.ts";
 
 /**
  * How an app stands with a text it has that the package does not:
- * - used: a component, the footer, an option list or the process names it.
+ * - used: a component, the footer, an option list or the process names it, or a component the app places builds it from
+ *   the form data.
  * - unused: nothing names it.
  * - altinn: nothing names it, and the id is one Altinn reads or has a text of its own for, such as the name of one of
  *   the app's pages, which Altinn shows as that page's title.
@@ -70,6 +72,50 @@ function getPageNamesByApp(layouts: FlattenedLayout[] | undefined) {
     return pageNamesByApp;
 }
 
+/** Where an app places a component that builds text ids from its form data, and the pattern of those ids. */
+interface FormDataTextUsage {
+    pattern: RegExp;
+    layouts: AppTextLayoutUsage[];
+}
+
+/**
+ * Finds, for each app, the components it places that build text ids from the form data, such as the header of each
+ * utfall type in custom-grouplist-utfall-svar-type. No layout names those ids, since they depend on the answers.
+ *
+ * @param {Array<Object>} layouts - The layouts to read.
+ * @returns {Map} For each app key, one entry per such tag name it places, with the layouts it is placed in.
+ */
+function getFormDataTextUsageByApp(layouts: FlattenedLayout[] | undefined) {
+    const patterns = getFormDataResourceIdPatternsByTagName();
+    const usageByApp: Map<string, Map<string, FormDataTextUsage>> = new Map();
+    for (const layout of layouts ?? []) {
+        const components = Array.isArray(layout?.layout?.data?.layout) ? layout.layout.data.layout : [];
+        for (const component of components) {
+            const tagName = typeof component?.tagName === "string" ? component.tagName.toLowerCase() : "";
+            const pattern = Object.hasOwn(patterns, tagName) ? patterns[tagName] : undefined;
+            if (!pattern) continue;
+            const appKey = appTextAppKey(layout);
+            if (!usageByApp.has(appKey)) usageByApp.set(appKey, new Map());
+            const usageByTagName = usageByApp.get(appKey)!;
+            if (!usageByTagName.has(tagName)) usageByTagName.set(tagName, { pattern, layouts: [] });
+            const usage = usageByTagName.get(tagName)!;
+            let layoutUsage = usage.layouts.find(
+                (candidate) => candidate.layoutName === (layout.layoutName ?? "") && candidate.subformAppName === layout.subformAppName
+            );
+            if (!layoutUsage) {
+                layoutUsage = {
+                    layoutName: layout.layoutName ?? "",
+                    ...(layout.subformAppName ? { subformAppName: layout.subformAppName } : {}),
+                    componentsUsingResource: []
+                };
+                usage.layouts.push(layoutUsage);
+            }
+            layoutUsage.componentsUsingResource.push(component);
+        }
+    }
+    return usageByApp;
+}
+
 /**
  * Indexes, for each app, the text ids its layouts name, with the layouts and components that name them.
  *
@@ -124,6 +170,7 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
 
     const usageByApp = getTextIdUsageByApp(layouts);
     const pageNamesByApp = getPageNamesByApp(layouts);
+    const formDataUsageByApp = getFormDataTextUsageByApp(layouts);
     const appsById: Map<string, Omit<AppTextApp, "variant">[]> = new Map();
 
     for (const app of Array.isArray(appResourceValues) ? appResourceValues : []) {
@@ -135,7 +182,9 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
             ids.add(id);
             // A text the package has too is the app's override, which the resource usage list shows under the package's entry.
             if (packageIds.has(id)) continue;
-            const layouts = [...(usageByApp.get(appKey)?.get(id)?.values() ?? [])];
+            const named = [...(usageByApp.get(appKey)?.get(id)?.values() ?? [])];
+            const builtFromFormData = [...(formDataUsageByApp.get(appKey)?.values() ?? [])].filter((usage) => usage.pattern.test(id));
+            const layouts = named.length ? named : builtFromFormData.flatMap((usage) => usage.layouts);
             const answeredByAltinn = isAltinnAnsweredTextId(id) || pageNamesByApp.get(appKey)?.has(id) === true;
             const status: AppTextStatus = layouts.length ? "used" : answeredByAltinn ? "altinn" : "unused";
             const values = resource.values && typeof resource.values === "object" ? resource.values : {};
