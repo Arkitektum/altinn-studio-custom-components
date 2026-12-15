@@ -1633,24 +1633,6 @@
         }
     },
     {
-        "id": "resource.metadata.ftbId.title",
-        "values": {
-            "nb": "FtID",
-            "nn": "FtID",
-            "en": "FtID"
-        },
-        "replacedWithId": "resource.ftId.title"
-    },
-    {
-        "id": "resource.metadata.prosjekt.title",
-        "values": {
-            "nb": "Prosjekt",
-            "nn": "Prosjekt",
-            "en": "Project"
-        },
-        "replacedWithId": "resource.prosjekt.title"
-    },
-    {
         "id": "resource.midlertidigBrukstillatelse.title",
         "values": {
             "nb": "Midlertidig brukstillatelse",

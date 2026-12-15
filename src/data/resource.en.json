@@ -818,14 +818,6 @@
             "value": "Comments on the neighbour notification can be submitted via Altinn or sent to the applicant:"
         },
         {
-            "id": "resource.metadata.ftbId.title",
-            "value": "FtID"
-        },
-        {
-            "id": "resource.metadata.prosjekt.title",
-            "value": "Project"
-        },
-        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Temporary occupancy permit"
         },

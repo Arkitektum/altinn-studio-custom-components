@@ -818,14 +818,6 @@
             "value": "Merknader til nabovarselet kan leverast via Altinn eller sendast til søkar:"
         },
         {
-            "id": "resource.metadata.ftbId.title",
-            "value": "FtID"
-        },
-        {
-            "id": "resource.metadata.prosjekt.title",
-            "value": "Prosjekt"
-        },
-        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Mellombels bruksløyve"
         },
