@@ -95,6 +95,38 @@ describe("getAppTextUsage", () => {
         expect(entry(result, "kommune.oslo")!.apps[0]!.layouts.map((usage) => usage.layoutName)).toEqual(["options/kommuner"]);
     });
 
+    it("takes a text named after one of the app's own pages as answered by Altinn, which shows it as the page's title", () => {
+        const page = (appName: string, path: string) => layout(appName, "side", [], { path });
+        const result = getAppTextUsage(
+            [
+                page("a-v1", "App/ui/form/layouts/PdfLayout.json"),
+                page("a-v1", "App/ui/layouts/Side2.json"),
+                page("b-v1", "App/ui/form/layouts/DisplayLayout.json"),
+                ...flattenTextSources([
+                    { appOwner: "dibk", appName: "a-v1", optionLists: [{ id: "kommuner", path: "App/options/kommuner.json", options: [] }] }
+                ])
+            ],
+            [
+                appTexts("a-v1", [
+                    { id: "PdfLayout", values: { nb: "PDF" } },
+                    { id: "Side2", values: { nb: "Side 2" } },
+                    { id: "DisplayLayout", values: { nb: "Visning" } },
+                    { id: "kommuner", values: { nb: "Kommuner" } },
+                    { id: "layouts", values: { nb: "Sider" } }
+                ]),
+                appTexts("b-v1", [{ id: "PdfLayout", values: { nb: "PDF" } }])
+            ],
+            packageTexts
+        );
+        expect(Object.fromEntries(result.map((found) => [found.id, statuses(found)]))).toEqual({
+            DisplayLayout: ["dibk/a-v1:unused"],
+            PdfLayout: ["dibk/a-v1:altinn", "dibk/b-v1:unused"],
+            Side2: ["dibk/a-v1:altinn"],
+            kommuner: ["dibk/a-v1:unused"],
+            layouts: ["dibk/a-v1:unused"]
+        });
+    });
+
     it("counts a PDF file name key in the app's process.bpmn as used by that app only", () => {
         const fileName = { id: "altinn.dispensasjonssoeknadDataV1PdfFileName", values: { nb: "Dispensasjonssøknad" } };
         const result = getAppTextUsage(

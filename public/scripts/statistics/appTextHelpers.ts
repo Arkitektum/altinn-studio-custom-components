@@ -5,7 +5,8 @@ import { getComponentTextIds, isAltinnAnsweredTextId, textValuesKey } from "../v
  * How an app stands with a text it has that the package does not:
  * - used: a component, the footer, an option list or the process names it.
  * - unused: nothing names it.
- * - altinn: nothing names it, and the id is one Altinn reads or has a text of its own for.
+ * - altinn: nothing names it, and the id is one Altinn reads or has a text of its own for, such as the name of one of
+ *   the app's pages, which Altinn shows as that page's title.
  */
 export type AppTextStatus = "used" | "unused" | "altinn";
 
@@ -45,6 +46,28 @@ export interface AppTextEntry {
 /** An app as `owner/name`. */
 export function appTextAppKey(app: { appOwner?: string; appName?: string }): string {
     return `${app.appOwner}/${app.appName}`;
+}
+
+/** A page's name from its file's path, `App/ui/<set>/layouts/<page>.json`. Undefined for any other file. */
+const PAGE_PATH_PATTERN = /\/layouts\/([^/]+)\.json$/;
+
+/**
+ * The names of each app's pages, read from the paths of its layouts. Altinn shows the text whose id is a page's name as
+ * that page's title, in the navigation, the browser tab and summaries, so no layout names it.
+ *
+ * @param {Array<Object>} layouts - The layouts to read. The footer, option lists and process have no page path.
+ * @returns {Map} For each app key, its page names.
+ */
+function getPageNamesByApp(layouts: FlattenedLayout[] | undefined) {
+    const pageNamesByApp: Map<string, Set<string>> = new Map();
+    for (const layout of layouts ?? []) {
+        const pageName = PAGE_PATH_PATTERN.exec(layout?.path ?? "")?.[1];
+        if (!pageName) continue;
+        const appKey = appTextAppKey(layout);
+        if (!pageNamesByApp.has(appKey)) pageNamesByApp.set(appKey, new Set());
+        pageNamesByApp.get(appKey)!.add(pageName);
+    }
+    return pageNamesByApp;
 }
 
 /**
@@ -100,6 +123,7 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
     }
 
     const usageByApp = getTextIdUsageByApp(layouts);
+    const pageNamesByApp = getPageNamesByApp(layouts);
     const appsById: Map<string, Omit<AppTextApp, "variant">[]> = new Map();
 
     for (const app of Array.isArray(appResourceValues) ? appResourceValues : []) {
@@ -112,7 +136,8 @@ export function getAppTextUsage(layouts: FlattenedLayout[] | undefined, appResou
             // A text the package has too is the app's override, which the resource usage list shows under the package's entry.
             if (packageIds.has(id)) continue;
             const layouts = [...(usageByApp.get(appKey)?.get(id)?.values() ?? [])];
-            const status: AppTextStatus = layouts.length ? "used" : isAltinnAnsweredTextId(id) ? "altinn" : "unused";
+            const answeredByAltinn = isAltinnAnsweredTextId(id) || pageNamesByApp.get(appKey)?.has(id) === true;
+            const status: AppTextStatus = layouts.length ? "used" : answeredByAltinn ? "altinn" : "unused";
             const values = resource.values && typeof resource.values === "object" ? resource.values : {};
             appsById.set(id, [...(appsById.get(id) ?? []), { appOwner: app.appOwner, appName: app.appName, status, values, layouts }]);
         }
