@@ -14,6 +14,15 @@ describe("getMissingResourceBindings", () => {
     });
 });
 
+describe("getUnusedResourceBindings", () => {
+    it("lists the app's texts nothing binds, other than the altinn.* ids and the logo's texts, which Altinn reads itself", () => {
+        const textResources = {
+            resources: [{ id: "bound" }, { id: "loose" }, { id: "altinn.formPdfFileName" }, { id: "appLogo.url" }, { id: "appLogo.altText" }]
+        };
+        expect(validators.getUnusedResourceBindings(new Set(["bound"]), textResources)).toEqual(["loose"]);
+    });
+});
+
 describe("getResourceBindingsFromComponent", () => {
     it("adds altinn textResourceBindings", () => {
         const set = new Set();
@@ -215,6 +224,10 @@ describe("isAltinnAnsweredTextId", () => {
         expect(validators.isAltinnAnsweredTextId("appName")).toBe(true);
         expect(validators.isAltinnAnsweredTextId("signing.summary.title")).toBe(true);
         expect(validators.isAltinnAnsweredTextId("general.accessibility")).toBe(true);
+    });
+    it("is true for the logo's texts, which Altinn reads when the app takes its logo from the text resources", () => {
+        expect(validators.isAltinnAnsweredTextId("appLogo.url")).toBe(true);
+        expect(validators.isAltinnAnsweredTextId("appLogo.altText")).toBe(true);
     });
     it("is false for any other id, including resource.attachmentList.title, which nothing reads since it left the package", () => {
         expect(validators.isAltinnAnsweredTextId("resource.fakturamottaker.title")).toBe(false);

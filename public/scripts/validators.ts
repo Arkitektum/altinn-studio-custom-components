@@ -21,6 +21,10 @@ const ALTINN_RESOURCE_BINDINGS = ["signing.summary.title.override", "signing.sum
 // The ids Altinn reads in every app without a layout naming them: the PDF's preview notice and the app's owner and name.
 const READ_BY_EVERY_APP = new Set(["pdfPreviewText", "appOwner", "appName"]);
 
+// The ids Altinn reads only in an app that has them, so an app without them is not missing anything: the logo's address
+// and its alternative text, read when applicationmetadata.json takes the logo from the text resources.
+const READ_WHEN_PRESENT = new Set(["appLogo.url", "appLogo.altText"]);
+
 // The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
 const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);
 
@@ -56,7 +60,7 @@ export function isAppFrontendTextKey(id: string) {
  * @returns {boolean}
  */
 export function isAltinnAnsweredTextId(id: string) {
-    return ALTINN_RESOURCE_BINDINGS.includes(id) || isAppFrontendTextKey(id);
+    return ALTINN_RESOURCE_BINDINGS.includes(id) || READ_WHEN_PRESENT.has(id) || isAppFrontendTextKey(id);
 }
 
 /**
@@ -201,12 +205,12 @@ function addResourceBindingsFromAltinnComponent(componentProps: ApiValue, allRes
  * @param {Array<{id: string}>} [textResources.resources] - Array of text resource objects, each with an `id` property.
  * @returns {string[]} An array of unused text resource IDs.
  */
-function getUnusedResourceBindings(allResourceBindings: ApiValue, textResources: ApiValue) {
+export function getUnusedResourceBindings(allResourceBindings: ApiValue, textResources: ApiValue) {
     const unusedResourceBindings = [];
     const textResourceIds = textResources?.resources?.map((res: ApiValue) => res.id) || [];
     for (const resId of textResourceIds) {
-        // Exclude Altinn specific resources
-        if (!allResourceBindings.has(resId) && !resId.startsWith("altinn.")) {
+        // Altinn reads the altinn.* ids and the logo's texts itself
+        if (!allResourceBindings.has(resId) && !resId.startsWith("altinn.") && !READ_WHEN_PRESENT.has(resId)) {
             unusedResourceBindings.push(resId);
         }
     }
