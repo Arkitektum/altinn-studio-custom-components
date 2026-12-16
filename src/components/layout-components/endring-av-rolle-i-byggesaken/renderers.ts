@@ -252,6 +252,13 @@ export function renderEndringMeldtAvKontaktperson(component?: InstantiatedCompon
     return createCustomElement("custom-table-part", htmlAttributes);
 }
 
+/**
+ * Renders a custom header element for the "Erklæring" section.
+ *
+ * @param {Object} component - The component object containing resource bindings.
+ * @param {string} [size="h2"] - The header size (e.g., "h1", "h2", etc.).
+ * @returns {HTMLElement} The custom header element.
+ */
 export function renderErklaeringHeader(component: InstantiatedComponent | null | undefined, size = "h2") {
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
@@ -263,7 +270,12 @@ export function renderErklaeringHeader(component: InstantiatedComponent | null |
     return createCustomElement("custom-header-text", htmlAttributes);
 }
 
-
+/**
+ * Renders the description under the "Erklæring" header as a paragraph.
+ *
+ * @param {Object} component - The component object containing resource bindings.
+ * @returns {HTMLElement} The custom paragraph element wrapped in a container element.
+ */
 export function renderErklaeringHeaderDescription(component: InstantiatedComponent | null | undefined) {
     const htmlAttributes = new CustomElementHtmlAttributes({
         isChildComponent: true,
