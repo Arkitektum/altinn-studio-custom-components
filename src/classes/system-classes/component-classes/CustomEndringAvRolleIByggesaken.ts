@@ -75,14 +75,14 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
             endringAvRolleIByggesaken: {
                 title: props?.resourceBindings?.endringAvRolleIByggesaken?.title || "resource.endringAvRolleIByggesaken.title"
             },
+            subheader: {
+                title: props?.resourceBindings?.subheader?.title || "resource.etterSak10Byggesakforskriften12-6.title"
+            },
             kommunensSaksnummer: {
                 title: props?.resourceBindings?.kommunensSaksnummer?.title || "resource.kommunensSaksnummer.title"
             },
             gjelderFraDato: {
                 title: props?.resourceBindings?.gjelderFraDato?.title || "resource.endringAvRolleIByggesaken.gjelderFraDato.title"
-            },
-            soeknadGjelderHeader: {
-                title: props?.resourceBindings?.soeknadGjelderHeader?.title || "resource.soeknadGjelder.title"
             },
             soeknadGjelderType: {
                 title: props?.resourceBindings?.soeknadGjelderType?.title || "resource.soeknadGjelder.type.kode.kodebeskrivelse",
@@ -145,6 +145,10 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
             endringMeldtAvKontaktpersonEpost: {
                 title: props?.resourceBindings?.endringMeldtAvKontaktpersonEpost?.title || "resource.epostadresse.title",
                 emptyFieldText: props?.resourceBindings?.endringMeldtAvKontaktpersonEpost?.emptyFieldText || "resource.emptyFieldText.default"
+            },
+            erklaering: {
+                title: props?.resourceBindings?.erklaering?.title || "resource.erklaering.title",
+                description: props?.resourceBindings?.erklaering?.description || "resource.endringAvRolleIByggesaken.erklaering.description"
             }
         };
     }
@@ -162,6 +166,7 @@ export default class CustomEndringAvRolleIByggesaken extends CustomComponent {
             "custom-field-kommunens-saksnummer",
             "custom-header-text",
             "custom-list-data",
+            "custom-paragraph-text",
             "custom-table-data",
             "custom-table-part"
         ];

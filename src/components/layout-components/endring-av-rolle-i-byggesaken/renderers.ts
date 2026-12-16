@@ -22,6 +22,22 @@ export function renderEndringAvRolleIByggesakenHeader(component: InstantiatedCom
 }
 
 /**
+ * Renders a custom subheader element for the "endringAvRolleIByggesaken" component.
+ *
+ * @param {Object} component - The component object containing resource bindings.
+ * @returns {HTMLElement} The custom subheader element wrapped in a container element.
+ */
+export function renderEndringAvRolleIByggesakenSubheader(component: InstantiatedComponent | null | undefined) {
+    const htmlAttributes = new CustomElementHtmlAttributes({
+        isChildComponent: true,
+        resourceBindings: {
+            title: component?.resourceBindings?.subheader?.title
+        }
+    });
+    return addContainerElement(createCustomElement("custom-paragraph-text", htmlAttributes));
+}
+
+/**
  * Renders the custom field component for "Kommunens saksnummer", taking half the row.
  *
  * @param {Object} component - The component object containing resource values and bindings.
@@ -68,24 +84,6 @@ export function renderGjelderFraDato(component?: InstantiatedComponent | null) {
         }
     });
     return addContainerElement(createCustomElement("custom-field-data", htmlAttributes), grid);
-}
-
-/**
- * Renders a custom header element for the "Søknaden gjelder" section.
- *
- * @param {Object} component - The component object containing resource bindings.
- * @param {string} [size="h2"] - The header size (e.g., "h1", "h2", etc.).
- * @returns {HTMLElement} The custom header element.
- */
-export function renderSoeknadGjelderHeader(component: InstantiatedComponent | null | undefined, size = "h2") {
-    const htmlAttributes = new CustomElementHtmlAttributes({
-        isChildComponent: true,
-        size: size,
-        resourceBindings: {
-            title: component?.resourceBindings?.soeknadGjelderHeader?.title
-        }
-    });
-    return createCustomElement("custom-header-text", htmlAttributes);
 }
 
 /**
@@ -252,4 +250,38 @@ export function renderEndringMeldtAvKontaktperson(component?: InstantiatedCompon
         }
     });
     return createCustomElement("custom-table-part", htmlAttributes);
+}
+
+/**
+ * Renders a custom header element for the "Erklæring" section.
+ *
+ * @param {Object} component - The component object containing resource bindings.
+ * @param {string} [size="h2"] - The header size (e.g., "h1", "h2", etc.).
+ * @returns {HTMLElement} The custom header element.
+ */
+export function renderErklaeringHeader(component: InstantiatedComponent | null | undefined, size = "h2") {
+    const htmlAttributes = new CustomElementHtmlAttributes({
+        isChildComponent: true,
+        size: size,
+        resourceBindings: {
+            title: component?.resourceBindings?.erklaering?.title
+        }
+    });
+    return createCustomElement("custom-header-text", htmlAttributes);
+}
+
+/**
+ * Renders the description under the "Erklæring" header as a paragraph.
+ *
+ * @param {Object} component - The component object containing resource bindings.
+ * @returns {HTMLElement} The custom paragraph element wrapped in a container element.
+ */
+export function renderErklaeringHeaderDescription(component: InstantiatedComponent | null | undefined) {
+    const htmlAttributes = new CustomElementHtmlAttributes({
+        isChildComponent: true,
+        resourceBindings: {
+            title: component?.resourceBindings?.erklaering?.description
+        }
+    });
+    return addContainerElement(createCustomElement("custom-paragraph-text", htmlAttributes));
 }

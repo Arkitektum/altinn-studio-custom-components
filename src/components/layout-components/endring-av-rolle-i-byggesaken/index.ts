@@ -9,14 +9,16 @@ import { renderLayoutContainerElement } from "../../../functions/helpers.ts";
 // Local functions
 import {
     renderEndringAvRolleIByggesakenHeader,
+    renderEndringAvRolleIByggesakenSubheader,
     renderEndringMeldtAv,
     renderEndringMeldtAvAdresse,
     renderEndringMeldtAvKontaktperson,
+    renderErklaeringHeader,
+    renderErklaeringHeaderDescription,
     renderGjelderFraDato,
     renderKommunensSaksnummer,
     renderRolleendringerElement,
     renderSoeknadGjelderBrukTiltaksformaalElement,
-    renderSoeknadGjelderHeader,
     renderSoeknadGjelderTypeElement
 } from "./renderers.ts";
 
@@ -30,11 +32,11 @@ export default customElements.define(
                     const layoutContainerElement = renderLayoutContainerElement();
 
                     const headerElement = renderEndringAvRolleIByggesakenHeader(component, "h1");
+                    const subheaderElement = renderEndringAvRolleIByggesakenSubheader(component);
 
                     const kommunensSaksnummerElement = renderKommunensSaksnummer(component);
                     const gjelderFraDatoElement = renderGjelderFraDato(component);
 
-                    const soeknadGjelderHeaderElement = renderSoeknadGjelderHeader(component);
                     const soeknadGjelderTypeElement = renderSoeknadGjelderTypeElement(component);
                     const soeknadGjelderBrukTiltaksformaalElement = renderSoeknadGjelderBrukTiltaksformaalElement(component);
 
@@ -44,26 +46,28 @@ export default customElements.define(
                     const endringMeldtAvAdresseElement = renderEndringMeldtAvAdresse(component);
                     const endringMeldtAvKontaktpersonElement = renderEndringMeldtAvKontaktperson(component);
 
+                    const erklaeringHeaderElement = renderErklaeringHeader(component);
+                    const erklaeringHeaderDescriptionElement = renderErklaeringHeaderDescription(component);
+
                     const validationFeedbackListElement = renderFeedbackListElement(component?.validationMessages);
 
                     // Header
-                    appendChildren(layoutContainerElement, [headerElement]);
+                    appendChildren(layoutContainerElement, [headerElement, subheaderElement]);
 
                     // Kommunens saksnummer and the date the change applies from
                     appendChildren(layoutContainerElement, [kommunensSaksnummerElement, gjelderFraDatoElement]);
 
                     // Søknaden gjelder
-                    appendChildren(layoutContainerElement, [
-                        soeknadGjelderHeaderElement,
-                        soeknadGjelderTypeElement,
-                        soeknadGjelderBrukTiltaksformaalElement
-                    ]);
+                    appendChildren(layoutContainerElement, [soeknadGjelderTypeElement, soeknadGjelderBrukTiltaksformaalElement]);
 
                     // Rolleendringer
                     appendChildren(layoutContainerElement, [rolleendringerElement]);
 
                     // Endring meldt av
                     appendChildren(layoutContainerElement, [endringMeldtAvElement, endringMeldtAvAdresseElement, endringMeldtAvKontaktpersonElement]);
+
+                    // Erklæring
+                    appendChildren(layoutContainerElement, [erklaeringHeaderElement, erklaeringHeaderDescriptionElement]);
 
                     // Append the validation feedback list element if there are validation messages
                     appendChildren(layoutContainerElement, [validationFeedbackListElement]);

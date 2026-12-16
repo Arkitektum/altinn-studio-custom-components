@@ -12,8 +12,8 @@ const component = {
     resourceBindings: {
         endringAvRolleIByggesaken: { title: "Endring av rolle" },
         kommunensSaksnummer: { title: "Saksnummer" },
+        subheader: { title: "etter byggesakforskriften" },
         gjelderFraDato: { title: "Gjelder fra" },
-        soeknadGjelderHeader: { title: "Søknaden gjelder" },
         soeknadGjelderType: { title: "Type" },
         soeknadGjelderBrukTiltaksformaal: { title: "Formål" },
         rolleendringer: { title: "Rolleendringer" },
@@ -24,7 +24,8 @@ const component = {
         endringMeldtAv: { title: "Meldt av" },
         endringMeldtAvNavn: { title: "Navn" },
         endringMeldtAvAdresse: { title: "Adresse" },
-        endringMeldtAvKontaktperson: { title: "Kontaktperson" }
+        endringMeldtAvKontaktperson: { title: "Kontaktperson" },
+        erklaering: { title: "Erklæring", description: "Innmelder erklærer" }
     },
     resourceValues: {
         data: {
@@ -62,14 +63,35 @@ function attributes(rendered: HTMLElement) {
 }
 
 describe("the headers", () => {
-    it("puts the form at h1 and Søknaden gjelder at h2, either of which a caller can change", () => {
+    it("puts the form at h1 and Erklæring at h2, either of which a caller can change", () => {
         expect(attributes(renderers.renderEndringAvRolleIByggesakenHeader(component))).toMatchObject({
             tagName: "custom-header-text",
             size: "h1",
             resourceBindings: { title: "Endring av rolle" }
         });
-        expect(attributes(renderers.renderSoeknadGjelderHeader(component)).size).toBe("h2");
-        expect(attributes(renderers.renderSoeknadGjelderHeader(component, "h3")).size).toBe("h3");
+        expect(attributes(renderers.renderEndringAvRolleIByggesakenHeader(component, "h2")).size).toBe("h2");
+        expect(attributes(renderers.renderErklaeringHeader(component))).toMatchObject({
+            tagName: "custom-header-text",
+            size: "h2",
+            resourceBindings: { title: "Erklæring" }
+        });
+        expect(attributes(renderers.renderErklaeringHeader(component, "h3")).size).toBe("h3");
+    });
+
+    it("shows the subheader under the form header as a paragraph", () => {
+        expect(attributes(renderers.renderEndringAvRolleIByggesakenSubheader(component))).toMatchObject({
+            tagName: "custom-paragraph-text",
+            resourceBindings: { title: "etter byggesakforskriften" }
+        });
+    });
+});
+
+describe("the declaration", () => {
+    it("shows the description under the Erklæring header as a paragraph", () => {
+        expect(attributes(renderers.renderErklaeringHeaderDescription(component))).toMatchObject({
+            tagName: "custom-paragraph-text",
+            resourceBindings: { title: "Innmelder erklærer" }
+        });
     });
 });
 
