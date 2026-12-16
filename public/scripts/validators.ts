@@ -12,21 +12,15 @@ import ValidationMessages from "../../src/classes/system-classes/ValidationMessa
 import { getDataModels, getLayoutCode, getTextResources } from "./localStorage.ts";
 
 // Global functions
+import { ALTINN_RESOURCE_BINDINGS, READ_BY_EVERY_APP, READ_WHEN_PRESENT, getAltinnAnsweredTextIds } from "../../src/functions/textUsageRules.ts";
 import { getDefaultValueForResource } from "./textResourceGetters.ts";
 import { instantiateComponent } from "../../src/functions/componentHelpers.ts";
 
-// Altinn-specific resource bindings used across validation logic
-const ALTINN_RESOURCE_BINDINGS = ["signing.summary.title.override", "signing.summary.title", "pdfPreviewText", "appOwner", "appName"];
-
-// The ids Altinn reads in every app without a layout naming them: the PDF's preview notice and the app's owner and name.
-const READ_BY_EVERY_APP = new Set(["pdfPreviewText", "appOwner", "appName"]);
-
-// The ids Altinn reads only in an app that has them, so an app without them is not missing anything: the logo's address
-// and its alternative text, read when applicationmetadata.json takes the logo from the text resources.
-const READ_WHEN_PRESENT = new Set(["appLogo.url", "appLogo.altText"]);
-
 // The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
 const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);
+
+// Every id Altinn answers itself, by the rules the package also publishes as dist/textUsageRules.json.
+const ALTINN_ANSWERED_TEXT_IDS: Set<string> = new Set(getAltinnAnsweredTextIds(appFrontendTextKeys.keys));
 
 /**
  * Whether a binding on one of Altinn's own components names a text resource rather than being the text itself.
@@ -60,7 +54,7 @@ export function isAppFrontendTextKey(id: string) {
  * @returns {boolean}
  */
 export function isAltinnAnsweredTextId(id: string) {
-    return ALTINN_RESOURCE_BINDINGS.includes(id) || READ_WHEN_PRESENT.has(id) || isAppFrontendTextKey(id);
+    return ALTINN_ANSWERED_TEXT_IDS.has(id);
 }
 
 /**

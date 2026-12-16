@@ -195,6 +195,7 @@ For the full list of components, with examples, see the documentation site:
 | `resource.<lang>.json` for `nb`, `nn` and `en`, and `resources.json` | `./resources/<lang>.json` and `./resources.json` | The default text resources, per language and all languages in one file                  |
 | `dataModelBindingKeys.json`                                          | `./dataModelBindingKeys.json`                    | The `dataModelBindings` keys each component reads, see below                            |
 | `resourceBindingDefaults.json`                                       | `./resourceBindingDefaults.json`                 | The default text for each `resourceBindings` key each component reads, see below        |
+| `textUsageRules.json`                                                | `./textUsageRules.json`                          | The text ids an app's text is in use for without a layout naming them, see below        |
 | `layout.schema.json`                                                 | `./layout.schema.json`                           | The schema for app layout files, see [step 6](#6-optional-editor-help-for-layout-files) |
 
 ### `dataModelBindingKeys.json`
@@ -234,6 +235,24 @@ One entry for each component, with every `resourceBindings` key it reads, writte
 ```
 
 The docs gallery checks the defaults its examples list against it. Keys named after the data, such as the per-type headings of `custom-grouplist-utfall-svar-type`, are not included.
+
+### `textUsageRules.json`
+
+The rules for when an app's text is in use without any layout naming its id:
+
+- `answeredByAltinn`: ids Altinn reads itself, such as `appName` and `appLogo.url`, and the keys app-frontend has texts of its own for
+- `formDataResourceIdPatterns`: for each component that builds text ids from its form data, the pattern of those ids, as a regular expression's source. They count only in an app that places that component.
+
+```json
+{
+    "answeredByAltinn": ["appLogo.altText", "appLogo.url", "appName", "..."],
+    "formDataResourceIdPatterns": {
+        "custom-grouplist-utfall-svar-type": "^resource\\.utfallBesvarelse\\.utfallSvar\\.[^.]+\\.header$"
+    }
+}
+```
+
+The text id that is a page's name is in use as well, since Altinn shows it as that page's title, but page names differ per app, so they are not in the file. The Resource usage page of the Statistics dashboard uses the same rules, and the editor extensions read the file from the app's installed package.
 
 ### `layout.schema.json`
 
