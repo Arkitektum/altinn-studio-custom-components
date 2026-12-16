@@ -378,6 +378,10 @@
             "value": "Endring"
         },
         {
+            "id": "resource.endringAvRolleIByggesaken.erklaering.description",
+            "value": "Innmelder erklærer at innhaldet i skjemaet er korrekt, at involverte partar er informert og mottek ein kopi av innsendinga."
+        },
+        {
             "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
             "value": "Endringa gjeld frå"
         },
@@ -432,6 +436,10 @@
         {
             "id": "resource.erklaeringerOmAnsvarsrettFraAnsvarligSoeker.title",
             "value": "Erklæring om ansvarsrett frå ansvarleg søkar og signering"
+        },
+        {
+            "id": "resource.etterSak10Byggesakforskriften12-6.title",
+            "value": "etter (SAK10) byggesakforskriften §12-6"
         },
         {
             "id": "resource.ettersending.title",

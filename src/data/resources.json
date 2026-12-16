@@ -753,6 +753,14 @@
         }
     },
     {
+        "id": "resource.endringAvRolleIByggesaken.erklaering.description",
+        "values": {
+            "nb": "Innmelder erklærer at innholdet i skjemaet er korrekt, at involverte parter er informert og mottar en kopi av innsendingen.",
+            "nn": "Innmelder erklærer at innhaldet i skjemaet er korrekt, at involverte partar er informert og mottek ein kopi av innsendinga.",
+            "en": "The reporter declares that the content of the form is correct, that the involved parties are informed and receive a copy of the submission."
+        }
+    },
+    {
         "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
         "values": {
             "nb": "Endringen gjelder fra",
@@ -862,6 +870,14 @@
             "nb": "Erklæring om ansvarsrett fra ansvarlig søker og signering",
             "nn": "Erklæring om ansvarsrett frå ansvarleg søkar og signering",
             "en": "Declaration of responsibility from the responsible applicant and signing"
+        }
+    },
+    {
+        "id": "resource.etterSak10Byggesakforskriften12-6.title",
+        "values": {
+            "nb": "etter (SAK10) byggesakforskriften §12-6",
+            "nn": "etter (SAK10) byggesakforskriften §12-6",
+            "en": "pursuant to (SAK10) the building case regulations §12-6"
         }
     },
     {

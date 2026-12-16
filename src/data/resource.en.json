@@ -378,6 +378,10 @@
             "value": "Change"
         },
         {
+            "id": "resource.endringAvRolleIByggesaken.erklaering.description",
+            "value": "The reporter declares that the content of the form is correct, that the involved parties are informed and receive a copy of the submission."
+        },
+        {
             "id": "resource.endringAvRolleIByggesaken.gjelderFraDato.title",
             "value": "The change applies from"
         },
@@ -432,6 +436,10 @@
         {
             "id": "resource.erklaeringerOmAnsvarsrettFraAnsvarligSoeker.title",
             "value": "Declaration of responsibility from the responsible applicant and signing"
+        },
+        {
+            "id": "resource.etterSak10Byggesakforskriften12-6.title",
+            "value": "pursuant to (SAK10) the building case regulations §12-6"
         },
         {
             "id": "resource.ettersending.title",
