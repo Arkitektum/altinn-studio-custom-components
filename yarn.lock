@@ -4867,12 +4867,12 @@ __metadata:
   linkType: hard
 
 "enhanced-resolve@npm:^5.27.0":
-  version: 5.27.2
-  resolution: "enhanced-resolve@npm:5.27.2"
+  version: 5.27.3
+  resolution: "enhanced-resolve@npm:5.27.3"
   dependencies:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
-  checksum: 10c0/b7a071da3866549b688a8283406f6a3416147a7394157f231177e09a407086f390adbe5ef28be33d81483ce14aa1c6d5c47149c5a1fd75db6a17bdd211bb9246
+  checksum: 10c0/6eb5548c36ce22557ff30a1f59cd78cb8c72e98cc64f61fc93e360d772b004dbd84d73ae4b32da9583527be0dfe8385d01cedd55819891b616aa06108fdbcbea
   languageName: node
   linkType: hard
 
