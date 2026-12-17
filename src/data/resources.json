@@ -590,7 +590,8 @@
             "nb": "Nasjonal arealplan-ID",
             "nn": "Nasjonal arealplan-ID",
             "en": "National land use plan ID"
-        }
+        },
+        "replacedBy": "resource.nasjonalArealplanId.title"
     },
     {
         "id": "resource.dispensasjonOversikt.dispensasjon.bestemmelserType.title",
@@ -1140,7 +1141,7 @@
         "id": "resource.fristForUttalelser.title",
         "values": {
             "nb": "Frist for uttalelser",
-            "nn": "Frist for uttale",
+            "nn": "Frist for fråsegn",
             "en": "Deadline for statements"
         }
     },
@@ -1409,6 +1410,14 @@
         }
     },
     {
+        "id": "resource.hvaErHensiktenMedPlanarbeidet.title",
+        "values": {
+            "nb": "Hva er hensikten med planarbeidet?",
+            "nn": "Kva er føremålet med planarbeidet?",
+            "en": "What is the purpose of the planning work?"
+        }
+    },
+    {
         "id": "resource.hvaErHensiktenMedPlanendringen.title",
         "values": {
             "nb": "Hva er hensikten med planendringen?",
@@ -1486,6 +1495,14 @@
             "nb": "Illustrasjon",
             "nn": "Illustrasjon",
             "en": "Illustration"
+        }
+    },
+    {
+        "id": "resource.informasjonOmPlanarbeidet.title",
+        "values": {
+            "nb": "Informasjon om planarbeidet",
+            "nn": "Informasjon om planarbeidet",
+            "en": "Information about the planning work"
         }
     },
     {
@@ -1950,6 +1967,14 @@
             "nb": "Nærmere beskrivelse av endringen",
             "nn": "Nærare skildring av endringa",
             "en": "Further description of the change"
+        }
+    },
+    {
+        "id": "resource.nasjonalArealplanId.title",
+        "values": {
+            "nb": "Nasjonal arealplan-ID",
+            "nn": "Nasjonal arealplan-ID",
+            "en": "National land use plan ID"
         }
     },
     {
@@ -3407,6 +3432,14 @@
             "nb": "Varmesystem",
             "nn": "Varmesystem",
             "en": "Heating system"
+        }
+    },
+    {
+        "id": "resource.varseldato.title",
+        "values": {
+            "nb": "Varseldato",
+            "nn": "Varseldato",
+            "en": "Notification date"
         }
     },
     {

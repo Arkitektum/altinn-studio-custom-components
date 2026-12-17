@@ -706,6 +706,10 @@
             "value": "What is changing, and why?"
         },
         {
+            "id": "resource.hvaErHensiktenMedPlanarbeidet.title",
+            "value": "What is the purpose of the planning work?"
+        },
+        {
             "id": "resource.hvaErHensiktenMedPlanendringen.title",
             "value": "What is the purpose of the plan change?"
         },
@@ -744,6 +748,10 @@
         {
             "id": "resource.illustrasjon.title",
             "value": "Illustration"
+        },
+        {
+            "id": "resource.informasjonOmPlanarbeidet.title",
+            "value": "Information about the planning work"
         },
         {
             "id": "resource.informasjonTilSaksystem.title",
@@ -976,6 +984,10 @@
         {
             "id": "resource.naermereBeskrivelseAvEndringen.title",
             "value": "Further description of the change"
+        },
+        {
+            "id": "resource.nasjonalArealplanId.title",
+            "value": "National land use plan ID"
         },
         {
             "id": "resource.navn.title",
@@ -1704,6 +1716,10 @@
         {
             "id": "resource.varmesystem.title",
             "value": "Heating system"
+        },
+        {
+            "id": "resource.varseldato.title",
+            "value": "Notification date"
         },
         {
             "id": "resource.varsler-herved.header",

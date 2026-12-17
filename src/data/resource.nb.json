@@ -706,6 +706,10 @@
             "value": "Hva endres, og hvorfor?"
         },
         {
+            "id": "resource.hvaErHensiktenMedPlanarbeidet.title",
+            "value": "Hva er hensikten med planarbeidet?"
+        },
+        {
             "id": "resource.hvaErHensiktenMedPlanendringen.title",
             "value": "Hva er hensikten med planendringen?"
         },
@@ -744,6 +748,10 @@
         {
             "id": "resource.illustrasjon.title",
             "value": "Illustrasjon"
+        },
+        {
+            "id": "resource.informasjonOmPlanarbeidet.title",
+            "value": "Informasjon om planarbeidet"
         },
         {
             "id": "resource.informasjonTilSaksystem.title",
@@ -976,6 +984,10 @@
         {
             "id": "resource.naermereBeskrivelseAvEndringen.title",
             "value": "Nærmere beskrivelse av endringen"
+        },
+        {
+            "id": "resource.nasjonalArealplanId.title",
+            "value": "Nasjonal arealplan-ID"
         },
         {
             "id": "resource.navn.title",
@@ -1704,6 +1716,10 @@
         {
             "id": "resource.varmesystem.title",
             "value": "Varmesystem"
+        },
+        {
+            "id": "resource.varseldato.title",
+            "value": "Varseldato"
         },
         {
             "id": "resource.varsler-herved.header",

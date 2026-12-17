@@ -571,7 +571,7 @@
         },
         {
             "id": "resource.fristForUttalelser.title",
-            "value": "Frist for uttale"
+            "value": "Frist for fråsegn"
         },
         {
             "id": "resource.ftbId.title",
@@ -706,6 +706,10 @@
             "value": "Kva endrast, og kvifor?"
         },
         {
+            "id": "resource.hvaErHensiktenMedPlanarbeidet.title",
+            "value": "Kva er føremålet med planarbeidet?"
+        },
+        {
             "id": "resource.hvaErHensiktenMedPlanendringen.title",
             "value": "Kva er føremålet med planendringa?"
         },
@@ -744,6 +748,10 @@
         {
             "id": "resource.illustrasjon.title",
             "value": "Illustrasjon"
+        },
+        {
+            "id": "resource.informasjonOmPlanarbeidet.title",
+            "value": "Informasjon om planarbeidet"
         },
         {
             "id": "resource.informasjonTilSaksystem.title",
@@ -976,6 +984,10 @@
         {
             "id": "resource.naermereBeskrivelseAvEndringen.title",
             "value": "Nærare skildring av endringa"
+        },
+        {
+            "id": "resource.nasjonalArealplanId.title",
+            "value": "Nasjonal arealplan-ID"
         },
         {
             "id": "resource.navn.title",
@@ -1704,6 +1716,10 @@
         {
             "id": "resource.varmesystem.title",
             "value": "Varmesystem"
+        },
+        {
+            "id": "resource.varseldato.title",
+            "value": "Varseldato"
         },
         {
             "id": "resource.varsler-herved.header",
