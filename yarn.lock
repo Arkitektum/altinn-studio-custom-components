@@ -29,6 +29,7 @@ __metadata:
     "@lezer/highlight": "npm:^1.2.5"
     "@microsoft/eslint-formatter-sarif": "npm:^3.1.0"
     ajv: "npm:^8.20.0"
+    babel-jest: "npm:^30.5.2"
     babel-loader: "npm:^10.1.1"
     codemirror: "npm:^6.0.2"
     copyfiles: "npm:^2.4.1"
@@ -3732,7 +3733,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"babel-jest@npm:30.5.2":
+"babel-jest@npm:30.5.2, babel-jest@npm:^30.5.2":
   version: 30.5.2
   resolution: "babel-jest@npm:30.5.2"
   dependencies:
