@@ -38,6 +38,14 @@
             "value": "The document is a preview"
         },
         {
+            "id": "resource.aapneKvittering.title",
+            "value": "Open receipt"
+        },
+        {
+            "id": "resource.aapnePaabegyntUttalelse.title",
+            "value": "Open started statement"
+        },
+        {
             "id": "resource.administrativEnhet.title",
             "value": "Administrative unit"
         },
@@ -168,6 +176,10 @@
         {
             "id": "resource.avloep.title",
             "value": "Wastewater"
+        },
+        {
+            "id": "resource.begrensetHoeringAvEndringAvReguleringsplan.title",
+            "value": "Limited hearing of changes to the regulation plan"
         },
         {
             "id": "resource.begrunnelse.fordeler.title",
@@ -498,6 +510,10 @@
             "value": "Cover letter"
         },
         {
+            "id": "resource.foreleggingAvEndringAvReguleringsplanEtterForenkletBehandling.title",
+            "value": "Submission of changes to the regulation plan after simplified processing"
+        },
+        {
             "id": "resource.foreliggerSentralGodkjenning.title",
             "value": "Central approval exists"
         },
@@ -514,6 +530,10 @@
             "value": "\"As-built\" drawings and/or documentation of the project's location are attached to the application."
         },
         {
+            "id": "resource.forholdetTilOverordnetPlanOgGjeldendeReguleringsplaner.title",
+            "value": "Relationship to the overarching plan and applicable zoning plans"
+        },
+        {
             "id": "resource.formaal.title",
             "value": "Purpose"
         },
@@ -522,8 +542,24 @@
             "value": "Plan proponent"
         },
         {
+            "id": "resource.forslagTilPlanprogram.title",
+            "value": "Proposal for the planning program"
+        },
+        {
             "id": "resource.fraSluttbrukersystem.title",
             "value": "From end-user system"
+        },
+        {
+            "id": "resource.fristenForAaSendeUttalelseEr.title",
+            "value": "The deadline for submitting a statement is"
+        },
+        {
+            "id": "resource.fristenForUttalelseGaattUt.title",
+            "value": "The deadline for the statement has passed"
+        },
+        {
+            "id": "resource.fristenForUttalelserErGaatUt.title",
+            "value": "The deadline for statements has passed"
         },
         {
             "id": "resource.fristForUttalelser.title",
@@ -546,6 +582,10 @@
             "value": "Function"
         },
         {
+            "id": "resource.gaaTilbake.title",
+            "value": "Go back"
+        },
+        {
             "id": "resource.generelleVilkaar.beroererArbeidsplasser.title",
             "value": "Does the project affect existing or future workplaces?"
         },
@@ -560,6 +600,14 @@
         {
             "id": "resource.giSamtykke.title",
             "value": "Give consent"
+        },
+        {
+            "id": "resource.giUttalelseLikevel.title",
+            "value": "Provide statement anyway"
+        },
+        {
+            "id": "resource.gjeldendeReguleringsplaner.title",
+            "value": "Applicable zoning plans"
         },
         {
             "id": "resource.gjennomfoeringsplan.description",
@@ -606,6 +654,14 @@
             "value": "Open deviations have been reported to the municipality"
         },
         {
+            "id": "resource.harDuSpoersmaalTilPlanarbeidet.title",
+            "value": "Do you have questions about the planning work?"
+        },
+        {
+            "id": "resource.harDuSpoersmaalTilPlanforslagetEllerProsessenVidere.title",
+            "value": "Do you have questions about the planning proposal or the process going forward?"
+        },
+        {
             "id": "resource.harIngenAvvik.title",
             "value": "No deviations have been found"
         },
@@ -622,8 +678,28 @@
             "value": "The plan proposal is attached to this message. In addition, the full plan proposal is available online:"
         },
         {
+            "id": "resource.hoeringOgOffentligEttersynAvEndringAvReguleringsplan.title",
+            "value": "Hearing and public inspection of changes to the regulation plan"
+        },
+        {
+            "id": "resource.hoeringOgOffentligEttersynAvNyKommuneplan.title",
+            "value": "Hearing and public inspection of the new municipal plan"
+        },
+        {
+            "id": "resource.hoeringOgOffentligEttersynAvOpphevingAvReguleringsplan.title",
+            "value": "Hearing and public inspection of the repeal of the regulation plan"
+        },
+        {
             "id": "resource.hovedinnsendingsnummer.title",
             "value": "Main submission number"
+        },
+        {
+            "id": "resource.hvaEndresOgHvorfor.title",
+            "value": "What is changing, and why?"
+        },
+        {
+            "id": "resource.hvaErHensiktenMedPlanendringen.title",
+            "value": "What is the purpose of the plan change?"
         },
         {
             "id": "resource.hvaGaarPlanforslagetUtPaa.title",
@@ -646,6 +722,10 @@
             "value": "What happens next?"
         },
         {
+            "id": "resource.hvorFinnerDuDokumenteneISaken.title",
+            "value": "Where can you find the documents in the case?"
+        },
+        {
             "id": "resource.hvorFinnerDuPlanforslaget.title",
             "value": "Where can you find the plan proposal?"
         },
@@ -660,6 +740,10 @@
         {
             "id": "resource.informasjonTilSaksystem.title",
             "value": "Information to the case management system"
+        },
+        {
+            "id": "resource.innsending.title",
+            "value": "Submission"
         },
         {
             "id": "resource.instansinfo.title",
@@ -688,6 +772,10 @@
         {
             "id": "resource.kommentarerTilUttalelser.title",
             "value": "Comments on statements"
+        },
+        {
+            "id": "resource.kommentarTilNabovarselet.title",
+            "value": "Comment on the neighbor notice"
         },
         {
             "id": "resource.kommune.title",
@@ -802,6 +890,10 @@
             "value": "Ground requirements"
         },
         {
+            "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
+            "value": "Read more about how we handle your personal data."
+        },
+        {
             "id": "resource.lovreferanse.title",
             "value": "Legal reference"
         },
@@ -818,6 +910,10 @@
             "value": "Participation"
         },
         {
+            "id": "resource.merInformasjon.title",
+            "value": "More information"
+        },
+        {
             "id": "resource.merknaderNabovarsel.header",
             "value": "Do you have comments on the neighbour notification?"
         },
@@ -826,8 +922,16 @@
             "value": "Comments on the neighbour notification can be submitted via Altinn or sent to the applicant:"
         },
         {
+            "id": "resource.merknadTilNabovarselet.title",
+            "value": "Comment on the neighbor notice"
+        },
+        {
             "id": "resource.midlertidigBrukstillatelse.title",
             "value": "Temporary occupancy permit"
+        },
+        {
+            "id": "resource.minKontaktinformasjon.title",
+            "value": "My contact information"
         },
         {
             "id": "resource.mottakere.title",
@@ -844,6 +948,10 @@
         {
             "id": "resource.naboGjenboer.title",
             "value": "Neighbour notification with attachments has been sent to the following neighbours"
+        },
+        {
+            "id": "resource.nabovarseletErMottattAv.title",
+            "value": "The neighbor notice has been received by"
         },
         {
             "id": "resource.nabovarsling.title",
@@ -982,6 +1090,10 @@
             "value": "Plan name"
         },
         {
+            "id": "resource.planomraadet.title",
+            "value": "The planning area"
+        },
+        {
             "id": "resource.plantype.title",
             "value": "Plan type"
         },
@@ -992,6 +1104,10 @@
         {
             "id": "resource.privatpersjon.title",
             "value": "Private person"
+        },
+        {
+            "id": "resource.proevIgjen.title",
+            "value": "Try again"
         },
         {
             "id": "resource.prosjekt.title",
@@ -1226,6 +1342,10 @@
             "value": "Zoning plan"
         },
         {
+            "id": "resource.reguleringsplanforslag.title",
+            "value": "Regulation plan proposal"
+        },
+        {
             "id": "resource.respons.merknadMottattDato.title",
             "value": "Comment received"
         },
@@ -1266,6 +1386,10 @@
             "value": "Technical information used by the case management system"
         },
         {
+            "id": "resource.samarbeidMedStatligeOgRegionaleMyndigheter.title",
+            "value": "Collaboration with national and regional authorities"
+        },
+        {
             "id": "resource.samlefilMottatteUttalelser.title",
             "value": "Collected file of received statements"
         },
@@ -1294,6 +1418,14 @@
             "value": "The responsible contractor confirms that the execution complies with the production documentation."
         },
         {
+            "id": "resource.sendInnSvarPaaNabovarsel.title",
+            "value": "Submit response to the neighbor notice"
+        },
+        {
+            "id": "resource.sendInnUttalelse.title",
+            "value": "Submit statement"
+        },
+        {
             "id": "resource.seOgGodkjennByggesoeknad.title",
             "value": "View and approve building application"
         },
@@ -1304,6 +1436,10 @@
         {
             "id": "resource.signering.title",
             "value": "Signing"
+        },
+        {
+            "id": "resource.signerOgSendInnUttalelsen.title",
+            "value": "Sign and submit the statement"
         },
         {
             "id": "resource.sikkerhetsnivaa.bekreftelseInnen.title",
@@ -1332,6 +1468,10 @@
         {
             "id": "resource.skjema.title",
             "value": "Form"
+        },
+        {
+            "id": "resource.skrivDinUttalelseOm.title",
+            "value": "Write your statement about"
         },
         {
             "id": "resource.sluttrapport.title",
@@ -1418,6 +1558,10 @@
             "value": "Permit date"
         },
         {
+            "id": "resource.tilOffentligeMyndigheter.title",
+            "value": "To public authorities"
+        },
+        {
             "id": "resource.tilstrekkeligSikkerhet.title",
             "value": "Does the project have an adequate safety level to be taken into use?"
         },
@@ -1452,6 +1596,10 @@
         {
             "id": "resource.trueText.default",
             "value": "Yes"
+        },
+        {
+            "id": "resource.trykkHerForAaGiUttalelse.title",
+            "value": "Click here to give a statement"
         },
         {
             "id": "resource.typeArbeider.title",
@@ -1492,6 +1640,10 @@
         {
             "id": "resource.uttalelse.title",
             "value": "Statement"
+        },
+        {
+            "id": "resource.uttalelseTilReguleringsplanforslaget.title",
+            "value": "Statement on the regulation plan proposal"
         },
         {
             "id": "resource.vaarRef.title",

@@ -72,6 +72,22 @@
         }
     },
     {
+        "id": "resource.aapneKvittering.title",
+        "values": {
+            "nb": "Åpne kvittering",
+            "nn": "Opne kvittering",
+            "en": "Open receipt"
+        }
+    },
+    {
+        "id": "resource.aapnePaabegyntUttalelse.title",
+        "values": {
+            "nb": "Åpne påbegynt uttalelse",
+            "nn": "Opne påbyrja uttale",
+            "en": "Open started statement"
+        }
+    },
+    {
         "id": "resource.administrativEnhet.title",
         "values": {
             "nb": "Administrativ enhet",
@@ -333,6 +349,14 @@
             "nb": "Avløp",
             "nn": "Avløp",
             "en": "Wastewater"
+        }
+    },
+    {
+        "id": "resource.begrensetHoeringAvEndringAvReguleringsplan.title",
+        "values": {
+            "nb": "Begrenset høring av endring av reguleringsplan",
+            "nn": "Avgrensa høyring av endring av reguleringsplan",
+            "en": "Limited hearing of changes to the regulation plan"
         }
     },
     {
@@ -993,6 +1017,14 @@
         }
     },
     {
+        "id": "resource.foreleggingAvEndringAvReguleringsplanEtterForenkletBehandling.title",
+        "values": {
+            "nb": "Forelegging av endring av reguleringsplan etter forenklet behandling",
+            "nn": "Førelegging av endring av reguleringsplan etter forenkla behandling",
+            "en": "Submission of changes to the regulation plan after simplified processing"
+        }
+    },
+    {
         "id": "resource.foreliggerSentralGodkjenning.title",
         "values": {
             "nb": "Foreligger sentral godkjenning",
@@ -1025,6 +1057,14 @@
         }
     },
     {
+        "id": "resource.forholdetTilOverordnetPlanOgGjeldendeReguleringsplaner.title",
+        "values": {
+            "nb": "Forholdet til overordnet plan og gjeldende reguleringsplaner",
+            "nn": "Forholdet til overordna plan og gjeldande reguleringsplanar",
+            "en": "Relationship to the overarching plan and applicable zoning plans"
+        }
+    },
+    {
         "id": "resource.formaal.title",
         "values": {
             "nb": "Formål",
@@ -1041,11 +1081,43 @@
         }
     },
     {
+        "id": "resource.forslagTilPlanprogram.title",
+        "values": {
+            "nb": "Forslag til planprogram",
+            "nn": "Førespurnad til planprogram",
+            "en": "Proposal for the planning program"
+        }
+    },
+    {
         "id": "resource.fraSluttbrukersystem.title",
         "values": {
             "nb": "Fra sluttbrukersystem",
             "nn": "Frå sluttbrukarsystem",
             "en": "From end-user system"
+        }
+    },
+    {
+        "id": "resource.fristenForAaSendeUttalelseEr.title",
+        "values": {
+            "nb": "Fristen for å sende uttalelse er",
+            "nn": "Fristen for å sende fråsegn er",
+            "en": "The deadline for submitting a statement is"
+        }
+    },
+    {
+        "id": "resource.fristenForUttalelseGaattUt.title",
+        "values": {
+            "nb": "Fristen for uttalelse er gått ut",
+            "nn": "Fristen for uttalelse er gått ut",
+            "en": "The deadline for the statement has passed"
+        }
+    },
+    {
+        "id": "resource.fristenForUttalelserErGaatUt.title",
+        "values": {
+            "nb": "Fristen for uttalelser er gått ut",
+            "nn": "Fristen for uttaler er gått ut",
+            "en": "The deadline for statements has passed"
         }
     },
     {
@@ -1089,6 +1161,14 @@
         }
     },
     {
+        "id": "resource.gaaTilbake.title",
+        "values": {
+            "nb": "Gå tilbake",
+            "nn": "Gå tilbake",
+            "en": "Go back"
+        }
+    },
+    {
         "id": "resource.generelleVilkaar.beroererArbeidsplasser.title",
         "values": {
             "nb": "Berører tiltaket eksisterende eller fremtidige arbeidsplasser?",
@@ -1118,6 +1198,22 @@
             "nb": "Gi samtykke",
             "nn": "Gje samtykke",
             "en": "Give consent"
+        }
+    },
+    {
+        "id": "resource.giUttalelseLikevel.title",
+        "values": {
+            "nb": "Gi uttalelse likevel",
+            "nn": "Gje uttale likevel",
+            "en": "Provide statement anyway"
+        }
+    },
+    {
+        "id": "resource.gjeldendeReguleringsplaner.title",
+        "values": {
+            "nb": "Gjeldende reguleringsplaner",
+            "nn": "Gjeldande reguleringsplanar",
+            "en": "Applicable zoning plans"
         }
     },
     {
@@ -1209,6 +1305,22 @@
         }
     },
     {
+        "id": "resource.harDuSpoersmaalTilPlanarbeidet.title",
+        "values": {
+            "nb": "Har du spørsmål til planarbeidet?",
+            "nn": "Har du spørsmål til planarbeidet?",
+            "en": "Do you have questions about the planning work?"
+        }
+    },
+    {
+        "id": "resource.harDuSpoersmaalTilPlanforslagetEllerProsessenVidere.title",
+        "values": {
+            "nb": "Har du spørsmål til planforslaget eller prosessen videre?",
+            "nn": "Har du spørsmål til planforslaget eller prosessen vidare?",
+            "en": "Do you have questions about the planning proposal or the process going forward?"
+        }
+    },
+    {
         "id": "resource.harIngenAvvik.title",
         "values": {
             "nb": "Ingen avvik er funnet",
@@ -1241,11 +1353,51 @@
         }
     },
     {
+        "id": "resource.hoeringOgOffentligEttersynAvEndringAvReguleringsplan.title",
+        "values": {
+            "nb": "Høring og offentlig ettersyn av endring av reguleringsplan",
+            "nn": "Høyring og offentleg ettersyn av endring av reguleringsplan",
+            "en": "Hearing and public inspection of changes to the regulation plan"
+        }
+    },
+    {
+        "id": "resource.hoeringOgOffentligEttersynAvNyKommuneplan.title",
+        "values": {
+            "nb": "Høring og offentlig ettersyn av ny kommuneplan",
+            "nn": "Høyring og offentleg ettersyn av ny kommuneplan",
+            "en": "Hearing and public inspection of the new municipal plan"
+        }
+    },
+    {
+        "id": "resource.hoeringOgOffentligEttersynAvOpphevingAvReguleringsplan.title",
+        "values": {
+            "nb": "Høring og offentlig ettersyn av oppheving av reguleringsplan",
+            "nn": "Høyring og offentleg ettersyn av oppheving av reguleringsplan",
+            "en": "Hearing and public inspection of the repeal of the regulation plan"
+        }
+    },
+    {
         "id": "resource.hovedinnsendingsnummer.title",
         "values": {
             "nb": "Hovedinnsendingsnummer",
             "nn": "Hovudinnsendingsnummer",
             "en": "Main submission number"
+        }
+    },
+    {
+        "id": "resource.hvaEndresOgHvorfor.title",
+        "values": {
+            "nb": "Hva endres, og hvorfor?",
+            "nn": "Kva endrast, og kvifor?",
+            "en": "What is changing, and why?"
+        }
+    },
+    {
+        "id": "resource.hvaErHensiktenMedPlanendringen.title",
+        "values": {
+            "nb": "Hva er hensikten med planendringen?",
+            "nn": "Kva er føremålet med planendringa?",
+            "en": "What is the purpose of the plan change?"
         }
     },
     {
@@ -1289,6 +1441,14 @@
         }
     },
     {
+        "id": "resource.hvorFinnerDuDokumenteneISaken.title",
+        "values": {
+            "nb": "Hvor finner du dokumentene i saken?",
+            "nn": "Kor finn du dokumenta i saka?",
+            "en": "Where can you find the documents in the case?"
+        }
+    },
+    {
         "id": "resource.hvorFinnerDuPlanforslaget.title",
         "values": {
             "nb": "Hvor finner du planforslaget?",
@@ -1318,6 +1478,14 @@
             "nb": "Informasjon til sakssystem",
             "nn": "Informasjon til sakssystem",
             "en": "Information to the case management system"
+        }
+    },
+    {
+        "id": "resource.innsending.title",
+        "values": {
+            "nb": "Innsending",
+            "nn": "Innsending",
+            "en": "Submission"
         }
     },
     {
@@ -1374,6 +1542,14 @@
             "nb": "Kommentarer til uttalelser",
             "nn": "Kommentarar til uttalelser",
             "en": "Comments on statements"
+        }
+    },
+    {
+        "id": "resource.kommentarTilNabovarselet.title",
+        "values": {
+            "nb": "Kommentar til nabovarselet",
+            "nn": "Kommentar til nabovarselet",
+            "en": "Comment on the neighbor notice"
         }
     },
     {
@@ -1601,6 +1777,14 @@
         }
     },
     {
+        "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
+        "values": {
+            "nb": "Les mer om hvordan vi behandler personopplysningene dine.",
+            "nn": "Les meir om korleis vi behandlar personopplysningane dine.",
+            "en": "Read more about how we handle your personal data."
+        }
+    },
+    {
         "id": "resource.lovreferanse.title",
         "values": {
             "nb": "Lovreferanse",
@@ -1633,6 +1817,14 @@
         }
     },
     {
+        "id": "resource.merInformasjon.title",
+        "values": {
+            "nb": "Mer informasjon",
+            "nn": "Meir informasjon",
+            "en": "More information"
+        }
+    },
+    {
         "id": "resource.merknaderNabovarsel.header",
         "values": {
             "nb": "Har du merknader til nabovarselet?",
@@ -1649,11 +1841,27 @@
         }
     },
     {
+        "id": "resource.merknadTilNabovarselet.title",
+        "values": {
+            "nb": "Merknad til nabovarselet",
+            "nn": "Merknad til nabovarselet",
+            "en": "Comment on the neighbor notice"
+        }
+    },
+    {
         "id": "resource.midlertidigBrukstillatelse.title",
         "values": {
             "nb": "Midlertidig brukstillatelse",
             "nn": "Mellombels bruksløyve",
             "en": "Temporary occupancy permit"
+        }
+    },
+    {
+        "id": "resource.minKontaktinformasjon.title",
+        "values": {
+            "nb": "Min kontaktinformasjon",
+            "nn": "Mi kontaktinformasjon",
+            "en": "My contact information"
         }
     },
     {
@@ -1686,6 +1894,14 @@
             "nb": "Nabovarsel med vedlegg er sendt til følgende naboer",
             "nn": "Nabovarsel med vedlegg er sendt til følgjande naboar",
             "en": "Neighbour notification with attachments has been sent to the following neighbours"
+        }
+    },
+    {
+        "id": "resource.nabovarseletErMottattAv.title",
+        "values": {
+            "nb": "Nabovarselet er mottatt av",
+            "nn": "Nabovarselet er motteke av",
+            "en": "The neighbor notice has been received by"
         }
     },
     {
@@ -1961,6 +2177,14 @@
         }
     },
     {
+        "id": "resource.planomraadet.title",
+        "values": {
+            "nb": "Planområdet",
+            "nn": "Planområdet",
+            "en": "The planning area"
+        }
+    },
+    {
         "id": "resource.plantype.title",
         "values": {
             "nb": "Plantype",
@@ -1982,6 +2206,14 @@
             "nb": "Privatperson",
             "nn": "Privatperson",
             "en": "Private person"
+        }
+    },
+    {
+        "id": "resource.proevIgjen.title",
+        "values": {
+            "nb": "Prøv igjen",
+            "nn": "Prøv igjen",
+            "en": "Try again"
         }
     },
     {
@@ -2449,6 +2681,14 @@
         }
     },
     {
+        "id": "resource.reguleringsplanforslag.title",
+        "values": {
+            "nb": "Reguleringsplanforslag",
+            "nn": "Reguleringsplanforslag",
+            "en": "Regulation plan proposal"
+        }
+    },
+    {
         "id": "resource.respons.merknadMottattDato.title",
         "values": {
             "nb": "Merknad mottatt",
@@ -2529,6 +2769,14 @@
         }
     },
     {
+        "id": "resource.samarbeidMedStatligeOgRegionaleMyndigheter.title",
+        "values": {
+            "nb": "Samarbeid med statlige og regionale myndigheter",
+            "nn": "Samarbeid med statlege og regionale styresmakter",
+            "en": "Collaboration with national and regional authorities"
+        }
+    },
+    {
         "id": "resource.samlefilMottatteUttalelser.title",
         "values": {
             "nb": "Samlefil mottatte uttalelser",
@@ -2585,6 +2833,22 @@
         }
     },
     {
+        "id": "resource.sendInnSvarPaaNabovarsel.title",
+        "values": {
+            "nb": "Send inn svar på nabovarsel",
+            "nn": "Send inn svar på nabovarsel",
+            "en": "Submit response to the neighbor notice"
+        }
+    },
+    {
+        "id": "resource.sendInnUttalelse.title",
+        "values": {
+            "nb": "Send inn uttalelse",
+            "nn": "Send inn uttalelse",
+            "en": "Submit statement"
+        }
+    },
+    {
         "id": "resource.seOgGodkjennByggesoeknad.title",
         "values": {
             "nb": "Se og godkjenn byggesøknad",
@@ -2606,6 +2870,14 @@
             "nb": "Signering",
             "nn": "Signering",
             "en": "Signing"
+        }
+    },
+    {
+        "id": "resource.signerOgSendInnUttalelsen.title",
+        "values": {
+            "nb": "Signer og send inn uttalelsen",
+            "nn": "Signer og send inn uttalen",
+            "en": "Sign and submit the statement"
         }
     },
     {
@@ -2662,6 +2934,14 @@
             "nb": "Skjema",
             "nn": "Skjema",
             "en": "Form"
+        }
+    },
+    {
+        "id": "resource.skrivDinUttalelseOm.title",
+        "values": {
+            "nb": "Skriv din uttalelse om",
+            "nn": "Skriv di uttale om",
+            "en": "Write your statement about"
         }
     },
     {
@@ -2833,6 +3113,14 @@
         }
     },
     {
+        "id": "resource.tilOffentligeMyndigheter.title",
+        "values": {
+            "nb": "Til offentlige myndigheter",
+            "nn": "Til offentlege styresmakter",
+            "en": "To public authorities"
+        }
+    },
+    {
         "id": "resource.tilstrekkeligSikkerhet.title",
         "values": {
             "nb": "Har tiltaket tilstrekkelig sikkerhetsnivå til å tas i bruk?",
@@ -2902,6 +3190,14 @@
             "nb": "Ja",
             "nn": "Ja",
             "en": "Yes"
+        }
+    },
+    {
+        "id": "resource.trykkHerForAaGiUttalelse.title",
+        "values": {
+            "nb": "Trykk her for å gi uttalelse",
+            "nn": "Trykk her for å gje uttale",
+            "en": "Click here to give a statement"
         }
     },
     {
@@ -2983,6 +3279,14 @@
             "nb": "Uttalelse",
             "nn": "Uttale",
             "en": "Statement"
+        }
+    },
+    {
+        "id": "resource.uttalelseTilReguleringsplanforslaget.title",
+        "values": {
+            "nb": "Uttalelse til reguleringsplanforslaget",
+            "nn": "Uttale til reguleringsplanforslaget",
+            "en": "Statement on the regulation plan proposal"
         }
     },
     {
