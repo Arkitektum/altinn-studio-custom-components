@@ -218,6 +218,10 @@
             "value": "Reguleringsplanar som blir råka av planforslaget"
         },
         {
+            "id": "resource.beroertPart.title",
+            "value": "Berørt part"
+        },
+        {
             "id": "resource.beskrivelse.title",
             "value": "Skildring"
         },
@@ -360,6 +364,10 @@
         {
             "id": "resource.eiendom.seksjonsnummer.title",
             "value": "Seksjons-nummer"
+        },
+        {
+            "id": "resource.eiendomBeroertPart.title",
+            "value": "Eigedom berørt part"
         },
         {
             "id": "resource.eiendomByggested.title",
@@ -778,6 +786,10 @@
             "value": "Kommentar til nabovarselet"
         },
         {
+            "id": "resource.kommentarTilPlanvarselet.title",
+            "value": "Kommentar til planvarselet"
+        },
+        {
             "id": "resource.kommune.title",
             "value": "Kommune"
         },
@@ -932,6 +944,10 @@
         {
             "id": "resource.minKontaktinformasjon.title",
             "value": "Mi kontaktinformasjon"
+        },
+        {
+            "id": "resource.mittSvarPaaPlanvarselet.title",
+            "value": "Mitt svar på planvarselet"
         },
         {
             "id": "resource.mottakere.title",
@@ -1100,6 +1116,10 @@
         {
             "id": "resource.planvarsel.title",
             "value": "Planvarsel"
+        },
+        {
+            "id": "resource.planvarseletsReferanse.title",
+            "value": "Planvarselets referanse"
         },
         {
             "id": "resource.privatpersjon.title",
@@ -1536,6 +1556,10 @@
         {
             "id": "resource.stedfesting.title",
             "value": "Stadfesting"
+        },
+        {
+            "id": "resource.svaretGjelder.title",
+            "value": "Svaret gjeld"
         },
         {
             "id": "resource.telefon.title",

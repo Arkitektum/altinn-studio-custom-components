@@ -218,6 +218,10 @@
             "value": "Zoning plans affected by the plan proposal"
         },
         {
+            "id": "resource.beroertPart.title",
+            "value": "Affected party"
+        },
+        {
             "id": "resource.beskrivelse.title",
             "value": "Description"
         },
@@ -360,6 +364,10 @@
         {
             "id": "resource.eiendom.seksjonsnummer.title",
             "value": "Section number"
+        },
+        {
+            "id": "resource.eiendomBeroertPart.title",
+            "value": "Property affected party"
         },
         {
             "id": "resource.eiendomByggested.title",
@@ -778,6 +786,10 @@
             "value": "Comment on the neighbor notice"
         },
         {
+            "id": "resource.kommentarTilPlanvarselet.title",
+            "value": "Comment on the plan notice"
+        },
+        {
             "id": "resource.kommune.title",
             "value": "Municipality"
         },
@@ -932,6 +944,10 @@
         {
             "id": "resource.minKontaktinformasjon.title",
             "value": "My contact information"
+        },
+        {
+            "id": "resource.mittSvarPaaPlanvarselet.title",
+            "value": "My response to the plan notice"
         },
         {
             "id": "resource.mottakere.title",
@@ -1100,6 +1116,10 @@
         {
             "id": "resource.planvarsel.title",
             "value": "Plan notice"
+        },
+        {
+            "id": "resource.planvarseletsReferanse.title",
+            "value": "Reference of the plan notice"
         },
         {
             "id": "resource.privatpersjon.title",
@@ -1536,6 +1556,10 @@
         {
             "id": "resource.stedfesting.title",
             "value": "Georeferencing"
+        },
+        {
+            "id": "resource.svaretGjelder.title",
+            "value": "The answer applies to"
         },
         {
             "id": "resource.telefon.title",

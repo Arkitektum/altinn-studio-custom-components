@@ -432,6 +432,14 @@
         }
     },
     {
+        "id": "resource.beroertPart.title",
+        "values": {
+            "nb": "Berørt part",
+            "nn": "Berørt part",
+            "en": "Affected party"
+        }
+    },
+    {
         "id": "resource.beskrivelse.title",
         "values": {
             "nb": "Beskrivelse",
@@ -718,6 +726,14 @@
             "nb": "Seksjons-nummer",
             "nn": "Seksjons-nummer",
             "en": "Section number"
+        }
+    },
+    {
+        "id": "resource.eiendomBeroertPart.title",
+        "values": {
+            "nb": "Eiendom berørt part",
+            "nn": "Eigedom berørt part",
+            "en": "Property affected party"
         }
     },
     {
@@ -1553,6 +1569,14 @@
         }
     },
     {
+        "id": "resource.kommentarTilPlanvarselet.title",
+        "values": {
+            "nb": "Kommentar til planvarselet",
+            "nn": "Kommentar til planvarselet",
+            "en": "Comment on the plan notice"
+        }
+    },
+    {
         "id": "resource.kommune.title",
         "values": {
             "nb": "Kommune",
@@ -1862,6 +1886,14 @@
             "nb": "Min kontaktinformasjon",
             "nn": "Mi kontaktinformasjon",
             "en": "My contact information"
+        }
+    },
+    {
+        "id": "resource.mittSvarPaaPlanvarselet.title",
+        "values": {
+            "nb": "Mitt svar på planvarselet",
+            "nn": "Mitt svar på planvarselet",
+            "en": "My response to the plan notice"
         }
     },
     {
@@ -2198,6 +2230,14 @@
             "nb": "Planvarsel",
             "nn": "Planvarsel",
             "en": "Plan notice"
+        }
+    },
+    {
+        "id": "resource.planvarseletsReferanse.title",
+        "values": {
+            "nb": "Planvarselets referanse",
+            "nn": "Planvarselets referanse",
+            "en": "Reference of the plan notice"
         }
     },
     {
@@ -3070,6 +3110,14 @@
             "nb": "Stedfesting",
             "nn": "Stadfesting",
             "en": "Georeferencing"
+        }
+    },
+    {
+        "id": "resource.svaretGjelder.title",
+        "values": {
+            "nb": "Svaret gjelder",
+            "nn": "Svaret gjeld",
+            "en": "The answer applies to"
         }
     },
     {
