@@ -178,6 +178,10 @@
             "value": "Avløp"
         },
         {
+            "id": "resource.avsendersReferanse.title",
+            "value": "Avsenders referanse"
+        },
+        {
             "id": "resource.begrensetHoeringAvEndringAvReguleringsplan.title",
             "value": "Begrenset høring av endring av reguleringsplan"
         },
@@ -568,6 +572,10 @@
         {
             "id": "resource.fristenForUttalelserErGaatUt.title",
             "value": "Fristen for uttalelser er gått ut"
+        },
+        {
+            "id": "resource.fristForUttalelse.title",
+            "value": "Frist for Uttalelse"
         },
         {
             "id": "resource.fristForUttalelser.title",
@@ -1060,6 +1068,10 @@
         {
             "id": "resource.partstype.title",
             "value": "Partstype"
+        },
+        {
+            "id": "resource.planarbeidet.title",
+            "value": "Planarbeidet"
         },
         {
             "id": "resource.planbeskrivelse.title",
@@ -1676,6 +1688,10 @@
         {
             "id": "resource.uttalelse.title",
             "value": "Uttalelse"
+        },
+        {
+            "id": "resource.uttalelseTilPlanarbeidet.title",
+            "value": "Uttalelse til planarbeidet"
         },
         {
             "id": "resource.uttalelseTilPlanforslag.title",

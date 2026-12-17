@@ -178,6 +178,10 @@
             "value": "Wastewater"
         },
         {
+            "id": "resource.avsendersReferanse.title",
+            "value": "Sender's reference"
+        },
+        {
             "id": "resource.begrensetHoeringAvEndringAvReguleringsplan.title",
             "value": "Limited hearing of changes to the regulation plan"
         },
@@ -568,6 +572,10 @@
         {
             "id": "resource.fristenForUttalelserErGaatUt.title",
             "value": "The deadline for statements has passed"
+        },
+        {
+            "id": "resource.fristForUttalelse.title",
+            "value": "Deadline for statement"
         },
         {
             "id": "resource.fristForUttalelser.title",
@@ -1060,6 +1068,10 @@
         {
             "id": "resource.partstype.title",
             "value": "Type of party"
+        },
+        {
+            "id": "resource.planarbeidet.title",
+            "value": "The planning work"
         },
         {
             "id": "resource.planbeskrivelse.title",
@@ -1676,6 +1688,10 @@
         {
             "id": "resource.uttalelse.title",
             "value": "Statement"
+        },
+        {
+            "id": "resource.uttalelseTilPlanarbeidet.title",
+            "value": "Statement on the planning work"
         },
         {
             "id": "resource.uttalelseTilPlanforslag.title",

@@ -352,6 +352,14 @@
         }
     },
     {
+        "id": "resource.avsendersReferanse.title",
+        "values": {
+            "nb": "Avsenders referanse",
+            "nn": "Avsendarens referanse",
+            "en": "Sender's reference"
+        }
+    },
+    {
         "id": "resource.begrensetHoeringAvEndringAvReguleringsplan.title",
         "values": {
             "nb": "Begrenset høring av endring av reguleringsplan",
@@ -1135,6 +1143,14 @@
             "nb": "Fristen for uttalelser er gått ut",
             "nn": "Fristen for uttaler er gått ut",
             "en": "The deadline for statements has passed"
+        }
+    },
+    {
+        "id": "resource.fristForUttalelse.title",
+        "values": {
+            "nb": "Frist for Uttalelse",
+            "nn": "Frist for fråsegn",
+            "en": "Deadline for statement"
         }
     },
     {
@@ -2119,6 +2135,14 @@
             "nb": "Partstype",
             "nn": "Partstype",
             "en": "Type of party"
+        }
+    },
+    {
+        "id": "resource.planarbeidet.title",
+        "values": {
+            "nb": "Planarbeidet",
+            "nn": "Planarbeidet",
+            "en": "The planning work"
         }
     },
     {
@@ -3352,6 +3376,14 @@
             "nb": "Uttalelse",
             "nn": "Uttale",
             "en": "Statement"
+        }
+    },
+    {
+        "id": "resource.uttalelseTilPlanarbeidet.title",
+        "values": {
+            "nb": "Uttalelse til planarbeidet",
+            "nn": "Uttale til planarbeidet",
+            "en": "Statement on the planning work"
         }
     },
     {
