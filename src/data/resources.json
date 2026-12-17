@@ -3282,6 +3282,14 @@
         }
     },
     {
+        "id": "resource.uttalelseTilPlanforslag.title",
+        "values": {
+            "nb": "Uttalelse til planforslag",
+            "nn": "Uttale til planforslag",
+            "en": "Statement on the plan proposal"
+        }
+    },
+    {
         "id": "resource.uttalelseTilReguleringsplanforslaget.title",
         "values": {
             "nb": "Uttalelse til reguleringsplanforslaget",

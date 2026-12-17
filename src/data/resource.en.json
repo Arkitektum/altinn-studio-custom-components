@@ -1642,6 +1642,10 @@
             "value": "Statement"
         },
         {
+            "id": "resource.uttalelseTilPlanforslag.title",
+            "value": "Statement on the plan proposal"
+        },
+        {
             "id": "resource.uttalelseTilReguleringsplanforslaget.title",
             "value": "Statement on the regulation plan proposal"
         },

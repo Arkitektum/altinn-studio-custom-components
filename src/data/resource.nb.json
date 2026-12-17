@@ -1642,6 +1642,10 @@
             "value": "Uttalelse"
         },
         {
+            "id": "resource.uttalelseTilPlanforslag.title",
+            "value": "Uttalelse til planforslag"
+        },
+        {
             "id": "resource.uttalelseTilReguleringsplanforslaget.title",
             "value": "Uttalelse til reguleringsplanforslaget"
         },
