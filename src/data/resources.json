@@ -1148,7 +1148,7 @@
     {
         "id": "resource.fristForUttalelse.title",
         "values": {
-            "nb": "Frist for Uttalelse",
+            "nb": "Frist for uttalelse",
             "nn": "Frist for fråsegn",
             "en": "Deadline for statement"
         }
