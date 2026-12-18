@@ -690,6 +690,14 @@
         }
     },
     {
+        "id": "resource.duKanOgsaaVelgeAaLasteOppMerknadeneDineSomVedlegg.title",
+        "values": {
+            "nb": "Du kan også velge å laste opp merknadene dine som vedlegg",
+            "nn": "Du kan òg velje å laste opp merknadene dine som vedlegg",
+            "en": "You can also choose to upload your comments as attachments"
+        }
+    },
+    {
         "id": "resource.eiendom.bolignummer.title",
         "values": {
             "nb": "Bruksenhets-nummer",
@@ -1378,6 +1386,14 @@
         }
     },
     {
+        "id": "resource.herKanDuSeFlereDokumenterISaken.title",
+        "values": {
+            "nb": "Her kan du se flere dokumenter i saken",
+            "nn": "Her kan du sjå fleire dokument i saka",
+            "en": "Here you can see more documents in the case"
+        }
+    },
+    {
         "id": "resource.hjemmesidePlanforslag.title",
         "values": {
             "nb": "Planforslaget er vedlagt denne meldingen. I tillegg er hele planforslaget gjort tilgjengelig på internett:",
@@ -1930,6 +1946,14 @@
         }
     },
     {
+        "id": "resource.mottakerAvUttalelsenEr.title",
+        "values": {
+            "nb": "Mottaker av uttalelsen er",
+            "nn": "Mottakar av uttalen er",
+            "en": "The recipient of the statement is"
+        }
+    },
+    {
         "id": "resource.mottakere.title",
         "values": {
             "nb": "Mottakere",
@@ -1967,6 +1991,14 @@
             "nb": "Nabovarselet er mottatt av",
             "nn": "Nabovarselet er motteke av",
             "en": "The neighbor notice has been received by"
+        }
+    },
+    {
+        "id": "resource.nabovarseletsReferanse.title",
+        "values": {
+            "nb": "Nabovarselets referanse",
+            "nn": "Nabovarselets referanse",
+            "en": "The neighbor notice reference"
         }
     },
     {
@@ -3379,6 +3411,14 @@
         }
     },
     {
+        "id": "resource.uttalelsenErSendtAv.title",
+        "values": {
+            "nb": "Uttalelsen er sendt av",
+            "nn": "Uttalen er sendt av",
+            "en": "The statement is sent by"
+        }
+    },
+    {
         "id": "resource.uttalelseTilPlanarbeidet.title",
         "values": {
             "nb": "Uttalelse til planarbeidet",
@@ -3392,6 +3432,14 @@
             "nb": "Uttalelse til planforslag",
             "nn": "Uttale til planforslag",
             "en": "Statement on the plan proposal"
+        }
+    },
+    {
+        "id": "resource.uttalelseTilReguleringsplanErSendtAv.title",
+        "values": {
+            "nb": "Uttalelsen til reguleringsplan er sendt av",
+            "nn": "Uttalen til reguleringsplan er sendt av",
+            "en": "The statement to the zoning plan is sent by"
         }
     },
     {

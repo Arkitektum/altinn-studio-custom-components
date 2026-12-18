@@ -346,6 +346,10 @@
             "value": "Dokumentasjon"
         },
         {
+            "id": "resource.duKanOgsaaVelgeAaLasteOppMerknadeneDineSomVedlegg.title",
+            "value": "Du kan også velge å laste opp merknadene dine som vedlegg"
+        },
+        {
             "id": "resource.eiendom.bolignummer.title",
             "value": "Bruksenhets-nummer"
         },
@@ -690,6 +694,10 @@
             "value": "Har foretaket sentral godkjenning?"
         },
         {
+            "id": "resource.herKanDuSeFlereDokumenterISaken.title",
+            "value": "Her kan du se flere dokumenter i saken"
+        },
+        {
             "id": "resource.hjemmesidePlanforslag.title",
             "value": "Planforslaget er vedlagt denne meldingen. I tillegg er hele planforslaget gjort tilgjengelig på internett:"
         },
@@ -966,6 +974,10 @@
             "value": "Mitt svar på planvarselet"
         },
         {
+            "id": "resource.mottakerAvUttalelsenEr.title",
+            "value": "Mottaker av uttalelsen er"
+        },
+        {
             "id": "resource.mottakere.title",
             "value": "Mottakere"
         },
@@ -984,6 +996,10 @@
         {
             "id": "resource.nabovarseletErMottattAv.title",
             "value": "Nabovarselet er mottatt av"
+        },
+        {
+            "id": "resource.nabovarseletsReferanse.title",
+            "value": "Nabovarselets referanse"
         },
         {
             "id": "resource.nabovarsling.title",
@@ -1690,12 +1706,20 @@
             "value": "Uttalelse"
         },
         {
+            "id": "resource.uttalelsenErSendtAv.title",
+            "value": "Uttalelsen er sendt av"
+        },
+        {
             "id": "resource.uttalelseTilPlanarbeidet.title",
             "value": "Uttalelse til planarbeidet"
         },
         {
             "id": "resource.uttalelseTilPlanforslag.title",
             "value": "Uttalelse til planforslag"
+        },
+        {
+            "id": "resource.uttalelseTilReguleringsplanErSendtAv.title",
+            "value": "Uttalelsen til reguleringsplan er sendt av"
         },
         {
             "id": "resource.uttalelseTilReguleringsplanforslaget.title",

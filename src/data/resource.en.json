@@ -346,6 +346,10 @@
             "value": "Documentation"
         },
         {
+            "id": "resource.duKanOgsaaVelgeAaLasteOppMerknadeneDineSomVedlegg.title",
+            "value": "You can also choose to upload your comments as attachments"
+        },
+        {
             "id": "resource.eiendom.bolignummer.title",
             "value": "Unit number"
         },
@@ -690,6 +694,10 @@
             "value": "Does the enterprise have central approval?"
         },
         {
+            "id": "resource.herKanDuSeFlereDokumenterISaken.title",
+            "value": "Here you can see more documents in the case"
+        },
+        {
             "id": "resource.hjemmesidePlanforslag.title",
             "value": "The plan proposal is attached to this message. In addition, the full plan proposal is available online:"
         },
@@ -966,6 +974,10 @@
             "value": "My response to the plan notice"
         },
         {
+            "id": "resource.mottakerAvUttalelsenEr.title",
+            "value": "The recipient of the statement is"
+        },
+        {
             "id": "resource.mottakere.title",
             "value": "Recipients"
         },
@@ -984,6 +996,10 @@
         {
             "id": "resource.nabovarseletErMottattAv.title",
             "value": "The neighbor notice has been received by"
+        },
+        {
+            "id": "resource.nabovarseletsReferanse.title",
+            "value": "The neighbor notice reference"
         },
         {
             "id": "resource.nabovarsling.title",
@@ -1690,12 +1706,20 @@
             "value": "Statement"
         },
         {
+            "id": "resource.uttalelsenErSendtAv.title",
+            "value": "The statement is sent by"
+        },
+        {
             "id": "resource.uttalelseTilPlanarbeidet.title",
             "value": "Statement on the planning work"
         },
         {
             "id": "resource.uttalelseTilPlanforslag.title",
             "value": "Statement on the plan proposal"
+        },
+        {
+            "id": "resource.uttalelseTilReguleringsplanErSendtAv.title",
+            "value": "The statement to the zoning plan is sent by"
         },
         {
             "id": "resource.uttalelseTilReguleringsplanforslaget.title",
