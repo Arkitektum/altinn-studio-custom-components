@@ -258,12 +258,28 @@
             "value": "Customer reference"
         },
         {
+            "id": "resource.bruks-nummer.title",
+            "value": "Property unit number"
+        },
+        {
             "id": "resource.bruksareal-bra.title",
             "value": "Gross floor area (GFA)"
         },
         {
+            "id": "resource.bruksenhets-nummer.title",
+            "value": "Unit number"
+        },
+        {
+            "id": "resource.bruksnummer.title",
+            "value": "Property unit number"
+        },
+        {
             "id": "resource.bygge-endre-rive.header",
             "value": "Here we will build, demolish or alter"
+        },
+        {
+            "id": "resource.bygnings-nummer.title",
+            "value": "Building number"
         },
         {
             "id": "resource.bygningstype.title",
@@ -354,16 +370,8 @@
             "value": "You can also choose to upload your comments as attachments"
         },
         {
-            "id": "resource.eiendom.bolignummer.title",
-            "value": "Unit number"
-        },
-        {
             "id": "resource.eiendom.bruksnummer.title",
             "value": "Property unit number"
-        },
-        {
-            "id": "resource.eiendom.bygningsnummer.title",
-            "value": "Building number"
         },
         {
             "id": "resource.eiendom.festenummer.title",
@@ -384,6 +392,10 @@
         {
             "id": "resource.eiendomByggested.title",
             "value": "Property/building site"
+        },
+        {
+            "id": "resource.eierFester.title",
+            "value": "Owner/tenant"
         },
         {
             "id": "resource.eierFesterAvNaboeiendom.title",
@@ -522,6 +534,10 @@
             "value": "Certificate of completion"
         },
         {
+            "id": "resource.feste-nummer.title",
+            "value": "Leasehold number"
+        },
+        {
             "id": "resource.foedselsnummer.title",
             "value": "National identification number"
         },
@@ -608,6 +624,14 @@
         {
             "id": "resource.funksjon.title",
             "value": "Function"
+        },
+        {
+            "id": "resource.gaards-nummer.title",
+            "value": "Cadastral unit number"
+        },
+        {
+            "id": "resource.gaardsnummer.title",
+            "value": "Cadastral unit number"
         },
         {
             "id": "resource.gaaTilbake.title",
@@ -1500,6 +1524,10 @@
         {
             "id": "resource.samsvarUTFTekst.title",
             "value": "The responsible contractor confirms that the execution complies with the production documentation."
+        },
+        {
+            "id": "resource.seksjons-nummer.title",
+            "value": "Section number"
         },
         {
             "id": "resource.sendInnSvarPaaNabovarsel.title",

@@ -512,6 +512,14 @@
         }
     },
     {
+        "id": "resource.bruks-nummer.title",
+        "values": {
+            "nb": "Bruks-nummer",
+            "nn": "Bruks-nummer",
+            "en": "Property unit number"
+        }
+    },
+    {
         "id": "resource.bruksareal-bra.title",
         "values": {
             "nb": "Bruksareal (BRA)",
@@ -520,11 +528,35 @@
         }
     },
     {
+        "id": "resource.bruksenhets-nummer.title",
+        "values": {
+            "nb": "Bruksenhets-nummer",
+            "nn": "Brukseinings-nummer",
+            "en": "Unit number"
+        }
+    },
+    {
+        "id": "resource.bruksnummer.title",
+        "values": {
+            "nb": "Bruksnummer",
+            "nn": "Bruksnummer",
+            "en": "Property unit number"
+        }
+    },
+    {
         "id": "resource.bygge-endre-rive.header",
         "values": {
             "nb": "Her skal vi bygge, rive eller endre",
             "nn": "Her skal vi byggje, rive eller endre",
             "en": "Here we will build, demolish or alter"
+        }
+    },
+    {
+        "id": "resource.bygnings-nummer.title",
+        "values": {
+            "nb": "Bygnings-nummer",
+            "nn": "Bygnings-nummer",
+            "en": "Building number"
         }
     },
     {
@@ -706,28 +738,13 @@
         }
     },
     {
-        "id": "resource.eiendom.bolignummer.title",
-        "values": {
-            "nb": "Bruksenhets-nummer",
-            "nn": "Brukseinings-nummer",
-            "en": "Unit number"
-        }
-    },
-    {
         "id": "resource.eiendom.bruksnummer.title",
         "values": {
             "nb": "Bruks-nummer",
             "nn": "Bruks-nummer",
             "en": "Property unit number"
-        }
-    },
-    {
-        "id": "resource.eiendom.bygningsnummer.title",
-        "values": {
-            "nb": "Bygnings-nummer",
-            "nn": "Bygnings-nummer",
-            "en": "Building number"
-        }
+        },
+        "replacedBy": "resource.bruks-nummer.title"
     },
     {
         "id": "resource.eiendom.festenummer.title",
@@ -735,7 +752,8 @@
             "nb": "Feste-nummer",
             "nn": "Feste-nummer",
             "en": "Leasehold number"
-        }
+        },
+        "replacedBy": "resource.feste-nummer.title"
     },
     {
         "id": "resource.eiendom.gaardsnummer.title",
@@ -743,7 +761,8 @@
             "nb": "Gårds-nummer",
             "nn": "Gards-nummer",
             "en": "Cadastral unit number"
-        }
+        },
+        "replacedBy": "resource.gaards-nummer.title"
     },
     {
         "id": "resource.eiendom.seksjonsnummer.title",
@@ -751,7 +770,8 @@
             "nb": "Seksjons-nummer",
             "nn": "Seksjons-nummer",
             "en": "Section number"
-        }
+        },
+        "replacedBy": "resource.seksjons-nummer.title"
     },
     {
         "id": "resource.eiendomBeroertPart.title",
@@ -767,6 +787,14 @@
             "nb": "Eiendom/byggested",
             "nn": "Eigedom/byggestad",
             "en": "Property/building site"
+        }
+    },
+    {
+        "id": "resource.eierFester.title",
+        "values": {
+            "nb": "Eier/fester",
+            "nn": "Eigar/leigetakar",
+            "en": "Owner/tenant"
         }
     },
     {
@@ -1042,6 +1070,14 @@
         }
     },
     {
+        "id": "resource.feste-nummer.title",
+        "values": {
+            "nb": "Feste-nummer",
+            "nn": "Feste-nummer",
+            "en": "Leasehold number"
+        }
+    },
+    {
         "id": "resource.foedselsnummer.title",
         "values": {
             "nb": "Fødselsnummer",
@@ -1215,6 +1251,22 @@
             "nb": "Funksjon",
             "nn": "Funksjon",
             "en": "Function"
+        }
+    },
+    {
+        "id": "resource.gaards-nummer.title",
+        "values": {
+            "nb": "Gårds-nummer",
+            "nn": "Gards-nummer",
+            "en": "Cadastral unit number"
+        }
+    },
+    {
+        "id": "resource.gaardsnummer.title",
+        "values": {
+            "nb": "Gårdsnummer",
+            "nn": "Gardsnummer",
+            "en": "Cadastral unit number"
         }
     },
     {
@@ -2999,6 +3051,14 @@
             "nb": "Ansvarlig utførende bekrefter at utførelsen er i samsvar med produksjonsunderlaget.",
             "nn": "Ansvarleg utførande stadfestar at utføringa er i samsvar med produksjonsunderlaget.",
             "en": "The responsible contractor confirms that the execution complies with the production documentation."
+        }
+    },
+    {
+        "id": "resource.seksjons-nummer.title",
+        "values": {
+            "nb": "Seksjons-nummer",
+            "nn": "Seksjons-nummer",
+            "en": "Section number"
         }
     },
     {

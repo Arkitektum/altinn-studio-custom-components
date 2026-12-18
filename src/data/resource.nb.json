@@ -258,12 +258,28 @@
             "value": "Bestillerreferanse"
         },
         {
+            "id": "resource.bruks-nummer.title",
+            "value": "Bruks-nummer"
+        },
+        {
             "id": "resource.bruksareal-bra.title",
             "value": "Bruksareal (BRA)"
         },
         {
+            "id": "resource.bruksenhets-nummer.title",
+            "value": "Bruksenhets-nummer"
+        },
+        {
+            "id": "resource.bruksnummer.title",
+            "value": "Bruksnummer"
+        },
+        {
             "id": "resource.bygge-endre-rive.header",
             "value": "Her skal vi bygge, rive eller endre"
+        },
+        {
+            "id": "resource.bygnings-nummer.title",
+            "value": "Bygnings-nummer"
         },
         {
             "id": "resource.bygningstype.title",
@@ -354,16 +370,8 @@
             "value": "Du kan også velge å laste opp merknadene dine som vedlegg"
         },
         {
-            "id": "resource.eiendom.bolignummer.title",
-            "value": "Bruksenhets-nummer"
-        },
-        {
             "id": "resource.eiendom.bruksnummer.title",
             "value": "Bruks-nummer"
-        },
-        {
-            "id": "resource.eiendom.bygningsnummer.title",
-            "value": "Bygnings-nummer"
         },
         {
             "id": "resource.eiendom.festenummer.title",
@@ -384,6 +392,10 @@
         {
             "id": "resource.eiendomByggested.title",
             "value": "Eiendom/byggested"
+        },
+        {
+            "id": "resource.eierFester.title",
+            "value": "Eier/fester"
         },
         {
             "id": "resource.eierFesterAvNaboeiendom.title",
@@ -522,6 +534,10 @@
             "value": "Ferdigattest"
         },
         {
+            "id": "resource.feste-nummer.title",
+            "value": "Feste-nummer"
+        },
+        {
             "id": "resource.foedselsnummer.title",
             "value": "Fødselsnummer"
         },
@@ -608,6 +624,14 @@
         {
             "id": "resource.funksjon.title",
             "value": "Funksjon"
+        },
+        {
+            "id": "resource.gaards-nummer.title",
+            "value": "Gårds-nummer"
+        },
+        {
+            "id": "resource.gaardsnummer.title",
+            "value": "Gårdsnummer"
         },
         {
             "id": "resource.gaaTilbake.title",
@@ -1500,6 +1524,10 @@
         {
             "id": "resource.samsvarUTFTekst.title",
             "value": "Ansvarlig utførende bekrefter at utførelsen er i samsvar med produksjonsunderlaget."
+        },
+        {
+            "id": "resource.seksjons-nummer.title",
+            "value": "Seksjons-nummer"
         },
         {
             "id": "resource.sendInnSvarPaaNabovarsel.title",

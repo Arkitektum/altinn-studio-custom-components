@@ -195,27 +195,27 @@ export default class CustomTableNaboGjenboerEiendom extends CustomComponent {
                 emptyFieldText: props?.resourceBindings?.adresse?.emptyFieldText || "resource.emptyFieldText.address"
             },
             eiendomsidentifikasjonGaardsnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonGaardsnummer?.title || "resource.eiendom.gaardsnummer.title",
+                title: props?.resourceBindings?.eiendomsidentifikasjonGaardsnummer?.title || "resource.gaards-nummer.title",
                 emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonGaardsnummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             eiendomsidentifikasjonBruksnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonBruksnummer?.title || "resource.eiendom.bruksnummer.title",
+                title: props?.resourceBindings?.eiendomsidentifikasjonBruksnummer?.title || "resource.bruks-nummer.title",
                 emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonBruksnummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             eiendomsidentifikasjonSeksjonsnummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer?.title || "resource.eiendom.seksjonsnummer.title",
+                title: props?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer?.title || "resource.seksjons-nummer.title",
                 emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonSeksjonsnummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             eiendomsidentifikasjonFestenummer: {
-                title: props?.resourceBindings?.eiendomsidentifikasjonFestenummer?.title || "resource.eiendom.festenummer.title",
+                title: props?.resourceBindings?.eiendomsidentifikasjonFestenummer?.title || "resource.feste-nummer.title",
                 emptyFieldText: props?.resourceBindings?.eiendomsidentifikasjonFestenummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             bolignummer: {
-                title: props?.resourceBindings?.bolignummer?.title || "resource.eiendom.bolignummer.title",
+                title: props?.resourceBindings?.bolignummer?.title || "resource.bruksenhets-nummer.title",
                 emptyFieldText: props?.resourceBindings?.bolignummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             bygningsnummer: {
-                title: props?.resourceBindings?.bygningsnummer?.title || "resource.eiendom.bygningsnummer.title",
+                title: props?.resourceBindings?.bygningsnummer?.title || "resource.bygnings-nummer.title",
                 emptyFieldText: props?.resourceBindings?.bygningsnummer?.emptyFieldText || "resource.emptyFieldText.default"
             }
         };

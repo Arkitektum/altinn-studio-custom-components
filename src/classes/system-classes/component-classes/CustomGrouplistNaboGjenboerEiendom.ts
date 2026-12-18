@@ -108,7 +108,7 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
             eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer: {
                 title:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer?.title ||
-                    "resource.eiendom.gaardsnummer.title",
+                    "resource.gaards-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
@@ -116,7 +116,7 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
             eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer: {
                 title:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer?.title ||
-                    "resource.eiendom.bruksnummer.title",
+                    "resource.bruks-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
@@ -124,7 +124,7 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
             eiendomMatrikkelinformasjonEiendomsidentifikasjonSeksjonsnummer: {
                 title:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonSeksjonsnummer?.title ||
-                    "resource.eiendom.seksjonsnummer.title",
+                    "resource.seksjons-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonSeksjonsnummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
@@ -132,17 +132,17 @@ export default class CustomGrouplistNaboGjenboerEiendom extends CustomComponent 
             eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer: {
                 title:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer?.title ||
-                    "resource.eiendom.festenummer.title",
+                    "resource.feste-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
             },
             eiendomMatrikkelinformasjonBolignummer: {
-                title: props?.resourceBindings?.eiendomMatrikkelinformasjonBolignummer?.title || "resource.eiendom.bolignummer.title",
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjonBolignummer?.title || "resource.bruksenhets-nummer.title",
                 emptyFieldText: props?.resourceBindings?.eiendomMatrikkelinformasjonBolignummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
             eiendomMatrikkelinformasjonBygningsnummer: {
-                title: props?.resourceBindings?.eiendomMatrikkelinformasjonBygningsnummer?.title || "resource.eiendom.bygningsnummer.title",
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjonBygningsnummer?.title || "resource.bygnings-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonBygningsnummer?.emptyFieldText || "resource.emptyFieldText.default"
             },
