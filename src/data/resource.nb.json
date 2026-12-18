@@ -294,6 +294,10 @@
             "value": "Detaljer om planforslaget"
         },
         {
+            "id": "resource.detaljerOmReguleringsplanen.title",
+            "value": "Detaljer om reguleringsplanen"
+        },
+        {
             "id": "resource.detErVarsletOm.title",
             "value": "Det er varslet om"
         },
@@ -578,6 +582,10 @@
             "value": "Fristen for uttalelser er gått ut"
         },
         {
+            "id": "resource.fristForInnspill.title",
+            "value": "Frist for innspill"
+        },
+        {
             "id": "resource.fristForUttalelse.title",
             "value": "Frist for uttalelse"
         },
@@ -692,6 +700,10 @@
         {
             "id": "resource.harSentralGodkjenning.booleanText.title",
             "value": "Har foretaket sentral godkjenning?"
+        },
+        {
+            "id": "resource.hensiktenMedPlanarbeidet.title",
+            "value": "Hensikten med planarbeidet"
         },
         {
             "id": "resource.herKanDuSeFlereDokumenterISaken.title",
@@ -926,6 +938,10 @@
             "value": "Krav til byggegrunn"
         },
         {
+            "id": "resource.kravTilKonsekvensutredning.title",
+            "value": "Krav til konsekvensutredning"
+        },
+        {
             "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
             "value": "Les mer om hvordan vi behandler personopplysningene dine."
         },
@@ -1028,6 +1044,10 @@
         {
             "id": "resource.navnPaaPlanen.title",
             "value": "Navn på planen"
+        },
+        {
+            "id": "resource.navnPaaPlanforslaget.title",
+            "value": "Navn på planforslaget"
         },
         {
             "id": "resource.navnPaaTiltakshaver.title",
@@ -1436,6 +1456,10 @@
         {
             "id": "resource.saksbehandler.title",
             "value": "Saksbehandler"
+        },
+        {
+            "id": "resource.saksgangOgMedvirkning.title",
+            "value": "Saksgang og medvirkning"
         },
         {
             "id": "resource.sakssekvensnummer.title",

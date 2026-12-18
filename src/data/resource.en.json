@@ -294,6 +294,10 @@
             "value": "Details of the planning proposal"
         },
         {
+            "id": "resource.detaljerOmReguleringsplanen.title",
+            "value": "Details about the regulation plan"
+        },
+        {
             "id": "resource.detErVarsletOm.title",
             "value": "Notification has been given of"
         },
@@ -578,6 +582,10 @@
             "value": "The deadline for statements has passed"
         },
         {
+            "id": "resource.fristForInnspill.title",
+            "value": "Deadline for input"
+        },
+        {
             "id": "resource.fristForUttalelse.title",
             "value": "Deadline for statement"
         },
@@ -692,6 +700,10 @@
         {
             "id": "resource.harSentralGodkjenning.booleanText.title",
             "value": "Does the enterprise have central approval?"
+        },
+        {
+            "id": "resource.hensiktenMedPlanarbeidet.title",
+            "value": "Purpose of the planning work"
         },
         {
             "id": "resource.herKanDuSeFlereDokumenterISaken.title",
@@ -926,6 +938,10 @@
             "value": "Ground requirements"
         },
         {
+            "id": "resource.kravTilKonsekvensutredning.title",
+            "value": "Requirements for impact assessment"
+        },
+        {
             "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
             "value": "Read more about how we handle your personal data."
         },
@@ -1028,6 +1044,10 @@
         {
             "id": "resource.navnPaaPlanen.title",
             "value": "Name of the plan"
+        },
+        {
+            "id": "resource.navnPaaPlanforslaget.title",
+            "value": "Name of the plan proposal"
         },
         {
             "id": "resource.navnPaaTiltakshaver.title",
@@ -1436,6 +1456,10 @@
         {
             "id": "resource.saksbehandler.title",
             "value": "Case officer"
+        },
+        {
+            "id": "resource.saksgangOgMedvirkning.title",
+            "value": "Procedure and participation"
         },
         {
             "id": "resource.sakssekvensnummer.title",

@@ -294,6 +294,10 @@
             "value": "Detaljar om planforslaget"
         },
         {
+            "id": "resource.detaljerOmReguleringsplanen.title",
+            "value": "Detaljar om reguleringsplanen"
+        },
+        {
             "id": "resource.detErVarsletOm.title",
             "value": "Det er varsla om"
         },
@@ -578,6 +582,10 @@
             "value": "Fristen for uttaler er gått ut"
         },
         {
+            "id": "resource.fristForInnspill.title",
+            "value": "Frist for innspel"
+        },
+        {
             "id": "resource.fristForUttalelse.title",
             "value": "Frist for fråsegn"
         },
@@ -692,6 +700,10 @@
         {
             "id": "resource.harSentralGodkjenning.booleanText.title",
             "value": "Har føretaket sentral godkjenning?"
+        },
+        {
+            "id": "resource.hensiktenMedPlanarbeidet.title",
+            "value": "Hensikta med planarbeidet"
         },
         {
             "id": "resource.herKanDuSeFlereDokumenterISaken.title",
@@ -926,6 +938,10 @@
             "value": "Krav til byggjegrunn"
         },
         {
+            "id": "resource.kravTilKonsekvensutredning.title",
+            "value": "Krav til konsekvensutredning"
+        },
+        {
             "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
             "value": "Les meir om korleis vi behandlar personopplysningane dine."
         },
@@ -1028,6 +1044,10 @@
         {
             "id": "resource.navnPaaPlanen.title",
             "value": "Namn på planen"
+        },
+        {
+            "id": "resource.navnPaaPlanforslaget.title",
+            "value": "Namnet på planforslaget"
         },
         {
             "id": "resource.navnPaaTiltakshaver.title",
@@ -1436,6 +1456,10 @@
         {
             "id": "resource.saksbehandler.title",
             "value": "Sakshandsamar"
+        },
+        {
+            "id": "resource.saksgangOgMedvirkning.title",
+            "value": "Saksgang og medverking"
         },
         {
             "id": "resource.sakssekvensnummer.title",

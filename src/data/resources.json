@@ -585,6 +585,14 @@
         }
     },
     {
+        "id": "resource.detaljerOmReguleringsplanen.title",
+        "values": {
+            "nb": "Detaljer om reguleringsplanen",
+            "nn": "Detaljar om reguleringsplanen",
+            "en": "Details about the regulation plan"
+        }
+    },
+    {
         "id": "resource.detErVarsletOm.title",
         "values": {
             "nb": "Det er varslet om",
@@ -1154,6 +1162,14 @@
         }
     },
     {
+        "id": "resource.fristForInnspill.title",
+        "values": {
+            "nb": "Frist for innspill",
+            "nn": "Frist for innspel",
+            "en": "Deadline for input"
+        }
+    },
+    {
         "id": "resource.fristForUttalelse.title",
         "values": {
             "nb": "Frist for uttalelse",
@@ -1383,6 +1399,14 @@
             "nb": "Har foretaket sentral godkjenning?",
             "nn": "Har føretaket sentral godkjenning?",
             "en": "Does the enterprise have central approval?"
+        }
+    },
+    {
+        "id": "resource.hensiktenMedPlanarbeidet.title",
+        "values": {
+            "nb": "Hensikten med planarbeidet",
+            "nn": "Hensikta med planarbeidet",
+            "en": "Purpose of the planning work"
         }
     },
     {
@@ -1850,6 +1874,14 @@
         }
     },
     {
+        "id": "resource.kravTilKonsekvensutredning.title",
+        "values": {
+            "nb": "Krav til konsekvensutredning",
+            "nn": "Krav til konsekvensutredning",
+            "en": "Requirements for impact assessment"
+        }
+    },
+    {
         "id": "resource.lesMerOmHvordanViBehandlerPersonopplysningeneDine.title",
         "values": {
             "nb": "Les mer om hvordan vi behandler personopplysningene dine.",
@@ -2055,6 +2087,14 @@
             "nb": "Navn på planen",
             "nn": "Namn på planen",
             "en": "Name of the plan"
+        }
+    },
+    {
+        "id": "resource.navnPaaPlanforslaget.title",
+        "values": {
+            "nb": "Navn på planforslaget",
+            "nn": "Namnet på planforslaget",
+            "en": "Name of the plan proposal"
         }
     },
     {
@@ -2871,6 +2911,14 @@
             "nb": "Saksbehandler",
             "nn": "Sakshandsamar",
             "en": "Case officer"
+        }
+    },
+    {
+        "id": "resource.saksgangOgMedvirkning.title",
+        "values": {
+            "nb": "Saksgang og medvirkning",
+            "nn": "Saksgang og medverking",
+            "en": "Procedure and participation"
         }
     },
     {
