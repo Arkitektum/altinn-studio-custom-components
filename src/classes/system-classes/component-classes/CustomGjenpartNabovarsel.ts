@@ -201,16 +201,13 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
             },
             eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer: {
                 title:
-                    props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer?.title ||
-                    "resource.gaards-nummer.title",
+                    props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer?.title || "resource.gaards-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonGaardsnummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
             },
             eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer: {
-                title:
-                    props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer?.title ||
-                    "resource.bruks-nummer.title",
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer?.title || "resource.bruks-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonBruksnummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
@@ -224,9 +221,7 @@ export default class CustomGjenpartNabovarsel extends CustomComponent {
                     "resource.emptyFieldText.default"
             },
             eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer: {
-                title:
-                    props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer?.title ||
-                    "resource.feste-nummer.title",
+                title: props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer?.title || "resource.feste-nummer.title",
                 emptyFieldText:
                     props?.resourceBindings?.eiendomMatrikkelinformasjonEiendomsidentifikasjonFestenummer?.emptyFieldText ||
                     "resource.emptyFieldText.default"
