@@ -318,10 +318,6 @@
             "value": "Det er varsla om"
         },
         {
-            "id": "resource.dispensasjonFra.nasjonalArealplanId.planidentifikasjon.title",
-            "value": "Nasjonal arealplan-ID"
-        },
-        {
             "id": "resource.dispensasjonOversikt.dispensasjon.bestemmelserType.title",
             "value": "Dispensasjon frå"
         },

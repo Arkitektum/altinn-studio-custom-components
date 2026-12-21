@@ -274,9 +274,7 @@ export default class CustomDispensasjon extends CustomComponent {
                 title: props?.resourceBindings?.plannavn?.title || "resource.navn.title"
             },
             nasjonalArealplanIdPlanIdentifikasjon: {
-                title:
-                    props?.resourceBindings?.nasjonalArealplanIdPlanIdentifikasjon?.title ||
-                    "resource.dispensasjonFra.nasjonalArealplanId.planidentifikasjon.title"
+                title: props?.resourceBindings?.nasjonalArealplanIdPlanIdentifikasjon?.title || "resource.nasjonalArealplanId.title"
             },
             bestemmelsestype: {
                 title: props?.resourceBindings?.bestemmelsestype?.title || "resource.bestemmelsestype.title"

@@ -318,10 +318,6 @@
             "value": "Notification has been given of"
         },
         {
-            "id": "resource.dispensasjonFra.nasjonalArealplanId.planidentifikasjon.title",
-            "value": "National land use plan ID"
-        },
-        {
             "id": "resource.dispensasjonOversikt.dispensasjon.bestemmelserType.title",
             "value": "Dispensation from"
         },

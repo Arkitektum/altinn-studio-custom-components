@@ -633,15 +633,6 @@
         }
     },
     {
-        "id": "resource.dispensasjonFra.nasjonalArealplanId.planidentifikasjon.title",
-        "values": {
-            "nb": "Nasjonal arealplan-ID",
-            "nn": "Nasjonal arealplan-ID",
-            "en": "National land use plan ID"
-        },
-        "replacedBy": "resource.nasjonalArealplanId.title"
-    },
-    {
         "id": "resource.dispensasjonOversikt.dispensasjon.bestemmelserType.title",
         "values": {
             "nb": "Dispensasjon fra",
