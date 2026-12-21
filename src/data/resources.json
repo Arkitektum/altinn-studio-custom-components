@@ -737,42 +737,6 @@
         }
     },
     {
-        "id": "resource.eiendom.bruksnummer.title",
-        "values": {
-            "nb": "Bruks-nummer",
-            "nn": "Bruks-nummer",
-            "en": "Property unit number"
-        },
-        "replacedBy": "resource.bruks-nummer.title"
-    },
-    {
-        "id": "resource.eiendom.festenummer.title",
-        "values": {
-            "nb": "Feste-nummer",
-            "nn": "Feste-nummer",
-            "en": "Leasehold number"
-        },
-        "replacedBy": "resource.feste-nummer.title"
-    },
-    {
-        "id": "resource.eiendom.gaardsnummer.title",
-        "values": {
-            "nb": "Gårds-nummer",
-            "nn": "Gards-nummer",
-            "en": "Cadastral unit number"
-        },
-        "replacedBy": "resource.gaards-nummer.title"
-    },
-    {
-        "id": "resource.eiendom.seksjonsnummer.title",
-        "values": {
-            "nb": "Seksjons-nummer",
-            "nn": "Seksjons-nummer",
-            "en": "Section number"
-        },
-        "replacedBy": "resource.seksjons-nummer.title"
-    },
-    {
         "id": "resource.eiendomBeroertPart.title",
         "values": {
             "nb": "Eiendom berørt part",

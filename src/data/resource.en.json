@@ -370,22 +370,6 @@
             "value": "You can comment on the plan until the deadline"
         },
         {
-            "id": "resource.eiendom.bruksnummer.title",
-            "value": "Property unit number"
-        },
-        {
-            "id": "resource.eiendom.festenummer.title",
-            "value": "Leasehold number"
-        },
-        {
-            "id": "resource.eiendom.gaardsnummer.title",
-            "value": "Cadastral unit number"
-        },
-        {
-            "id": "resource.eiendom.seksjonsnummer.title",
-            "value": "Section number"
-        },
-        {
             "id": "resource.eiendomBeroertPart.title",
             "value": "Property affected party"
         },

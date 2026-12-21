@@ -370,22 +370,6 @@
             "value": "Du kan uttale deg om planen fram til fristen"
         },
         {
-            "id": "resource.eiendom.bruksnummer.title",
-            "value": "Bruks-nummer"
-        },
-        {
-            "id": "resource.eiendom.festenummer.title",
-            "value": "Feste-nummer"
-        },
-        {
-            "id": "resource.eiendom.gaardsnummer.title",
-            "value": "Gards-nummer"
-        },
-        {
-            "id": "resource.eiendom.seksjonsnummer.title",
-            "value": "Seksjons-nummer"
-        },
-        {
             "id": "resource.eiendomBeroertPart.title",
             "value": "Eigedom berørt part"
         },
