@@ -370,6 +370,10 @@
             "value": "Du kan òg velje å laste opp merknadene dine som vedlegg"
         },
         {
+            "id": "resource.duKanUttaleDegOmPlanenFremTilFristen.title",
+            "value": "Du kan uttale deg om planen fram til fristen"
+        },
+        {
             "id": "resource.eiendom.bruksnummer.title",
             "value": "Bruks-nummer"
         },
@@ -576,6 +580,10 @@
         {
             "id": "resource.forslagsstiller.title",
             "value": "Forslagsstillar"
+        },
+        {
+            "id": "resource.forslagsstillerPlankonsulentVilStarteReguleringsplanarbeidVed.title",
+            "value": "Føreslått/plankonsulent vil starte reguleringsplanarbeid ved"
         },
         {
             "id": "resource.forslagTilPlanprogram.title",

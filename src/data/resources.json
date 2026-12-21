@@ -738,6 +738,14 @@
         }
     },
     {
+        "id": "resource.duKanUttaleDegOmPlanenFremTilFristen.title",
+        "values": {
+            "nb": "Du kan uttale deg om planen frem til fristen",
+            "nn": "Du kan uttale deg om planen fram til fristen",
+            "en": "You can comment on the plan until the deadline"
+        }
+    },
+    {
         "id": "resource.eiendom.bruksnummer.title",
         "values": {
             "nb": "Bruks-nummer",
@@ -1155,6 +1163,14 @@
             "nb": "Forslagsstiller",
             "nn": "Forslagsstillar",
             "en": "Plan proponent"
+        }
+    },
+    {
+        "id": "resource.forslagsstillerPlankonsulentVilStarteReguleringsplanarbeidVed.title",
+        "values": {
+            "nb": "Forslagsstiller/plankonsulent vil starte reguleringsplanarbeid ved",
+            "nn": "Føreslått/plankonsulent vil starte reguleringsplanarbeid ved",
+            "en": "The proposer/consultant will start the zoning plan work at"
         }
     },
     {

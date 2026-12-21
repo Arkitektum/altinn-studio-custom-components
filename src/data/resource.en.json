@@ -370,6 +370,10 @@
             "value": "You can also choose to upload your comments as attachments"
         },
         {
+            "id": "resource.duKanUttaleDegOmPlanenFremTilFristen.title",
+            "value": "You can comment on the plan until the deadline"
+        },
+        {
             "id": "resource.eiendom.bruksnummer.title",
             "value": "Property unit number"
         },
@@ -576,6 +580,10 @@
         {
             "id": "resource.forslagsstiller.title",
             "value": "Plan proponent"
+        },
+        {
+            "id": "resource.forslagsstillerPlankonsulentVilStarteReguleringsplanarbeidVed.title",
+            "value": "The proposer/consultant will start the zoning plan work at"
         },
         {
             "id": "resource.forslagTilPlanprogram.title",
