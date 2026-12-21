@@ -6,7 +6,7 @@ import type { CustomElementProps } from "@arkitektum/altinn-studio-custom-compon
 import { renderCustomComponent } from "../../../functions/componentRenderHelpers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-field-adresse",

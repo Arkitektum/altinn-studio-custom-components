@@ -8,7 +8,7 @@ import { renderCustomComponent } from "../../../functions/componentRenderHelpers
 import { renderDispensasjonCount, renderDispensasjonTable, renderEmptyFieldText, renderHeaderElement } from "./renderers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-group-dispensasjon-oversikt",

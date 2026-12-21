@@ -16,7 +16,7 @@ import {
 } from "./renderers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-grouplist-sjekklistekrav",

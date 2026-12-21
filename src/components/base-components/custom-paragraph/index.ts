@@ -6,7 +6,7 @@ import { instantiateComponent } from "../../../functions/componentHelpers.ts";
 import { renderParagraphElement } from "./renderers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-paragraph",

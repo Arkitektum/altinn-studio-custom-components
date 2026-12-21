@@ -6,7 +6,7 @@ import { addDevToolsOverlay } from "../../../functions/devToolsHelpers.ts";
 import { instantiateComponent } from "../../../functions/componentHelpers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-divider",

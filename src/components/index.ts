@@ -91,7 +91,7 @@ import gjenpartNabovarsel from "./layout-components/gjenpart-nabovarsel/index.ts
 import initCustomComponents from "../functions/init.ts";
 
 // Stylesheet
-import "../styles/main.css" with { type: "css" };
+import "../styles/main.css";
 
 initCustomComponents().catch((error) => {
     console.error("Failed to initialize custom components.", error);

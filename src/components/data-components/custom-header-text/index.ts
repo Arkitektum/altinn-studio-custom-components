@@ -7,7 +7,7 @@ import { getComponentContainerElement } from "../../../functions/helpers.ts";
 import { renderCustomComponent } from "../../../functions/componentRenderHelpers.ts";
 
 // Stylesheet
-import "./styles.css" with { type: "css" };
+import "./styles.css";
 
 export default customElements.define(
     "custom-header-text",
