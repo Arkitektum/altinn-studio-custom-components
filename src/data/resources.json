@@ -1101,6 +1101,14 @@
         }
     },
     {
+        "id": "resource.foreliggerRettighetVedTinglystErklaering.title",
+        "values": {
+            "nb": "Foreligger rettighet ved tinglyst erklæring?",
+            "nn": "Ligg det føre rett ved tinglyst erklæring?",
+            "en": "Is there a right established by a registered declaration?"
+        }
+    },
+    {
         "id": "resource.foreliggerSentralGodkjenning.title",
         "values": {
             "nb": "Foreligger sentral godkjenning",
@@ -2605,14 +2613,6 @@
         }
     },
     {
-        "id": "resource.rammebetingelser.avloep.harTinglystErklaering.title",
-        "values": {
-            "nb": "Foreligger rettighet ved tinglyst erklæring?",
-            "nn": "Ligg det føre rett ved tinglyst erklæring?",
-            "en": "Is there a right established by a registered declaration?"
-        }
-    },
-    {
         "id": "resource.rammebetingelser.avloep.harUtslippstillatelse.title",
         "values": {
             "nb": "Foreligger det en utslippstillatelse?",
@@ -2834,14 +2834,6 @@
             "nb": "Tilknytning til vei og ledningsnett",
             "nn": "Tilknyting til veg og leidningsnett",
             "en": "Connection to road and utility networks"
-        }
-    },
-    {
-        "id": "resource.rammebetingelser.vannforsyning.harTinglystErklaering.title",
-        "values": {
-            "nb": "Foreligger rettighet ved tinglyst erklæring?",
-            "nn": "Ligg det føre rett ved tinglyst erklæring?",
-            "en": "Is there a right established by a registered declaration?"
         }
     },
     {

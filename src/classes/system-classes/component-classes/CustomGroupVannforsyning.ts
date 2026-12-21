@@ -84,7 +84,7 @@ export default class CustomGroupVannforsyning extends CustomComponent {
                 title: props?.resourceBindings?.beskrivelse?.title || `resource.beskrivelse.title`
             },
             harTinglystErklaering: {
-                title: props?.resourceBindings?.harTinglystErklaering?.title || `resource.rammebetingelser.vannforsyning.harTinglystErklaering.title`,
+                title: props?.resourceBindings?.harTinglystErklaering?.title || `resource.foreliggerRettighetVedTinglystErklaering.title`,
                 trueText: props?.resourceBindings?.harTinglystErklaering?.trueText || `resource.trueText.default`,
                 falseText: props?.resourceBindings?.harTinglystErklaering?.falseText || `resource.falseText.default`
             },

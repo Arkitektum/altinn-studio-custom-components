@@ -109,7 +109,7 @@ export default class CustomGroupRammebetingelserTilknytninger extends CustomComp
                 emptyFieldText: props?.resourceBindings?.avloep?.emptyFieldText || "resource.emptyFieldText.default"
             },
             avloepHarTinglystErklaering: {
-                title: props?.resourceBindings?.avloepHarTinglystErklaering?.title || "resource.rammebetingelser.avloep.harTinglystErklaering.title",
+                title: props?.resourceBindings?.avloepHarTinglystErklaering?.title || "resource.foreliggerRettighetVedTinglystErklaering.title",
                 trueText: props?.resourceBindings?.avloepHarTinglystErklaering?.trueText || "resource.trueText.default",
                 falseText: props?.resourceBindings?.avloepHarTinglystErklaering?.falseText || "resource.falseText.default"
             },
@@ -162,8 +162,7 @@ export default class CustomGroupRammebetingelserTilknytninger extends CustomComp
             },
             vannforsyningHarTinglystErklaering: {
                 title:
-                    props?.resourceBindings?.vannforsyningHarTinglystErklaering?.title ||
-                    "resource.rammebetingelser.vannforsyning.harTinglystErklaering.title",
+                    props?.resourceBindings?.vannforsyningHarTinglystErklaering?.title || "resource.foreliggerRettighetVedTinglystErklaering.title",
                 trueText: props?.resourceBindings?.vannforsyningHarTinglystErklaering?.trueText || "resource.trueText.default",
                 falseText: props?.resourceBindings?.vannforsyningHarTinglystErklaering?.falseText || "resource.falseText.default"
             },

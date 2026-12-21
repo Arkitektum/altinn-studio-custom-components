@@ -550,6 +550,10 @@
             "value": "Forelegging av endring av reguleringsplan etter forenklet behandling"
         },
         {
+            "id": "resource.foreliggerRettighetVedTinglystErklaering.title",
+            "value": "Foreligger rettighet ved tinglyst erklæring?"
+        },
+        {
             "id": "resource.foreliggerSentralGodkjenning.title",
             "value": "Foreligger sentral godkjenning"
         },
@@ -1302,10 +1306,6 @@
             "value": "Ev. areal som trekkes fra iht. beregningsregler"
         },
         {
-            "id": "resource.rammebetingelser.avloep.harTinglystErklaering.title",
-            "value": "Foreligger rettighet ved tinglyst erklæring?"
-        },
-        {
             "id": "resource.rammebetingelser.avloep.harUtslippstillatelse.title",
             "value": "Foreligger det en utslippstillatelse?"
         },
@@ -1416,10 +1416,6 @@
         {
             "id": "resource.rammebetingelser.tilknytning.title",
             "value": "Tilknytning til vei og ledningsnett"
-        },
-        {
-            "id": "resource.rammebetingelser.vannforsyning.harTinglystErklaering.title",
-            "value": "Foreligger rettighet ved tinglyst erklæring?"
         },
         {
             "id": "resource.rammebetingelser.vannforsyning.krysserVannforsyningAnnensGrunn.title",

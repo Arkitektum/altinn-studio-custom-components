@@ -550,6 +550,10 @@
             "value": "Submission of changes to the regulation plan after simplified processing"
         },
         {
+            "id": "resource.foreliggerRettighetVedTinglystErklaering.title",
+            "value": "Is there a right established by a registered declaration?"
+        },
+        {
             "id": "resource.foreliggerSentralGodkjenning.title",
             "value": "Central approval exists"
         },
@@ -1302,10 +1306,6 @@
             "value": "Any area to be deducted according to calculation rules"
         },
         {
-            "id": "resource.rammebetingelser.avloep.harTinglystErklaering.title",
-            "value": "Is there a right established by a registered declaration?"
-        },
-        {
             "id": "resource.rammebetingelser.avloep.harUtslippstillatelse.title",
             "value": "Is there a discharge permit?"
         },
@@ -1416,10 +1416,6 @@
         {
             "id": "resource.rammebetingelser.tilknytning.title",
             "value": "Connection to road and utility networks"
-        },
-        {
-            "id": "resource.rammebetingelser.vannforsyning.harTinglystErklaering.title",
-            "value": "Is there a right established by a registered declaration?"
         },
         {
             "id": "resource.rammebetingelser.vannforsyning.krysserVannforsyningAnnensGrunn.title",
