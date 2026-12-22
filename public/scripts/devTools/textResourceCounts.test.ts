@@ -86,4 +86,40 @@ describe("the text resource counts in the devTools sidebar", () => {
         click(".remove-duplicate-resources-button");
         expect(counts()).toEqual([0, 1, 0]);
     });
+
+    it("stay at zero when Order by ID is used with no texts stored", () => {
+        localStorage.removeItem("textResources");
+        draw();
+        click(".validate-text-resources-button");
+        click(".order-resources-alphabetically-button");
+        expect(JSON.parse(localStorage.getItem("textResources")!)).toEqual({ resources: [] });
+        expect(document.getElementById("text-resources-code")!.classList.contains("active")).toBe(true);
+        expect(counts()).toEqual([0, 0, 0]);
+    });
+
+    it("are drawn after Order by ID also when a text has no id yet, which is put first", () => {
+        localStorage.setItem(
+            "textResources",
+            JSON.stringify({ resources: [{ id: "b", value: "B" }, { value: "Uten id" }, { id: "a", value: "A" }] })
+        );
+        draw();
+        click(".validate-text-resources-button");
+        click(".order-resources-alphabetically-button");
+        const values = JSON.parse(localStorage.getItem("textResources")!).resources.map(({ value }: { value: string }) => value);
+        expect(values).toEqual(["Uten id", "A", "B"]);
+    });
+
+    it("leave out texts without an id, and Remove duplicates keeps them", () => {
+        localStorage.setItem(
+            "textResources",
+            JSON.stringify({ resources: [{ value: "En" }, { value: "" }, { id: "app.unused", value: "A" }, { id: "app.unused", value: "B" }] })
+        );
+        draw();
+        expect(counts()).toEqual([1, 2, 0]);
+        click(".validate-text-resources-button");
+        click(".remove-duplicate-resources-button");
+        const values = JSON.parse(localStorage.getItem("textResources")!).resources.map(({ value }: { value: string }) => value);
+        expect(values).toEqual(["En", "", "A"]);
+        expect(counts()).toEqual([0, 1, 0]);
+    });
 });

@@ -464,6 +464,7 @@ function getMissingTexts(customBindings: Set<unknown>, altinnTexts: Set<unknown>
  * This function collects all resource bindings from both Altinn and custom components,
  * compares them with the available text resources and default text resources,
  * and returns validation results including unused, missing, duplicate, and empty text resources.
+ * Text resources without an id are left out.
  *
  * @returns {Object} validationResults - An object containing the following properties:
  *   @property {Array<string>} unusedResourceBindings - Resource bindings that are not used in text resources.
@@ -473,7 +474,8 @@ function getMissingTexts(customBindings: Set<unknown>, altinnTexts: Set<unknown>
  */
 export function validateResources() {
     const componentCode = getLayoutCode();
-    const textResources = getTextResources();
+    // A text still being written can be without an id, and there is nothing to check it by until it has one.
+    const textResources = { resources: (getTextResources()?.resources ?? []).filter((res: ApiValue) => typeof res.id === "string") };
     const defaultTextResources = getDefaultTextResources() as ApiValue;
 
     const normalizedComponentCode = componentCode ?? [];

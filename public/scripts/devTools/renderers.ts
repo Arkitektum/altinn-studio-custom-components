@@ -354,7 +354,10 @@ export function renderSidebar() {
         setIconLabel(orderResourcesAlphabeticallyByIdButtonElement, "sort", "Order by ID");
         orderResourcesAlphabeticallyByIdButtonElement.onclick = function () {
             const currentTextResourcesValue = getTextResources();
-            const orderedResources = [...currentTextResourcesValue.resources].sort((a, b) => a.id.localeCompare(b.id));
+            // Nothing is stored before the first text is added, and a text still being written can be without an id.
+            const orderedResources = [...(currentTextResourcesValue.resources ?? [])].sort((a, b) =>
+                String(a.id ?? "").localeCompare(String(b.id ?? ""))
+            );
             const updatedTextResourcesValue = {
                 ...currentTextResourcesValue,
                 resources: orderedResources
