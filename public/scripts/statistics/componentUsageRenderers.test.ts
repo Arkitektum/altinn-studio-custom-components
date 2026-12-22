@@ -39,6 +39,17 @@ describe("renderComponentUsageListItem", () => {
         expect(element.querySelectorAll(".app-using-component-list-item").length).toBe(3);
     });
 
+    it("keeps apps apart whose owner and name join the same way with a hyphen", () => {
+        const usages = [
+            { id: "c1", appOwner: "a-b", appName: "c", layoutName: "p" },
+            { id: "c2", appOwner: "a", appName: "b-c", layoutName: "p" }
+        ];
+        const element = renderComponentUsageListItem({ tagName: "custom-field-data", usages });
+        expect(element.querySelector(".app-usage")!.textContent).toContain("Apps: 2");
+        const appTitles = element.querySelectorAll(".app-usage-details-list .app-usage-summary-title");
+        expect(Array.from(appTitles).map((node) => node.textContent)).toEqual(["a-b/c", "a/b-c"]);
+    });
+
     it("groups indirect usages by app and by display layout", () => {
         const component = {
             tagName: "custom-field-data",

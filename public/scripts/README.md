@@ -12,6 +12,7 @@ TypeScript for the development pages. The two subfolders hold the entry points t
 | `validators.ts`, `textResourceGetters.ts`                                            | Collect resource bindings from layouts and check them against the text resources, used by both pages                                              |
 | `filters.ts`, `filterControls.ts`, `textResourceUsageRenderers.ts`, `usageCounts.ts` | Filtering and drawing the usage lists on the Statistics page, including the resource usage page                                                   |
 | `formatters.ts`, `icons.ts`, `languages.ts`, `pageScale.ts`                          | Small shared helpers: JSON parsing and formatting, SVG icons, the nb/nn/en language list, and A4 page scaling                                     |
+| `drawComponents.ts`                                                                  | Draws a layout's components with their data, used by both pages                                                                                   |
 | `types.ts`                                                                           | Types for the API data and layouts the pages pass around                                                                                          |
 
 Tests sit next to the code as `<file>.test.ts`, run by jest.

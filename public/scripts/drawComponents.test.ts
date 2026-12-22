@@ -1,4 +1,4 @@
-import type { LayoutComponent } from "../types.ts";
+import type { LayoutComponent } from "./types.ts";
 
 import { drawLayoutComponents } from "./drawComponents.ts";
 
@@ -43,5 +43,10 @@ describe("drawLayoutComponents", () => {
         const [fieldEntry, headerEntry] = drawLayoutComponents([field, header], dataModels, "Skjema", undefined);
         expect(headerEntry!.element.style.margin).not.toBe("");
         expect(fieldEntry!.element.style.margin).toBe("");
+    });
+
+    it("reads from the main data model when no data type or file is chosen, as in the Developer tools", () => {
+        const [entry] = drawLayoutComponents([field], [{ dataType: "Skjema", data: { eiendom: { adresse: "Storgata 1" } } }]);
+        expect(entry!.element.querySelector("custom-field-data")!.getAttribute("formdata")).toContain("Storgata 1");
     });
 });

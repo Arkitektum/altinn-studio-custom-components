@@ -56,10 +56,7 @@ describe("addDataModel", () => {
     it("adds a new data model", () => {
         localStorageUtils.addDataModel();
         const models = JSON.parse(localStorage.getItem("dataModels")!);
-        expect(Array.isArray(models)).toBe(true);
-        expect(models[0]).toHaveProperty("data");
-        expect(models[0]).toHaveProperty("dataType");
-        expect(models[0]).toHaveProperty("expanded", true);
+        expect(models).toEqual([{ data: "", dataType: "" }]);
     });
 });
 

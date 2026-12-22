@@ -35,7 +35,7 @@ export function getPackageFileUrl(version: string, fileName: string) {
  */
 async function fetchApiJson(path: string, what: string) {
     try {
-        const response = await fetch(`http://localhost:${API_PORT}/api/${path}`);
+        const response = await fetch(`${API_ORIGIN}/api/${path}`);
         if (!response.ok) {
             throw new Error(`Failed to fetch ${what}: ${response.statusText}`);
         }

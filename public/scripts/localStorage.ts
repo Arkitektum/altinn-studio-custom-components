@@ -99,7 +99,7 @@ export function getTextResources(language = getSelectedLanguage()) {
  */
 export function addDataModel() {
     const dataModels = getDataModels() || [];
-    dataModels.push({ data: "", dataType: "", expanded: true });
+    dataModels.push({ data: "", dataType: "" });
     addValueToLocalStorage("dataModels", JSON.stringify(dataModels));
 }
 

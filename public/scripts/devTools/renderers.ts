@@ -1,13 +1,7 @@
-import type { ApiValue, LayoutComponent } from "../types.ts";
+import type { ApiValue } from "../types.ts";
 import type { LayoutFinding } from "./layoutChecks.ts";
 // Dependencies
-import {
-    CustomElementHtmlAttributes,
-    addContainerElement,
-    appendChildren,
-    createCustomElement,
-    getDataForComponent
-} from "@arkitektum/altinn-studio-custom-components-utils";
+import { appendChildren } from "@arkitektum/altinn-studio-custom-components-utils";
 
 // Local functions
 import {
@@ -26,6 +20,7 @@ import { getWorkspace, getWorkspaceFileName, parseWorkspace, storeWorkspace } fr
 import { renderValidationMessages, validateResources } from "../validators.ts";
 import { applyLanguage } from "./language.ts";
 import { checkLayoutComponents } from "./layoutChecks.ts";
+import { drawLayoutComponents } from "../drawComponents.ts";
 import { renderEmptyPreviewMessage } from "./emptyStates.ts";
 
 // Global functions
@@ -51,24 +46,7 @@ export function renderResults() {
 
     const containerElement = document.getElementById("code-results");
     containerElement!.innerHTML = "";
-    const dataModels = getDataModels();
-    const resultsElements = components
-        .map((component: LayoutComponent | undefined) => {
-            if (!component?.tagName) {
-                return;
-            }
-            const data = getDataForComponent(component, dataModels);
-            const htmlAttributes = new CustomElementHtmlAttributes({
-                ...component,
-                formData: data
-            });
-            const containerElement = addContainerElement(createCustomElement(component?.tagName, htmlAttributes));
-            if (component?.tagName === "custom-header-text") {
-                containerElement.style.margin = "0 -.75rem";
-            }
-            return containerElement;
-        })
-        .filter((attr: ApiValue) => attr !== undefined);
+    const resultsElements = drawLayoutComponents(components, getDataModels()).map(({ element }) => element);
     if (resultsElements.length) {
         appendChildren(containerElement!, resultsElements);
     } else {

@@ -3,7 +3,7 @@ import type { RenderTarget } from "./renderHealth.ts";
 // Local functions
 import { API_ORIGIN, fetchAltinnStudioForms, fetchExampleData, getPackageFileUrl } from "./apiHelpers.ts";
 import { buildPreviewDocument, compareDrawnComponents, createFrame, frameLoaded, getInstalledVersion } from "./upgradePreview.ts";
-import { drawLayoutComponents } from "./drawComponents.ts";
+import { drawLayoutComponents } from "../drawComponents.ts";
 import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { getDisplayLayoutsAddress } from "./pageLinks.ts";
 import { getRenderTargets } from "./renderHealth.ts";

@@ -2,7 +2,7 @@ import type { ApiValue, DisplayLayoutEntry, LayoutComponent } from "../types.ts"
 // Local functions
 import { fetchAltinnStudioForms, fetchExampleData } from "./apiHelpers.ts";
 import { findExampleDataForApp, getDataModelsForApp } from "./renderers.ts";
-import { drawLayoutComponents } from "./drawComponents.ts";
+import { drawLayoutComponents } from "../drawComponents.ts";
 import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { pluralize } from "../formatters.ts";
 

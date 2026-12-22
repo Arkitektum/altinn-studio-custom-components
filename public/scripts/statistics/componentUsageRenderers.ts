@@ -23,7 +23,7 @@ function getAppUsageCountForComponent(component: LayoutComponent | undefined) {
     if (!component?.usages) {
         return 0;
     }
-    const uniqueAppIds = new Set(component.usages.map((usage: ApiValue) => `${usage?.appOwner}-${usage?.appName}`));
+    const uniqueAppIds = new Set(component.usages.map((usage: ApiValue) => `${usage?.appOwner}/${usage?.appName}`));
     return uniqueAppIds.size;
 }
 
@@ -43,7 +43,7 @@ function groupUsagesByAppAndLayout(usages: ApiValue, predicate: (usage: ApiValue
         if (!predicate(usage)) {
             return;
         }
-        const appKey = `${usage.appOwner}-${usage.appName}`;
+        const appKey = `${usage.appOwner}/${usage.appName}`;
         if (!appUsageMap[appKey]) {
             appUsageMap[appKey] = {
                 appOwner: usage.appOwner,

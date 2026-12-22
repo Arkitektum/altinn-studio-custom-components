@@ -53,7 +53,7 @@ import {
 } from "../textResourceUsageRenderers.ts";
 import { getInstalledVersion, renderUpgradePreview } from "./upgradePreview.ts";
 import { setIconLabel, setStackedIconLabel } from "../icons.ts";
-import { drawLayoutComponents } from "./drawComponents.ts";
+import { drawLayoutComponents } from "../drawComponents.ts";
 import { getAppEntries } from "./displayLayoutHelpers.ts";
 import { getDevToolsWorkspaceForDisplayLayout } from "./openInDevTools.ts";
 import { getPackageVersionClasses } from "./versionStatus.ts";

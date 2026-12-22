@@ -2,7 +2,7 @@ import type { ApiValue } from "../types.ts";
 import type { RenderTarget } from "./renderHealth.ts";
 // Local functions
 import { fetchAltinnStudioForms, fetchExampleData } from "./apiHelpers.ts";
-import { drawLayoutComponents } from "./drawComponents.ts";
+import { drawLayoutComponents } from "../drawComponents.ts";
 import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { getRenderTargets } from "./renderHealth.ts";
 import { pluralize } from "../formatters.ts";
