@@ -270,12 +270,36 @@ export interface UpgradePreviewOptions {
     /** The ids, or tag names, of the form's components, in order, to name the ones that differ. */
     componentNames: string[];
     textResources: unknown;
-    /** The app's and the package's nb texts for a single text missing from those in the language, null for nb. */
+    /** The app's nb texts, and the package's from the local source, for a single text missing from those in the language, null for nb. */
     fallbackTextResources?: unknown;
     fallbackDefaultTextResources?: unknown;
     /** The package's default text resources from the local source, in the language chosen on the page. */
     localDefaultTextResources: unknown;
     language: string;
+}
+
+/** An installed version's own texts, as its frame is given them. */
+export type InstalledTexts = Required<Pick<PreviewDocumentOptions, "defaultTextResources" | "fallbackDefaultTextResources">>;
+
+/**
+ * An installed version's own texts: those in the language, and its nb texts for a single text missing from them. A version published without texts in the language is drawn with its nb texts.
+ *
+ * @param {string} version - The installed version.
+ * @param {string} language - The language chosen on the page.
+ * @returns {Promise<InstalledTexts>} The texts, with null for the fallback when they are the nb texts themselves.
+ * @throws {Error} When a file cannot be loaded, other than one in the language that the version does not have.
+ */
+export async function fetchInstalledTexts(version: string, language: string): Promise<InstalledTexts> {
+    const fetchTexts = async (fileLanguage: string): Promise<unknown> => {
+        const response = await fetch(getPackageFileUrl(version, `resource.${fileLanguage}.json`));
+        if (response.status === 404 && fileLanguage !== "nb") return null;
+        if (!response.ok) throw new Error(`answered ${response.status}`);
+        return response.json();
+    };
+    const [nbTexts, languageTexts] = await Promise.all([fetchTexts("nb"), language === "nb" ? null : fetchTexts(language)]);
+    return languageTexts
+        ? { defaultTextResources: languageTexts, fallbackDefaultTextResources: nbTexts }
+        : { defaultTextResources: nbTexts, fallbackDefaultTextResources: null };
 }
 
 /**
@@ -293,11 +317,9 @@ export async function renderUpgradePreview(containerElement: HTMLElement, option
     statusElement.textContent = `Loading version ${version}…`;
     containerElement.replaceChildren(statusElement);
 
-    let installedDefaultTextResources: unknown;
+    let installedTexts: InstalledTexts;
     try {
-        const response = await fetch(getPackageFileUrl(version, "resource.nb.json"));
-        if (!response.ok) throw new Error(`answered ${response.status}`);
-        installedDefaultTextResources = await response.json();
+        installedTexts = await fetchInstalledTexts(version, options.language);
     } catch (error) {
         console.error(`Could not load version ${version} of the package:`, error);
         statusElement.textContent = `Version ${version} could not be loaded from the API. Is it running, and can it reach npm?`;
@@ -310,7 +332,6 @@ export async function renderUpgradePreview(containerElement: HTMLElement, option
     const common = {
         textResources: options.textResources,
         fallbackTextResources: options.fallbackTextResources,
-        fallbackDefaultTextResources: options.fallbackDefaultTextResources,
         language: options.language,
         componentsHtml: options.componentsHtml,
         pageHeadHtml: options.pageHeadHtml,
@@ -321,13 +342,14 @@ export async function renderUpgradePreview(containerElement: HTMLElement, option
         ...common,
         scriptUrl: getPackageFileUrl(version, "main.js"),
         styleUrl: getPackageFileUrl(version, "main.css"),
-        defaultTextResources: installedDefaultTextResources
+        ...installedTexts
     });
     localFrame.srcdoc = buildPreviewDocument({
         ...common,
         scriptUrl: new URL("main.js", globalThis.location.origin).href,
         styleUrl: new URL("main.css", globalThis.location.origin).href,
         defaultTextResources: options.localDefaultTextResources,
+        fallbackDefaultTextResources: options.fallbackDefaultTextResources,
         // The dev server builds main.js with eval source maps. The installed version is a published, minified build and needs no eval.
         allowEval: true
     });

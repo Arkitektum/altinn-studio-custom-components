@@ -6,6 +6,7 @@ import {
     compareDrawnComponents,
     createFrame,
     drawnOutput,
+    fetchInstalledTexts,
     fitComparison,
     getComparisonScale,
     getDrawnHeight,
@@ -235,6 +236,75 @@ describe("renderUpgradePreview", () => {
         });
         expect(asked).toEqual([getPackageFileUrl("17.2.0", "resource.nb.json")]);
         expect(asked[0]!.endsWith("/api/packageFiles/17.2.0/resource.nb.json")).toBe(true);
+    });
+});
+
+describe("the installed version's texts", () => {
+    const originalFetch = globalThis.fetch;
+    let asked: string[];
+    /** Answers for the languages the version has a resource file in, and with a status of its own for the rest. */
+    const stubTexts = (languages: string[], missingStatus = 404) => {
+        asked = [];
+        globalThis.fetch = (async (url: string) => {
+            const language = /resource\.(\w+)\.json$/.exec(String(url))![1]!;
+            asked.push(language);
+            const ok = languages.includes(language);
+            return { ok, status: ok ? 200 : missingStatus, json: async () => ({ language, resources: [] }) };
+        }) as unknown as typeof fetch;
+    };
+    afterEach(() => {
+        globalThis.fetch = originalFetch;
+    });
+
+    it("are those in the language, with its own nb texts for a single missing one", async () => {
+        stubTexts(["nb", "nn", "en"]);
+        expect(await fetchInstalledTexts("17.2.0", "nn")).toEqual({
+            defaultTextResources: { language: "nn", resources: [] },
+            fallbackDefaultTextResources: { language: "nb", resources: [] }
+        });
+        expect(asked.sort()).toEqual(["nb", "nn"]);
+    });
+    it("are its nb texts, asked for once and without a fallback, in nb", async () => {
+        stubTexts(["nb", "nn", "en"]);
+        expect(await fetchInstalledTexts("17.2.0", "nb")).toEqual({
+            defaultTextResources: { language: "nb", resources: [] },
+            fallbackDefaultTextResources: null
+        });
+        expect(asked).toEqual(["nb"]);
+    });
+    it("are its nb texts when the version has none in the language", async () => {
+        stubTexts(["nb"]);
+        expect(await fetchInstalledTexts("16.0.0", "en")).toEqual({
+            defaultTextResources: { language: "nb", resources: [] },
+            fallbackDefaultTextResources: null
+        });
+    });
+    it("cannot be loaded when the API fails for the language, or has no nb texts", async () => {
+        stubTexts(["nb"], 502);
+        await expect(fetchInstalledTexts("17.2.0", "en")).rejects.toThrow("answered 502");
+        stubTexts(["en"]);
+        await expect(fetchInstalledTexts("17.2.0", "en")).rejects.toThrow("answered 404");
+    });
+    it("go in the installed version's frame, and the local build's in its own", async () => {
+        stubTexts(["nb", "nn"]);
+        const container = document.createElement("div");
+        void renderUpgradePreview(container, {
+            version: "17.2.0",
+            componentsHtml: "",
+            pageHeadHtml: "",
+            bodyClasses: [],
+            componentNames: [],
+            textResources: {},
+            localDefaultTextResources: "local nn",
+            fallbackDefaultTextResources: "local nb",
+            language: "nn"
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const [installed, local] = Array.from(container.querySelectorAll("iframe"), (frame) => frame.srcdoc);
+        expect(installed).toContain('const defaultTextResources = {"language":"nn","resources":[]};');
+        expect(installed).toContain('globalThis.fallbackDefaultTextResources = {"language":"nb","resources":[]};');
+        expect(local).toContain('const defaultTextResources = "local nn";');
+        expect(local).toContain('globalThis.fallbackDefaultTextResources = "local nb";');
     });
 });
 

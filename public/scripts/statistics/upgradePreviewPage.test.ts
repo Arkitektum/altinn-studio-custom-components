@@ -156,7 +156,7 @@ describe("Compare with installed version on the display layouts page", () => {
                 .getAttribute("content")!;
         expect(scriptSource(frames[0]!)).not.toContain("'unsafe-eval'");
         expect(scriptSource(frames[1]!)).toContain("script-src 'unsafe-inline' 'unsafe-eval'");
-        expect(asked).toHaveLength(1);
+        expect(asked.map((url) => url.split("/").at(-1)).sort()).toEqual(["resource.nb.json", "resource.nn.json"]);
     });
 
     describe("staying open as the choices change", () => {

@@ -26,7 +26,7 @@ export const API_ORIGIN = `http://localhost:${API_PORT}`;
  * The address of a file of a published version of the package, served by -api from npm.
  *
  * @param {string} version - A full version number, e.g. "17.2.0".
- * @param {string} fileName - "main.js", "main.css" or "resource.nb.json".
+ * @param {string} fileName - "main.js", "main.css" or a resource file such as "resource.nb.json".
  * @returns {string} The address.
  */
 export function getPackageFileUrl(version: string, fileName: string) {
