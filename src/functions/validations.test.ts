@@ -34,7 +34,15 @@ const mockTextResources = {
 
 jest.mock("@arkitektum/altinn-studio-custom-components-utils", () => ({
     getTextResources: jest.fn(() => mockTextResources),
-    getDefaultTextResources: jest.fn(() => mockTextResources)
+    getDefaultTextResources: jest.fn(() => mockTextResources),
+    // The nb texts, there when the reader's language is another one.
+    getFallbackTextResources: jest.fn(() => ({
+        resources: [
+            { id: "app.onlyInNb", value: "Bare på bokmål" },
+            { id: "desc", value: "Tekst på bokmål" }
+        ]
+    })),
+    getFallbackDefaultTextResources: jest.fn(() => ({ resources: [{ id: "package.onlyInNb", value: "Bare på bokmål i pakken" }] }))
 }));
 
 describe("hasValidationMessages", () => {
@@ -95,6 +103,12 @@ describe("hasMissingTextResources", () => {
         expect(result.info).toHaveLength(1);
     });
 
+    it("returns no error for a text found only in the fallback language, since that text is shown", () => {
+        const result = hasMissingTextResources({ comp1: { title: "app.onlyInNb", emptyFieldText: "package.onlyInNb" } });
+        expect(result.error).toHaveLength(0);
+        expect(result.info).toHaveLength(0);
+    });
+
     it("uses provided ValidationMessages instance", () => {
         const bindings = {
             comp1: { missing: "notfound" }
@@ -134,6 +148,14 @@ describe("validateTableHeadersTextResourceBindings", () => {
         const result = validateTableHeadersTextResourceBindings(columns);
         expect(result.error).toHaveLength(1);
         expect(result.info).toHaveLength(1);
+    });
+
+    it("returns no error for a text found only in the fallback language, since that text is shown", () => {
+        const result = validateTableHeadersTextResourceBindings([
+            { resourceBindings: { title: "app.onlyInNb", emptyFieldText: "package.onlyInNb" } }
+        ]);
+        expect(result.error).toHaveLength(0);
+        expect(result.info).toHaveLength(0);
     });
 
     it("checks nothing, rather than throwing, when the columns are missing", () => {
