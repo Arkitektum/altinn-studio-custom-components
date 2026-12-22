@@ -244,29 +244,29 @@ describe("renderValidationMessages", () => {
     });
 });
 
-describe("resourceIsUsedInComponent", () => {
-    it("returns true if resource is used in custom component", () => {
+describe("getComponentTextIds per kind of component", () => {
+    it("finds a resource binding on a custom component", () => {
         const component = { tagName: "X", type: "Custom", resourceBindings: { a: "id1" } };
         const resource = { id: "id1" };
-        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
+        expect(validators.getComponentTextIds(component).has(resource.id)).toBe(true);
     });
     it("does not read resourceBindings on Altinn's own components, which use textResourceBindings", () => {
         const component = { tagName: "X", type: "Altinn", resourceBindings: { a: "id1" } };
         const resource = { id: "id1" };
-        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(false);
+        expect(validators.getComponentTextIds(component).has(resource.id)).toBe(false);
     });
-    it("returns true for a text resource binding on one of Altinn's own components", () => {
+    it("finds a text resource binding on one of Altinn's own components", () => {
         const component = { id: "g", type: "Group", textResourceBindings: { title: "resource.fakturamottaker.title" } };
-        expect(validators.resourceIsUsedInComponent(component, { id: "resource.fakturamottaker.title" })).toBe(true);
-        expect(validators.resourceIsUsedInComponent(component, { id: "resource.other.title" })).toBe(false);
+        expect(validators.getComponentTextIds(component).has("resource.fakturamottaker.title")).toBe(true);
+        expect(validators.getComponentTextIds(component).has("resource.other.title")).toBe(false);
     });
-    it("returns true for an option label on one of Altinn's own components", () => {
+    it("finds an option label on one of Altinn's own components", () => {
         const component = { id: "r", type: "RadioButtons", options: [{ label: "resource.ja", value: "true" }] };
-        expect(validators.resourceIsUsedInComponent(component, { id: "resource.ja" })).toBe(true);
+        expect(validators.getComponentTextIds(component).has("resource.ja")).toBe(true);
     });
 });
 
-describe("resourceIsUsedInComponent with text expressions and option texts", () => {
+describe("getComponentTextIds with text expressions and option texts", () => {
     const resource = { id: "resource.innspill.frist-1.text" };
 
     it("finds a text expression on a custom component, at any depth", () => {
@@ -276,15 +276,15 @@ describe("resourceIsUsedInComponent with text expressions and option texts", () 
             tagName: "custom-paragraph-text",
             textResourceBindings: { title: ["concat", ["text", "resource.innspill.frist-1.text"], " ", ["dataModel", "frist"]] }
         };
-        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
+        expect(validators.getComponentTextIds(component).has(resource.id)).toBe(true);
     });
     it("finds a text expression on one of Altinn's own components", () => {
         const component = { id: "p1", type: "Paragraph", hidden: ["equals", ["text", "resource.innspill.frist-1.text"], ""] };
-        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(true);
+        expect(validators.getComponentTextIds(component).has(resource.id)).toBe(true);
     });
     it("does not look through the form data a component is read with", () => {
         const component = { id: "p1", type: "Paragraph", formData: { value: ["text", "resource.innspill.frist-1.text"] } };
-        expect(validators.resourceIsUsedInComponent(component, resource)).toBe(false);
+        expect(validators.getComponentTextIds(component).has(resource.id)).toBe(false);
     });
     it("finds an option's description and help text", () => {
         const component = {
@@ -292,8 +292,8 @@ describe("resourceIsUsedInComponent with text expressions and option texts", () 
             type: "RadioButtons",
             options: [{ value: "1", label: "Ja", description: "resource.a.description", helpText: "resource.a.help" }]
         };
-        expect(validators.resourceIsUsedInComponent(component, { id: "resource.a.description" })).toBe(true);
-        expect(validators.resourceIsUsedInComponent(component, { id: "resource.a.help" })).toBe(true);
+        expect(validators.getComponentTextIds(component).has("resource.a.description")).toBe(true);
+        expect(validators.getComponentTextIds(component).has("resource.a.help")).toBe(true);
     });
 });
 
@@ -539,22 +539,7 @@ describe("getUsageForMissingResources for an id Altinn's own components bind", (
     });
 });
 
-describe("getResourceUsageForLayout", () => {
-    it("returns components using resource", () => {
-        const layout = { layout: { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }] } } };
-        const resource = { id: "id1" };
-        const result = validators.getResourceUsageForLayout(layout, resource);
-        expect(result.length).toBe(1);
-    });
-    it("returns empty if none use resource", () => {
-        const layout = { layout: { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id2" } }] } } };
-        const resource = { id: "id1" };
-        const result = validators.getResourceUsageForLayout(layout, resource);
-        expect(result.length).toBe(0);
-    });
-});
-
-describe("getResourceUsage", () => {
+describe("getUsageByTextId", () => {
     it("returns usage across layouts", () => {
         const layouts = [
             {
@@ -570,8 +555,7 @@ describe("getResourceUsage", () => {
                 layout: { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id2" } }] } }
             }
         ];
-        const resource = { id: "id1" };
-        const result = validators.getResourceUsage(layouts, resource);
+        const result = validators.getUsageByTextId(layouts).get("id1")!;
         expect(result.length).toBe(1);
         expect(result[0].appName).toBe("a");
         expect(result[0].layouts.length).toBe(1);
@@ -585,7 +569,7 @@ describe("getResourceUsage", () => {
             { appOwner: "a-b", appName: "c", layoutName: "DisplayLayout", layout: binding },
             { appOwner: "a", appName: "b-c", layoutName: "DisplayLayout", layout: binding }
         ];
-        const result = validators.getResourceUsage(layouts, { id: "id1" });
+        const result = validators.getUsageByTextId(layouts).get("id1")!;
         expect(result.map((usage: ApiValue) => `${usage.appOwner}/${usage.appName}`)).toEqual(["a-b/c", "a/b-c"]);
     });
 
@@ -604,8 +588,7 @@ describe("getResourceUsage", () => {
                 layout: { data: { layout: [{ tagName: "Y", type: "Custom", resourceBindings: { a: "id1" } }] } }
             }
         ];
-        const resource = { id: "id1" };
-        const result = validators.getResourceUsage(layouts, resource);
+        const result = validators.getUsageByTextId(layouts).get("id1")!;
         expect(result.length).toBe(1);
         expect(result[0].layouts.map((layout: Layout | undefined) => layout!.layoutName)).toEqual(["DisplayLayout", "SvarSkjema"]);
     });
@@ -626,9 +609,30 @@ describe("getResourceUsage", () => {
                 layout: { data: { layout: [{ tagName: "Y", type: "Custom", resourceBindings: { a: "id1" } }] } }
             }
         ];
-        const result = validators.getResourceUsage(layouts, { id: "id1" });
+        const result = validators.getUsageByTextId(layouts).get("id1")!;
         expect(Object.keys(result[0].layouts[0])).not.toContain("subformAppName");
         expect(result[0].layouts[1].subformAppName).toBe("sub-v1");
+    });
+
+    it("lists a component once for an id it binds twice, and every component of a layout under one entry", () => {
+        const layout = [
+            { id: "c1", tagName: "X", type: "Custom", resourceBindings: { a: "id1", b: "id1", c: "id2" } },
+            { id: "c2", tagName: "X", type: "Custom", resourceBindings: { a: "id1" } }
+        ];
+        const usage = validators.getUsageByTextId([{ appOwner: "o", appName: "a", layoutName: "p", layout: { data: { layout } } }]);
+        expect(usage.get("id1")).toEqual([
+            { appOwner: "o", appName: "a", layouts: [{ layoutName: "p", componentsUsingResource: [layout[0], layout[1]] }] }
+        ]);
+        expect(usage.get("id2")![0].layouts[0].componentsUsingResource).toEqual([layout[0]]);
+    });
+
+    it("has no entry for an id no layout binds, and none at all without layouts", () => {
+        const layouts = [
+            { appOwner: "o", appName: "a", layout: { data: { layout: [{ tagName: "X", type: "Custom", resourceBindings: { a: "id2" } }] } } }
+        ];
+        expect(validators.getUsageByTextId(layouts).has("id1")).toBe(false);
+        expect(validators.getUsageByTextId([undefined, { appOwner: "o", appName: "a" }]).size).toBe(0);
+        expect(validators.getUsageByTextId(undefined).size).toBe(0);
     });
 });
 
@@ -661,6 +665,28 @@ describe("getUsageForResources", () => {
         expect(result.usage).toHaveLength(1);
         expect(result.usage[0].layouts[0].layoutName).toBe("hovedskjema/oversendelsesbrev");
         expect(result.overriddenWithSameValue).toBe(true);
+    });
+
+    it("reads each component once, however many texts it looks up", () => {
+        let reads = 0;
+        const component = {
+            type: "Custom",
+            tagName: "X",
+            get resourceBindings() {
+                reads++;
+                return { a: "id1" };
+            }
+        };
+        const layouts = [{ appOwner: "o", appName: "a", layout: { data: { layout: [component] } } }];
+        const readsFor = (count: number) => {
+            reads = 0;
+            validators.getUsageForResources(
+                layouts,
+                Array.from({ length: count }, (_, index) => ({ id: `id${index}` }))
+            );
+            return reads;
+        };
+        expect(readsFor(50)).toBe(readsFor(1));
     });
 });
 

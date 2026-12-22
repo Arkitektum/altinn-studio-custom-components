@@ -529,19 +529,6 @@ export function renderValidationMessages(validationResults: ApiValue) {
 }
 
 /**
- * Checks if a given resource is used in a component: through a custom component's resource bindings, or through the
- * text resource bindings and other texts of one of Altinn's own components, which since
- * Dibk.Ftpb.Common.AltinnApps 1.9.0 read the package's text resources too.
- *
- * @param {Object} component - The component object to check.
- * @param {Object} resource - The resource object to look for, expected to have an `id` property.
- * @returns {boolean} Returns true if the resource is used in the component, false otherwise.
- */
-export function resourceIsUsedInComponent(component: LayoutComponent | undefined, resource: ApiValue) {
-    return getComponentTextIds(component).has(resource?.id);
-}
-
-/**
  * The text resource bindings of a component: a custom component's resource bindings, text resource bindings and text
  * expressions, or the text resource bindings, other texts (option labels, column headers, tab titles and so on) and text
  * expressions of one of Altinn's own components. A text resource binding can be literal text rather than an id (see isTextResourceId).
@@ -563,57 +550,38 @@ export function getComponentTextIds(component: LayoutComponent | undefined) {
 }
 
 /**
- * Retrieves all components from a layout that use a specified resource.
+ * Where each text is used across the layouts, by the text's id. Every component is read once, so looking up many texts costs no more than looking up one.
  *
- * @param {Object} layout - The layout object containing component data.
- * @param {*} resource - The resource to check for usage within components.
- * @returns {Array<Object>} An array of components that use the specified resource.
- */
-export function getResourceUsageForLayout(layout: Layout | undefined, resource: ApiValue) {
-    const componentsInLayout = Array.isArray(layout?.layout?.data?.layout) ? layout.layout.data.layout : null;
-    const componentsUsingResource = [];
-    if (componentsInLayout) {
-        for (const component of componentsInLayout) {
-            if (resourceIsUsedInComponent(component, resource)) {
-                componentsUsingResource.push(component);
-            }
-        }
-    }
-    return componentsUsingResource;
-}
-
-/**
- * Retrieves the usage of a specific resource across multiple layouts.
- *
- * @param {Array<Object>} layouts - An array of layout objects to search through.
- * @param {string} resource - The resource identifier to look for in the layouts.
- * @returns {Array<Object>} An array of objects, each containing:
+ * @param {Array<Object>} layouts - The layouts to read, one entry per layout.
+ * @returns {Map<unknown, Array<Object>>} Per id, the apps that use it in the order they were first found, each containing:
  *   - {string} appOwner: The owner of the app.
  *   - {string} appName: The name of the app.
- *   - {Array} layouts: Per display layout usage, each containing a `layoutName` and the `componentsUsingResource` list.
+ *   - {Array} layouts: The layouts that use it, each containing a `layoutName` and the `componentsUsingResource` list.
  */
-export function getResourceUsage(layouts: ApiValue, resource: ApiValue) {
-    const appUsageMap: Record<string, ApiValue> = {};
-    layouts.forEach((layout: Layout | undefined) => {
-        const componentsUsingResource = getResourceUsageForLayout(layout, resource);
-        if (componentsUsingResource.length === 0) {
-            return;
+export function getUsageByTextId(layouts: ApiValue): Map<unknown, ApiValue[]> {
+    const appUsagesById: Map<unknown, Map<string, ApiValue>> = new Map();
+    for (const layout of layouts ?? []) {
+        const components = Array.isArray(layout?.layout?.data?.layout) ? layout.layout.data.layout : [];
+        const componentsById: Map<unknown, LayoutComponent[]> = new Map();
+        for (const component of components) {
+            for (const id of getComponentTextIds(component)) {
+                if (!componentsById.has(id)) componentsById.set(id, []);
+                componentsById.get(id)!.push(component);
+            }
         }
-        const appKey = `${layout!.appOwner}/${layout!.appName}`;
-        if (!appUsageMap[appKey]) {
-            appUsageMap[appKey] = {
-                appOwner: layout!.appOwner,
-                appName: layout!.appName,
-                layouts: []
-            };
+        const appKey = `${layout?.appOwner}/${layout?.appName}`;
+        for (const [id, componentsUsingResource] of componentsById) {
+            if (!appUsagesById.has(id)) appUsagesById.set(id, new Map());
+            const appUsages = appUsagesById.get(id)!;
+            if (!appUsages.has(appKey)) appUsages.set(appKey, { appOwner: layout.appOwner, appName: layout.appName, layouts: [] });
+            appUsages.get(appKey).layouts.push({
+                layoutName: layout.layoutName,
+                ...(layout.subformAppName ? { subformAppName: layout.subformAppName } : {}),
+                componentsUsingResource
+            });
         }
-        appUsageMap[appKey].layouts.push({
-            layoutName: layout!.layoutName,
-            ...(layout!.subformAppName ? { subformAppName: layout!.subformAppName } : {}),
-            componentsUsingResource
-        });
-    });
-    return Object.values(appUsageMap);
+    }
+    return new Map([...appUsagesById].map(([id, appUsages]) => [id, [...appUsages.values()]]));
 }
 
 /** An app's own text resources by id, and the languages the app has texts in. */
@@ -700,8 +668,9 @@ export function appRepeatsResourceValue(appTexts: AppTexts | undefined, resource
 export function getUsageForResources(layouts: ApiValue, resources: ApiValue, appResourceValues: ApiValue = []) {
     const appTextsByApp = getAppTextsByApp(appResourceValues);
     const apps = Array.isArray(appResourceValues) ? appResourceValues : [];
+    const usageByTextId = getUsageByTextId(layouts);
     return resources.map((resource: ApiValue) => {
-        const layoutUsage = getResourceUsage(layouts, resource);
+        const layoutUsage = usageByTextId.get(resource?.id) ?? [];
         // Altinn reads such an id in every app, so an app no layout of which names it still uses it.
         const readByAltinnUsage = READ_BY_EVERY_APP.has(resource?.id)
             ? apps
@@ -779,12 +748,13 @@ export function textValuesKey(values: Record<string, unknown>) {
  */
 export function getUsageForMissingResources(layouts: ApiValue, missingResourceBindings: ApiValue, appResourceValues: ApiValue) {
     const appTextsByApp = getAppTextsByApp(appResourceValues);
+    const usageByTextId = getUsageByTextId(layouts);
     const missingResourcesUsage: ApiValue[] = [];
     const missingResourcesWithLocalValueUsage: ApiValue[] = [];
     missingResourceBindings.forEach((id: string) => {
         const appsWithoutText: ApiValue[] = [];
         const rowsByValue: Map<string, ApiValue> = new Map();
-        getResourceUsage(layouts, { id }).forEach((appUsage: ApiValue) => {
+        (usageByTextId.get(id) ?? []).forEach((appUsage: ApiValue) => {
             const values = appTextsByApp.get(`${appUsage.appOwner}/${appUsage.appName}`)?.valuesById.get(id);
             if (!values) {
                 appsWithoutText.push(appUsage);
