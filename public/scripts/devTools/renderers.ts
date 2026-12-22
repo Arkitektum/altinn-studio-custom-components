@@ -42,6 +42,7 @@ import { setIconLabel } from "../icons.ts";
  * - Creates a custom element and wraps it in a container.
  *
  * The resulting elements are then appended to the container element with the ID "code-results". With none to draw, it says how to get some there.
+ * The layout check and the text resource check in the sidebar follow what was drawn.
  */
 export function renderResults() {
     const componentCode = getLayoutCode();
@@ -74,10 +75,11 @@ export function renderResults() {
         containerElement!.appendChild(renderEmptyPreviewMessage());
     }
     renderLayoutFindings();
+    renderTextResourceCheck();
 }
 
 /**
- * Renders the language picker for the sidebar. Choosing a language stores it, puts its text resources on globalThis, and draws the sidebar, the preview and the text resource counts again.
+ * Renders the language picker for the sidebar. Choosing a language stores it, puts its text resources on globalThis, and draws the sidebar and the preview again.
  * An open editor stays open, and the text resources editor is filled with the chosen language's text resources.
  *
  * @returns {HTMLElement} The picker.
@@ -104,7 +106,6 @@ export function renderLanguagePicker() {
         applyLanguage(selectElement.value);
         renderSidebar();
         renderResults();
-        renderTextResourceStatusIndicators(validateResources());
         if (activeItemId === "text-resources-code") {
             updateDataInputElement(getCodeInputElementForTextResources());
         }
@@ -239,6 +240,27 @@ export function renderTextResourceStatusIndicators(validationResults: ApiValue) 
 }
 
 /**
+ * Checks the stored text resources against the layout code and the data models, and shows the counts in the sidebar.
+ */
+function renderTextResourceCheck() {
+    renderTextResourceStatusIndicators(validateResources());
+}
+
+/**
+ * Stores the text resources changed from the text resource check's dialog, closes it, and shows them in their editor and in the preview.
+ *
+ * @param {Object} textResources - The app's text resources in the chosen language, as changed.
+ */
+function storeTextResourcesFromDialog(textResources: ApiValue) {
+    addValueToLocalStorage(getTextResourcesStorageKey(), JSON.stringify(textResources, null, 2));
+    applyLanguage(getSelectedLanguage());
+    updateDataInputElement(getCodeInputElementForTextResources());
+    setActiveSidebarElement("text-resources-code");
+    closeValidationDialog();
+    renderResults();
+}
+
+/**
  * Renders the sidebar UI, including layout code, text resources, data model list, and related actions.
  *
  * The sidebar includes:
@@ -247,7 +269,7 @@ export function renderTextResourceStatusIndicators(validationResults: ApiValue) 
  * - Data model list and button to add new data models.
  *
  * This function manipulates the DOM directly to construct the sidebar and attaches event handlers for user interactions.
- * The item whose editor is open stays marked as active.
+ * The item whose editor is open stays marked as active, and the counts for both checks are drawn.
  */
 export function renderSidebar() {
     const sidebarElement = document.getElementById("sidebar");
@@ -337,14 +359,7 @@ export function renderSidebar() {
                 ...currentTextResourcesValue,
                 resources: orderedResources
             };
-            const updatedResourcesJson = JSON.stringify(updatedTextResourcesValue, null, 2);
-            addValueToLocalStorage(getTextResourcesStorageKey(), updatedResourcesJson);
-            const textResourcesInputElement = getCodeInputElementForTextResources();
-            updateDataInputElement(textResourcesInputElement);
-            setActiveSidebarElement(textResourcesItemId);
-            closeValidationDialog();
-            renderResults();
-            renderTextResourceStatusIndicators(validationResults);
+            storeTextResourcesFromDialog(updatedTextResourcesValue);
         };
         contentElement.appendChild(orderResourcesAlphabeticallyByIdButtonElement);
 
@@ -370,17 +385,7 @@ export function renderSidebar() {
                         return true;
                     })
                 };
-                const updatedResourcesJson = JSON.stringify(updatedTextResourcesValue, null, 2);
-                addValueToLocalStorage(getTextResourcesStorageKey(), updatedResourcesJson);
-                const textResourcesInputElement = getCodeInputElementForTextResources();
-                updateDataInputElement(textResourcesInputElement);
-                setActiveSidebarElement(textResourcesItemId);
-                closeValidationDialog();
-                renderResults();
-                renderTextResourceStatusIndicators({
-                    ...validationResults,
-                    duplicateTextResources: []
-                });
+                storeTextResourcesFromDialog(updatedTextResourcesValue);
             };
             contentElement.appendChild(removeDuplicateResourcesButtonElement);
         }
@@ -397,14 +402,7 @@ export function renderSidebar() {
                     ...currentTextResourcesValue,
                     resources: currentTextResourcesValue.resources.filter((res: ApiValue) => !unusedResourceIds.includes(res.id))
                 };
-                const updatedResourcesJson = JSON.stringify(updatedTextResourcesValue, null, 2);
-                addValueToLocalStorage(getTextResourcesStorageKey(), updatedResourcesJson);
-                const textResourcesInputElement = getCodeInputElementForTextResources();
-                updateDataInputElement(textResourcesInputElement);
-                setActiveSidebarElement(textResourcesItemId);
-                closeValidationDialog();
-                renderResults();
-                renderTextResourceStatusIndicators({ ...validationResults, unusedResourceBindings: [] });
+                storeTextResourcesFromDialog(updatedTextResourcesValue);
             };
             contentElement.appendChild(removeUnusedResourcesButtonElement);
         }
@@ -436,6 +434,7 @@ export function renderSidebar() {
     sidebarElement!.appendChild(renderWorkspaceButtons());
     if (activeItemId) setActiveSidebarElement(activeItemId);
     renderLayoutFindings();
+    renderTextResourceCheck();
 }
 
 /**
@@ -474,7 +473,6 @@ export function importWorkspace(text: string, fileName: string) {
     if (dataInputElement) dataInputElement.innerHTML = "";
     renderSidebar();
     renderResults();
-    renderTextResourceStatusIndicators(validateResources());
     return true;
 }
 

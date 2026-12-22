@@ -6,10 +6,9 @@ import { beautifyJson, parseJsonInput } from "./formatters.ts";
 import { addValueToLocalStorage, getDataModels, getTextResourcesStorageKey, getValueFromLocalStorage } from "./localStorage.ts";
 import { handleDataModelDataOnChange, handleDataModelTypeOnChange } from "./handlers.ts";
 import { renderJsonInputError, setActiveSidebarElement, updateDataInputElement } from "./UI.ts";
-import { renderResults, renderSidebar, renderTextResourceStatusIndicators } from "./devTools/renderers.ts";
+import { renderResults, renderSidebar } from "./devTools/renderers.ts";
 import { createCodeEditor } from "./devTools/codeEditor.ts";
 import { setIconLabel } from "./icons.ts";
-import { validateResources } from "./validators.ts";
 
 /**
  * Generates a summary text for a data model based on its type and index.
@@ -177,8 +176,7 @@ export function getCodeInputElementForDataModel(dataModelIndex: number) {
 
 /**
  * Creates and returns the layout code editor, initializes its value from local storage,
- * and sets up an onchange handler to beautify the JSON, update local storage, render results,
- * validate resources, and update status indicators.
+ * and sets up an onchange handler to beautify the JSON, update local storage and render results.
  * Invalid JSON saves nothing and is reported above the input.
  * While typing, valid JSON is saved and drawn once typing pauses, see previewWhileTyping.
  *
@@ -200,9 +198,6 @@ export function getCodeInputElementForLayoutCode() {
         if (!whileTyping) codeInputElement.value = json;
         addValueToLocalStorage("code", json);
         renderResults();
-
-        const validationResults = validateResources();
-        renderTextResourceStatusIndicators(validationResults);
     };
     codeInputElement.onchange = () => save(false);
     previewWhileTyping(codeInputElement, () => save(true));
@@ -256,7 +251,7 @@ function cleanUpTextResources(textResources: ApiValue) {
  * Creates and returns an editor for text resources.
  * The editor is pre-filled with the value from local storage (if available).
  * On change, it parses, cleans, beautifies, and saves the text resources,
- * updates the global `window.textResources`, and triggers rendering and validation.
+ * updates the global `window.textResources`, and renders the results.
  * Invalid JSON saves nothing and is reported above the input.
  * While typing, valid JSON is saved and drawn once typing pauses, see previewWhileTyping.
  *
@@ -280,9 +275,6 @@ export function getCodeInputElementForTextResources() {
         addValueToLocalStorage(storageKey, cleanedTextResourcesJson);
         globalThis.textResources = JSON.parse(cleanedTextResourcesJson);
         renderResults();
-
-        const validationResults = validateResources();
-        renderTextResourceStatusIndicators(validationResults);
     };
     codeInputElement.onchange = () => save(false);
     previewWhileTyping(codeInputElement, () => save(true));
