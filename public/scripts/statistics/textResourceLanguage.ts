@@ -55,11 +55,34 @@ export function applyTextResourcesForLanguage(
     const fallbackDefaultTextResources = readsFallbackLanguage
         ? null
         : getResourcesForLanguage(multilingualDefaultTextResources, TEXT_FALLBACK_LANGUAGE);
-    addDataToGlobalThis({
-        defaultTextResources,
-        appResourceValues,
-        textResources,
-        fallbackTextResources,
-        fallbackDefaultTextResources
-    });
+    const texts = { defaultTextResources, appResourceValues, textResources, fallbackTextResources, fallbackDefaultTextResources };
+    addDataToGlobalThis(texts);
+    lastApplied = { choice: [multilingualDefaultTextResources, multilingualAppResourceValues, language, appOwner, appName], texts };
+}
+
+/** What applyTextResourcesForLanguage was last called with, and what it put on globalThis. */
+let lastApplied: { choice: unknown[]; texts: Record<string, unknown> } | null = null;
+
+/**
+ * Puts an app's nb texts on globalThis, unless they are there already. A check that draws every app calls it before each drawing: the check gives the page a turn between drawings, and a form opened then puts its own texts there.
+ *
+ * @param {string} appOwner - The owner of the app.
+ * @param {string} appName - The name of the app.
+ */
+export function ensureNbTextResourcesForApp(appOwner: string, appName: string) {
+    const globals = globalThis as unknown as Record<string, unknown>;
+    const choice = [globalThis.multilingualDefaultTextResources, globalThis.multilingualAppResourceValues, TEXT_FALLBACK_LANGUAGE, appOwner, appName];
+    const areThere =
+        lastApplied !== null &&
+        choice.every((value, index) => value === lastApplied!.choice[index]) &&
+        Object.entries(lastApplied.texts).every(([name, value]) => globals[name] === value);
+    if (!areThere) {
+        applyTextResourcesForLanguage(
+            globalThis.multilingualDefaultTextResources,
+            globalThis.multilingualAppResourceValues,
+            TEXT_FALLBACK_LANGUAGE,
+            appOwner,
+            appName
+        );
+    }
 }

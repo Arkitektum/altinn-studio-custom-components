@@ -1,4 +1,4 @@
-import { applyTextResourcesForLanguage, getLocalTextResourcesForApp } from "./textResourceLanguage.ts";
+import { applyTextResourcesForLanguage, ensureNbTextResourcesForApp, getLocalTextResourcesForApp } from "./textResourceLanguage.ts";
 
 describe("getLocalTextResourcesForApp", () => {
     const appResourceValues = [{ appName: "app1", appOwner: "owner1", resources: [{ id: "appLogo.url", value: "logo.svg" }] }];
@@ -79,5 +79,54 @@ describe("applyTextResourcesForLanguage", () => {
 
         expect(globalThis.fallbackTextResources).toBeNull();
         expect(globalThis.fallbackDefaultTextResources).toBeNull();
+    });
+});
+
+describe("ensureNbTextResourcesForApp", () => {
+    const app = (appName: string, value: string) => ({
+        appOwner: "dibk",
+        appName,
+        resourceValues: [{ id: "appName", values: { nb: value, nn: `${value} nn` } }]
+    });
+    const shownText = () => (globalThis.textResources as { resources: { value: string }[] }).resources[0]!.value;
+    beforeEach(() => {
+        Object.assign(globalThis, {
+            multilingualDefaultTextResources: [{ id: "common.yes", values: { nb: "Ja" } }],
+            multilingualAppResourceValues: [app("a-v1", "Søknad"), app("b-v1", "Varsel")]
+        });
+    });
+
+    it("puts the app's nb texts there, and leaves them alone when they are there already", () => {
+        ensureNbTextResourcesForApp("dibk", "a-v1");
+        expect(shownText()).toBe("Søknad");
+        const { appResourceValues } = globalThis;
+        ensureNbTextResourcesForApp("dibk", "a-v1");
+        expect(globalThis.appResourceValues).toBe(appResourceValues);
+        ensureNbTextResourcesForApp("dibk", "b-v1");
+        expect(shownText()).toBe("Varsel");
+    });
+
+    it("puts them back when another app's, another language's or something else has taken their place", () => {
+        const { multilingualDefaultTextResources, multilingualAppResourceValues } = globalThis;
+        for (const [language, appName] of [
+            ["nb", "b-v1"],
+            ["nn", "a-v1"]
+        ] as const) {
+            ensureNbTextResourcesForApp("dibk", "a-v1");
+            applyTextResourcesForLanguage(multilingualDefaultTextResources, multilingualAppResourceValues, language, "dibk", appName);
+            ensureNbTextResourcesForApp("dibk", "a-v1");
+            expect(shownText()).toBe("Søknad");
+            expect(globalThis.fallbackTextResources).toBeNull();
+        }
+        globalThis.textResources = [];
+        ensureNbTextResourcesForApp("dibk", "a-v1");
+        expect(shownText()).toBe("Søknad");
+    });
+
+    it("reads the texts again after a synchronization has replaced them", () => {
+        ensureNbTextResourcesForApp("dibk", "a-v1");
+        globalThis.multilingualAppResourceValues = [app("a-v1", "Ny søknad")];
+        ensureNbTextResourcesForApp("dibk", "a-v1");
+        expect(shownText()).toBe("Ny søknad");
     });
 });

@@ -328,6 +328,10 @@ describe("statistics page links", () => {
         });
 
         it("opens with the app and language an address names, and that language's text resources", async () => {
+            globalThis.displayLayouts[0].displayLayouts = [
+                { name: "DisplayLayout", layout: { data: { layout: [{ id: "c", type: "Custom", tagName: "custom-divider" }] } } }
+            ];
+            Object.assign(globalThis, { altinnStudioForms: [] });
             await openFromAddress("/statistics/display-layouts?owner=o&app=a&lang=nn");
             await settle();
             expect((main.querySelector("#select-display-layout-application") as HTMLSelectElement).value).toBe("o/a");

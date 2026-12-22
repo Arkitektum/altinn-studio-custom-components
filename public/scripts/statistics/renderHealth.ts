@@ -2,8 +2,8 @@ import type { ApiValue, DisplayLayoutEntry, LayoutComponent } from "../types.ts"
 // Local functions
 import { fetchAltinnStudioForms, fetchExampleData } from "./apiHelpers.ts";
 import { findExampleDataForApp, getDataModelsForApp } from "./renderers.ts";
-import { applyTextResourcesForLanguage } from "./textResourceLanguage.ts";
 import { drawLayoutComponents } from "./drawComponents.ts";
+import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { pluralize } from "../formatters.ts";
 
 /** One drawing of a form: an app's display layout or subform, with one of its example files. */
@@ -174,20 +174,9 @@ export async function runRenderHealthCheck(targets: RenderTarget[], onProgress: 
     hostElement.classList.add("render-health-drawing");
     document.body.appendChild(hostElement);
     const failures: RenderFailure[] = [];
-    let appliedFor = "";
     try {
         for (const [index, target] of targets.entries()) {
-            const app = `${target.appOwner}/${target.appName}`;
-            if (app !== appliedFor) {
-                applyTextResourcesForLanguage(
-                    globalThis.multilingualDefaultTextResources,
-                    globalThis.multilingualAppResourceValues,
-                    "nb",
-                    target.appOwner,
-                    target.appName
-                );
-                appliedFor = app;
-            }
+            ensureNbTextResourcesForApp(target.appOwner, target.appName);
             failures.push(...checkRenderTarget(target, hostElement));
             onProgress(index + 1, targets.length);
             await new Promise((resolve) => setTimeout(resolve, 0));

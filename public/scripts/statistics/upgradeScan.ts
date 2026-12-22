@@ -3,8 +3,8 @@ import type { RenderTarget } from "./renderHealth.ts";
 // Local functions
 import { API_ORIGIN, fetchAltinnStudioForms, fetchExampleData, getPackageFileUrl } from "./apiHelpers.ts";
 import { buildPreviewDocument, compareDrawnComponents, createFrame, frameLoaded, getInstalledVersion } from "./upgradePreview.ts";
-import { applyTextResourcesForLanguage } from "./textResourceLanguage.ts";
 import { drawLayoutComponents } from "./drawComponents.ts";
+import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { getDisplayLayoutsAddress } from "./pageLinks.ts";
 import { getRenderTargets } from "./renderHealth.ts";
 import { getResourcesForLanguage } from "../textResourceGetters.ts";
@@ -91,7 +91,6 @@ export async function runUpgradeScan(
 ) {
     const apps: Map<string, UpgradeScanApp> = new Map();
     const drawable = targets.filter(({ fileName }) => fileName !== undefined);
-    let appliedFor = "";
     for (const [index, target] of drawable.entries()) {
         const key = `${target.appOwner}/${target.appName}`;
         let app = apps.get(key);
@@ -106,16 +105,7 @@ export async function runUpgradeScan(
             apps.set(key, app);
         }
         if (app.version && !app.unavailable) {
-            if (key !== appliedFor) {
-                applyTextResourcesForLanguage(
-                    globalThis.multilingualDefaultTextResources,
-                    globalThis.multilingualAppResourceValues,
-                    "nb",
-                    target.appOwner,
-                    target.appName
-                );
-                appliedFor = key;
-            }
+            ensureNbTextResourcesForApp(target.appOwner, target.appName);
             const differing = await drawPair(target, app.version);
             if (differing === null) {
                 app.unavailable = true;
@@ -187,29 +177,31 @@ export function createFrameDrawer() {
         return frames.get(key)!;
     };
 
-    const drawIn = (frame: HTMLIFrameElement, html: string) => {
+    const drawIn = (frame: HTMLIFrameElement, html: string, textResources: unknown) => {
         const frameGlobals = frame.contentWindow as unknown as Record<string, unknown> & { appConfig?: Record<string, unknown> };
-        frameGlobals.textResources = globalThis.textResources;
+        frameGlobals.textResources = textResources;
         frameGlobals.fallbackTextResources = null;
         frameGlobals.fallbackDefaultTextResources = null;
-        frameGlobals.appConfig = { ...frameGlobals.appConfig, textResources: globalThis.textResources };
+        frameGlobals.appConfig = { ...frameGlobals.appConfig, textResources };
         frame.contentDocument!.getElementById("preview-components")!.innerHTML = html;
     };
 
     const drawPair: DrawPair = async (target, version) => {
+        // Read before the frames are waited for, since a form opened on the page meanwhile puts its own texts on globalThis.
+        const { textResources } = globalThis;
         const [installedFrame, localFrame] = await Promise.all([getFrame(version), getFrame(null)]);
         if (!installedFrame || !localFrame?.contentDocument || !installedFrame.contentDocument) return null;
         // Built here, where nothing is drawn: the elements carry their data in their attributes, and draw once they are in a frame.
         const html = drawLayoutComponents(target.components, target.dataModels, target.dataType, target.fileNames)
             .map(({ element }) => element.outerHTML)
             .join("");
-        drawIn(installedFrame, html);
-        drawIn(localFrame, html);
+        drawIn(installedFrame, html, textResources);
+        drawIn(localFrame, html, textResources);
         await new Promise((resolve) => setTimeout(resolve, 0));
         const { differing } = compareDrawnComponents(installedFrame.contentDocument, localFrame.contentDocument);
         const names = getComponentNames(target);
-        drawIn(installedFrame, "");
-        drawIn(localFrame, "");
+        drawIn(installedFrame, "", textResources);
+        drawIn(localFrame, "", textResources);
         return differing.map((index) => names[index] ?? `component ${index + 1}`);
     };
 

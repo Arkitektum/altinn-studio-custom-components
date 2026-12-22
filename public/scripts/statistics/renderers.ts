@@ -329,19 +329,11 @@ export function renderPackageVersionsPage(containerElement: HTMLElement) {
 /**
  * Renders a select dropdown to filter text resources by language. When the selected language changes, the display layouts page is re-rendered with the text resources for the selected language.
  * @param {HTMLElement} containerElement - The DOM element to which the filter form will be appended.
- * @param {Array} multilingualDefaultTextResources - An array of default text resources for multiple languages.
- * @param {Array} multilingualAppResourceValues - An array of application resource values for multiple languages.
  * @param {Object} selectedOptions - An object containing the selected options for the display layouts page, including file names, form type, language, display layout app name, and display layout app owner.
  * @param {Object} applicationMetadata - The metadata for the application, including information about the application's structure and configuration.
  * @return {void}
  */
-function renderSelectLanguageForResources(
-    containerElement: HTMLElement,
-    multilingualDefaultTextResources: ApiValue,
-    multilingualAppResourceValues: ApiValue,
-    selectedOptions: ApiValue,
-    applicationMetadata: ApiValue
-) {
+function renderSelectLanguageForResources(containerElement: HTMLElement, selectedOptions: ApiValue, applicationMetadata: ApiValue) {
     const formElement = document.createElement("form");
     formElement.classList.add("filter-container");
     const labelElement = document.createElement("label");
@@ -363,13 +355,6 @@ function renderSelectLanguageForResources(
 
     selectElement.onchange = async (event: Event) => {
         const selectedLanguage = (event.target as HTMLInputElement).value;
-        applyTextResourcesForLanguage(
-            multilingualDefaultTextResources,
-            multilingualAppResourceValues,
-            selectedLanguage,
-            selectedOptions.displayLayoutAppOwner,
-            selectedOptions.displayLayoutAppName
-        );
         selectedOptions.language = selectedLanguage;
         const mainElement = document.getElementById("admin-main");
         mainElement!.innerHTML = "";
@@ -425,11 +410,7 @@ function renderSelectDisplayLayoutApplicationFilter(containerElement: HTMLElemen
         selectedOptions.formType = "main";
         selectedOptions.fileNames = {};
         const exampleData = globalThis.exampleData || (await fetchExampleData());
-        const localTextResources = getLocalTextResourcesForApp(appName, appOwner, globalThis.appResourceValues);
-        addDataToGlobalThis({
-            exampleData,
-            textResources: localTextResources
-        });
+        addDataToGlobalThis({ exampleData });
         const mainElement = document.getElementById("admin-main");
         mainElement!.innerHTML = "";
         await renderDisplayLayoutsPage(mainElement!, exampleData, applicationMetadata, selectedOptions);
@@ -934,17 +915,8 @@ async function renderDisplayLayoutsPage(containerElement: HTMLElement, appData: 
     document.title = getPageTitle("display-layouts", chosenApp);
     // The logo's size and place come from the org and app classes on body, so they are set for every drawing: the page can open on an app from its address, not only from the app picker.
     updateBodyClassNamesForApplication(selectedOptions.displayLayoutAppOwner ?? undefined, selectedOptions.displayLayoutAppName ?? undefined);
-    // The text resources for the chosen language are on globalThis, and a synchronization puts the default language
-    // back there, so they are set up again before the page is.
     const optionsToDrawAgainWith = selectedOptions;
     const drawThisPageAgain = async () => {
-        applyTextResourcesForLanguage(
-            globalThis.multilingualDefaultTextResources,
-            globalThis.multilingualAppResourceValues,
-            optionsToDrawAgainWith.language,
-            optionsToDrawAgainWith.displayLayoutAppOwner,
-            optionsToDrawAgainWith.displayLayoutAppName
-        );
         containerElement.innerHTML = "";
         await renderDisplayLayoutsPage(containerElement, globalThis.exampleData, globalThis.applicationMetadata, optionsToDrawAgainWith);
     };
@@ -953,13 +925,7 @@ async function renderDisplayLayoutsPage(containerElement: HTMLElement, appData: 
     titleElement.textContent = "Display layouts";
     containerElement.appendChild(titleElement);
 
-    renderSelectLanguageForResources(
-        containerElement,
-        globalThis.multilingualDefaultTextResources,
-        globalThis.multilingualAppResourceValues,
-        selectedOptions,
-        applicationMetadata
-    );
+    renderSelectLanguageForResources(containerElement, selectedOptions, applicationMetadata);
 
     const selectedDisplayLayoutAppName = selectedOptions.displayLayoutAppName;
     const selectedDisplayLayoutAppOwner = selectedOptions.displayLayoutAppOwner;
@@ -993,12 +959,6 @@ async function renderDisplayLayoutsPage(containerElement: HTMLElement, appData: 
         ? selectedSubForm?.layout?.data?.layout || []
         : getDisplayLayoutByFormType(displayLayout, selectedOptions.formType)?.layout?.data?.layout || [];
 
-    const pageElement = document.createElement("div");
-    pageElement.classList.add("page");
-    const codeResultsElement = document.createElement("div");
-
-    renderLogoImage(pageElement, applicationMetadata, selectedOptions);
-
     if (components.length === 0) {
         const noComponentsElement = document.createElement("p");
         noComponentsElement.textContent = "No components found in the selected display layout.";
@@ -1012,6 +972,21 @@ async function renderDisplayLayoutsPage(containerElement: HTMLElement, appData: 
     if (drawOpenPageAgain !== drawThisPageAgain) {
         return;
     }
+
+    // The components and the logo read their texts from globalThis, where other apps' texts, or another language's, are left by other drawings and by a synchronization. Nothing is waited for between here and the drawing.
+    applyTextResourcesForLanguage(
+        globalThis.multilingualDefaultTextResources,
+        globalThis.multilingualAppResourceValues,
+        selectedOptions.language,
+        selectedDisplayLayoutAppOwner,
+        selectedDisplayLayoutAppName
+    );
+
+    const pageElement = document.createElement("div");
+    pageElement.classList.add("page");
+    const codeResultsElement = document.createElement("div");
+
+    renderLogoImage(pageElement, applicationMetadata, selectedOptions);
 
     const dataType = altinnStudioForms.find(
         (app: ApiValue) => app.appName === selectedDisplayLayoutAppName && app.appOwner === selectedDisplayLayoutAppOwner
@@ -1391,15 +1366,6 @@ async function openDisplayLayoutsPage(mainElement: HTMLElement, selectedOptions?
         }
         globalThis.exampleData = exampleData;
         globalThis.applicationMetadata = applicationMetadata;
-        if (selectedOptions?.language) {
-            applyTextResourcesForLanguage(
-                globalThis.multilingualDefaultTextResources,
-                globalThis.multilingualAppResourceValues,
-                selectedOptions.language,
-                selectedOptions.displayLayoutAppOwner ?? undefined,
-                selectedOptions.displayLayoutAppName ?? undefined
-            );
-        }
         await renderDisplayLayoutsPage(mainElement, exampleData, applicationMetadata, selectedOptions);
     } catch (error) {
         console.error("Could not open the display layouts page:", error);

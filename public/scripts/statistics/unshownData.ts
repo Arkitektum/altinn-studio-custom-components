@@ -2,8 +2,8 @@ import type { ApiValue } from "../types.ts";
 import type { RenderTarget } from "./renderHealth.ts";
 // Local functions
 import { fetchAltinnStudioForms, fetchExampleData } from "./apiHelpers.ts";
-import { applyTextResourcesForLanguage } from "./textResourceLanguage.ts";
 import { drawLayoutComponents } from "./drawComponents.ts";
+import { ensureNbTextResourcesForApp } from "./textResourceLanguage.ts";
 import { getRenderTargets } from "./renderHealth.ts";
 import { pluralize } from "../formatters.ts";
 
@@ -192,22 +192,12 @@ export async function runUnshownDataCheck(targets: RenderTarget[], onProgress: (
     document.body.appendChild(hostElement);
     const forms: Map<string, { form: Omit<UnshownDataForForm, "unshown" | "values">; valueFiles: Map<string, number>; read: Set<string> }> =
         new Map();
-    let appliedFor = "";
     // A drawing without an example file has nothing to record, so it is not drawn or counted.
     const drawable = targets.filter(({ fileName }) => fileName !== undefined);
     try {
         for (const [index, target] of drawable.entries()) {
             const app = `${target.appOwner}/${target.appName}`;
-            if (app !== appliedFor) {
-                applyTextResourcesForLanguage(
-                    globalThis.multilingualDefaultTextResources,
-                    globalThis.multilingualAppResourceValues,
-                    "nb",
-                    target.appOwner,
-                    target.appName
-                );
-                appliedFor = app;
-            }
+            ensureNbTextResourcesForApp(target.appOwner, target.appName);
             const recorded = recordReadsForTarget(target, hostElement);
             if (recorded) {
                 const key = `${app}/${target.formName}`;
