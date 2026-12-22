@@ -109,7 +109,9 @@ export default class CustomFieldAdresse extends CustomComponent {
     }
 
     /**
-     * Formats an address object into a displayable string, prioritizing address line and zip/city.
+     * Formats an address object into a displayable string, prioritizing address line and zip/city. With only a
+     * municipality, that is shown after the text for a missing address, or alone when the component has no such text, as
+     * with hideIfEmpty.
      *
      * @param {Object} adresse - The address object to format.
      * @param {Object} resourceBindings - Resource bindings for text resources.
@@ -127,7 +129,7 @@ export default class CustomFieldAdresse extends CustomComponent {
         } else if (zipCity?.length) {
             return zipCity;
         } else if (kommunenavn?.length) {
-            return `${emptyFieldText}\n${kommunenavn}`;
+            return emptyFieldText ? `${emptyFieldText}\n${kommunenavn}` : kommunenavn;
         } else {
             return "";
         }

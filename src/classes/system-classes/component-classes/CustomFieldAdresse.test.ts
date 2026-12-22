@@ -117,6 +117,11 @@ describe("CustomFieldAdresse", () => {
             const resourceBindings = { emptyFieldText: "empty" };
             expect(instance.formatAdresse(adresse, resourceBindings)).toBe("text:empty\nBergen");
         });
+        it("returns kommunenavn alone, without a blank line before it, if there is no emptyFieldText", () => {
+            expect(instance.formatAdresse({ kommunenavn: "Bergen" }, {})).toBe("Bergen");
+            const props = { hideIfEmpty: true, formData: { kommunenavn: "Bergen" } } as unknown as ComponentProps;
+            expect(new CustomFieldAdresse(props).resourceValues.data).toBe("Bergen");
+        });
         it("returns empty string if nothing present", () => {
             const adresse = {};
             const resourceBindings = { emptyFieldText: "empty" };
