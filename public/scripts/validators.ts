@@ -12,7 +12,7 @@ import ValidationMessages from "../../src/classes/system-classes/ValidationMessa
 import { getDataModels, getLayoutCode, getTextResources } from "./localStorage.ts";
 
 // Global functions
-import { ALTINN_RESOURCE_BINDINGS, READ_BY_EVERY_APP, getAltinnAnsweredTextIds } from "../../src/functions/textUsageRules.ts";
+import { READ_BY_EVERY_APP, getAltinnAnsweredTextIds } from "../../src/functions/textUsageRules.ts";
 import { getFormDataResourceIdPatternsByTagName, instantiateComponent } from "../../src/functions/componentHelpers.ts";
 import { getDefaultValueForResource } from "./textResourceGetters.ts";
 
@@ -301,8 +301,8 @@ function getDuplicateTextResources(textResources: ApiValue) {
  *     - literalValues: IDs containing spaces, considered as literal values.
  */
 export function getMissingResourceBindings(allResourceBindings: ApiValue, textResources: ApiValue, defaultTextResources: ApiValue) {
-    const missingResourceBindings = [];
-    const literalValues = [];
+    const missingResourceBindings: string[] = [];
+    const literalValues: string[] = [];
     const textResourceIds = textResources?.resources?.map((res: ApiValue) => res.id) || [];
     const defaultTextResourceIds = defaultTextResources?.map((res: ApiValue) => res.id) || [];
     // Combine text resource IDs from both provided and default text resources without mutating either array
@@ -423,6 +423,42 @@ export function getResourceBindingsWithUsageFromApplications(applications: ApiVa
 }
 
 /**
+ * The texts app-frontend looks up itself in some components: the text resource bindings and other texts of Altinn's own
+ * components, a custom component's text resource bindings, and the text expressions on either.
+ *
+ * @param {Array<Object>} components - The components to read.
+ * @returns {Set<unknown>} The texts, each an id or literal text (see isTextResourceId).
+ */
+function getAltinnTexts(components: ApiValue): Set<unknown> {
+    const altinnTexts: Set<unknown> = getResourceBindingsFromComponents(new Set(), components, "altinn");
+    components.forEach((component: ApiValue) => addTextExpressionBindings(component, altinnTexts));
+    return altinnTexts;
+}
+
+/**
+ * The ids a layout names that have no text, and the literal texts it has in place of an id. A custom component's binding
+ * is an id unless it has a space in it. app-frontend shows a text it finds no resource for as it is, so a text it looks
+ * up is only a missing id when it has the shape of one (see isTextResourceId) and Altinn does not answer it itself.
+ *
+ * @param {Set<unknown>} customBindings - The bindings custom components read.
+ * @param {Set<unknown>} altinnTexts - The texts app-frontend looks up, see getAltinnTexts.
+ * @param {Object} textResources - The app's text resources.
+ * @param {Array<{id: string}>} defaultTextResources - The package's text resources.
+ * @returns {{ missingResourceBindings: string[], literalValues: string[] }}
+ */
+function getMissingTexts(customBindings: Set<unknown>, altinnTexts: Set<unknown>, textResources: ApiValue, defaultTextResources: ApiValue) {
+    const { missingResourceBindings, literalValues } = getMissingResourceBindings(customBindings, textResources, defaultTextResources);
+    const idsWithText = new Set([...(textResources?.resources ?? []), ...(defaultTextResources ?? [])].map((resource: ApiValue) => resource?.id));
+    for (const text of altinnTexts) {
+        if (typeof text !== "string" || !text || idsWithText.has(text) || customBindings.has(text) || isAltinnAnsweredTextId(text)) {
+            continue;
+        }
+        (isTextResourceId(text) ? missingResourceBindings : literalValues).push(text);
+    }
+    return { missingResourceBindings, literalValues };
+}
+
+/**
  * Validates resource bindings and text resources used in the application.
  *
  * This function collects all resource bindings from both Altinn and custom components,
@@ -443,18 +479,11 @@ export function validateResources() {
     const normalizedComponentCode = componentCode ?? [];
     const components = Array.isArray(normalizedComponentCode) ? normalizedComponentCode : [componentCode];
 
-    const resourceBindingsSet = new Set(ALTINN_RESOURCE_BINDINGS);
-    const allResourceBindings = getResourceBindingsFromComponents(resourceBindingsSet, components, "all", getDataModels());
-
-    // app-frontend looks up a text expression whatever component it sits on, so a custom component's count as used too.
-    const usedTextIds = new Set(allResourceBindings);
-    components.forEach((component) => addTextExpressionBindings(component, usedTextIds));
+    const customBindings = getResourceBindingsFromComponents(new Set(), components, "custom", getDataModels());
+    const altinnTexts = getAltinnTexts(components);
+    const usedTextIds = new Set([...customBindings, ...altinnTexts]);
     const unusedResourceBindings = getUnusedResourceBindings(usedTextIds, textResources, getFormDataResourceIdPatterns(components));
-    const { missingResourceBindings, literalValues } = getMissingResourceBindings(
-        allResourceBindings,
-        textResources,
-        defaultTextResources?.resources
-    );
+    const { missingResourceBindings, literalValues } = getMissingTexts(customBindings, altinnTexts, textResources, defaultTextResources?.resources);
     const duplicateTextResources = getDuplicateTextResources(textResources);
     const emptyTextResources = getTextResourcesWithEmptyValue(textResources);
     const validationResults = {

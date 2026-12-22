@@ -62,6 +62,82 @@ describe("validateResources", () => {
         ];
         expect(unusedWith(layout, "app.expression", "app.loose")).toEqual(["app.loose"]);
     });
+
+    it("counts a text a custom component's own binding names as used", () => {
+        const layout = [{ id: "h", type: "Custom", tagName: "custom-header-text", resourceBindings: { title: "app.bound" } }];
+        expect(unusedWith(layout, "app.bound", "app.loose")).toEqual(["app.loose"]);
+    });
+
+    describe("missing ids and literal texts", () => {
+        const check = (layout: ApiValue, ...ids: string[]) => {
+            localStorage.setItem("code", JSON.stringify(layout));
+            localStorage.setItem("textResources", JSON.stringify({ language: "nb", resources: ids.map((id) => ({ id, value: "Tekst" })) }));
+            const { missingResourceBindings, literalValues } = validators.validateResources();
+            return { missing: missingResourceBindings, literal: literalValues };
+        };
+
+        afterEach(() => {
+            globalThis.defaultTextResources = undefined;
+        });
+
+        it("reports nothing for an empty layout, though Altinn reads ids such as appName by itself", () => {
+            expect(check([])).toEqual({ missing: [], literal: [] });
+        });
+
+        it("tells literal text from a missing id on Altinn's own components, also when it is one word or an address", () => {
+            const layout = [
+                { id: "h", type: "Header", textResourceBindings: { title: "Dato", description: "app.missing" } },
+                { id: "l", type: "Link", textResourceBindings: { title: "Les mer", target: "https://www.example.com/side" } },
+                { id: "t", type: "Tabs", tabs: [{ id: "a", title: "Adresse", children: [] }] },
+                { id: "r", type: "RadioButtons", options: [{ value: "1", label: "Ja" }] }
+            ];
+            expect(check(layout)).toEqual({
+                missing: ["app.missing"],
+                literal: ["Dato", "Les mer", "https://www.example.com/side", "Adresse", "Ja"]
+            });
+        });
+
+        it("reports no text the app, the package or Altinn has, whatever the shape of its id", () => {
+            globalThis.defaultTextResources = { resources: [{ id: "resource.package.title" }] };
+            const bindings = {
+                a: "app.title",
+                b: "Tittel",
+                c: "resource.package.title",
+                d: "general.accessibility",
+                e: "appName",
+                f: ""
+            };
+            expect(check([{ id: "h", type: "Header", textResourceBindings: bindings }], "app.title", "Tittel")).toEqual({ missing: [], literal: [] });
+        });
+
+        it("reports a custom component's own binding as missing without the shape of an id, and as literal only with a space", () => {
+            const layout = [
+                { id: "a", type: "Custom", tagName: "custom-header-text", resourceBindings: { title: "Dato" } },
+                { id: "b", type: "Custom", tagName: "custom-header-text", resourceBindings: { title: "Dato for vedtak" } }
+            ];
+            expect(check(layout)).toEqual({ missing: ["Dato"], literal: ["Dato for vedtak"] });
+        });
+
+        it("reads a custom component's text resource bindings and text expressions as Altinn's", () => {
+            const layout = [
+                {
+                    id: "a",
+                    type: "Custom",
+                    tagName: "custom-paragraph-text",
+                    textResourceBindings: { title: "Dato", text: ["text", "app.expression"] }
+                }
+            ];
+            expect(check(layout)).toEqual({ missing: ["app.expression"], literal: ["Dato"] });
+        });
+
+        it("reports an id both kinds of component name once", () => {
+            const layout = [
+                { id: "a", type: "Custom", tagName: "custom-header-text", resourceBindings: { title: "app.shared" } },
+                { id: "b", type: "Header", textResourceBindings: { title: "app.shared" } }
+            ];
+            expect(check(layout)).toEqual({ missing: ["app.shared"], literal: [] });
+        });
+    });
 });
 
 describe("getResourceBindingsFromComponent", () => {
