@@ -332,6 +332,55 @@ describe("getComponentTextIds", () => {
         } as ApiValue);
         expect([...ids]).toEqual(["valg.tittel", "Velg ett", "valg.ja", "valg.ja.beskrivelse"]);
     });
+    describe("in the other texts of Altinn's own components", () => {
+        const idsOf = (component: ApiValue) => [...validators.getComponentTextIds(component)].sort();
+
+        it("reads a subform's column headers, but not what its cells show", () => {
+            const tableColumns = [
+                { headerContent: "kolonne.en", cellContent: { query: "felt.en", default: "felt.to" } },
+                { headerContent: "kolonne.to" }
+            ];
+            expect(idsOf({ id: "s1", type: "Subform", layoutSet: "sett.en", tableColumns })).toEqual(["kolonne.en", "kolonne.to"]);
+        });
+        it("reads the titles of tabs, but not their ids, icons or children", () => {
+            const tabs = [{ id: "fane.id", title: "fane.tittel", icon: "fane.ikon", children: ["fane.barn"] }];
+            expect(idsOf({ id: "t1", type: "Tabs", tabs })).toEqual(["fane.tittel"]);
+        });
+        it("reads the texts of cards, but not their media or children", () => {
+            const cards = [{ media: "kort.bilde", title: "kort.tittel", description: "kort.tekst", footer: "kort.bunn", children: ["kort.barn"] }];
+            expect(idsOf({ id: "c1", type: "Cards", cards })).toEqual(["kort.bunn", "kort.tekst", "kort.tittel"]);
+        });
+        it("reads the headers of a table and a list, but not the fields they show", () => {
+            const columns = [{ header: "tabell.navn", accessors: ["felt.navn"] }];
+            expect(idsOf({ id: "t1", type: "SimpleTable", columns })).toEqual(["tabell.navn"]);
+            expect(idsOf({ id: "l1", type: "List", tableHeaders: { navn: "liste.navn" }, sortableColumns: ["felt.navn"] })).toEqual(["liste.navn"]);
+        });
+        it("reads the texts of grid cells, also in the rows around a repeating group", () => {
+            const rows = (name: string) => [
+                { cells: [null, { component: "felt.a" }, { labelFrom: "felt.b" }, { text: name, help: `${name}.hjelp` }] }
+            ];
+            expect(idsOf({ id: "g1", type: "Grid", rows: rows("rad.en") })).toEqual(["rad.en", "rad.en.hjelp"]);
+            expect(idsOf({ id: "r1", type: "RepeatingGroup", rowsBefore: rows("rad.over"), rowsAfter: rows("rad.under") })).toEqual([
+                "rad.over",
+                "rad.over.hjelp",
+                "rad.under",
+                "rad.under.hjelp"
+            ]);
+        });
+        it("reads the texts of options made from a repeating group, but not the group or the value", () => {
+            const source = { group: "modell.gruppe", value: "modell.verdi", label: "valg.navn", description: "valg.tekst", helpText: "valg.hjelp" };
+            expect(idsOf({ id: "d1", type: "Dropdown", source })).toEqual(["valg.hjelp", "valg.navn", "valg.tekst"]);
+        });
+        it("reads none from empty texts or lists and items of another shape", () => {
+            expect(idsOf({ id: "t1", type: "Tabs", tabs: [{ title: "" }, null, "tekst.a", { title: 1 }], options: "tekst.b", cards: null })).toEqual(
+                []
+            );
+        });
+        it("reads none of them on a custom component, which app-frontend does not look up", () => {
+            const component = { id: "x1", type: "Custom", tagName: "custom-field-data", tabs: [{ title: "fane.tittel" }] };
+            expect(idsOf(component)).not.toContain("fane.tittel");
+        });
+    });
 });
 
 describe("the vendored list of app-frontend's own text keys", () => {

@@ -167,25 +167,64 @@ function addTextResourceBindings(componentProps: ApiValue, allResourceBindings: 
 }
 
 /**
- * Adds text resource binding values from a component's properties to a set of all resource bindings.
+ * Where Altinn's own components have texts outside `textResourceBindings` that app-frontend looks up as text ids, as the
+ * path below the component. `*` is every item of a list or every property. From Altinn's `layout.schema.v1.json`.
+ */
+const ALTINN_COMPONENT_TEXT_PATHS: string[][] = [
+    // Options written in the layout, and options made from a repeating group
+    ...["label", "description", "helpText"].flatMap((key) => [
+        ["options", "*", key],
+        ["source", key]
+    ]),
+    // Subform
+    ["tableColumns", "*", "headerContent"],
+    // Tabs
+    ["tabs", "*", "title"],
+    // Cards
+    ["cards", "*", "title"],
+    ["cards", "*", "description"],
+    ["cards", "*", "footer"],
+    // SimpleTable
+    ["columns", "*", "header"],
+    // List
+    ["tableHeaders", "*"],
+    // Grid, and the rows around a RepeatingGroup
+    ...["rows", "rowsBefore", "rowsAfter"].flatMap((rows) => [
+        [rows, "*", "cells", "*", "text"],
+        [rows, "*", "cells", "*", "help"]
+    ])
+];
+
+/**
+ * The texts at a path in a value, without the empty ones.
  *
- * Iterates over the `textResourceBindings` property of the given component's props, and adds each string value
- * to the provided `allResourceBindings` set. This is useful for collecting all unique resource binding keys
- * used by a component.
+ * @param {unknown} value - The value to read.
+ * @param {string[]} path - The path, where `*` is every item of a list or every property.
+ * @returns {string[]} The texts.
+ */
+function getTextsAtPath(value: unknown, path: string[]): string[] {
+    const [step, ...rest] = path;
+    if (step === undefined) {
+        return typeof value === "string" && value.length ? [value] : [];
+    }
+    if (!value || typeof value !== "object") {
+        return [];
+    }
+    const next = step === "*" ? Object.values(value) : [(value as Record<string, unknown>)[step]];
+    return next.flatMap((item) => getTextsAtPath(item, rest));
+}
+
+/**
+ * Adds every text id one of Altinn's own components can name to a set: its `textResourceBindings`, the texts it has
+ * elsewhere, such as an option's label or a tab's title, and its text expressions.
  *
- * @param {Object} componentProps - The properties of the component, potentially containing text resource bindings.
- * @param {Set<string>} allResourceBindings - A set to which all found resource binding strings will be added.
+ * @param {Object} componentProps - The properties of the component.
+ * @param {Set<string>} allResourceBindings - The set to add the ids to.
  */
 function addResourceBindingsFromAltinnComponent(componentProps: ApiValue, allResourceBindings: ApiValue) {
     addTextResourceBindings(componentProps, allResourceBindings);
-    if (componentProps?.options?.length) {
-        for (const option of componentProps.options) {
-            for (const text of [option?.label, option?.description, option?.helpText]) {
-                if (typeof text === "string" && text.length) {
-                    allResourceBindings.add(text);
-                }
-            }
-        }
+    for (const path of ALTINN_COMPONENT_TEXT_PATHS) {
+        getTextsAtPath(componentProps, path).forEach((text) => allResourceBindings.add(text));
     }
     addTextExpressionBindings(componentProps, allResourceBindings);
 }
@@ -460,7 +499,7 @@ export function renderValidationMessages(validationResults: ApiValue) {
 
 /**
  * Checks if a given resource is used in a component: through a custom component's resource bindings, or through the
- * text resource bindings and option labels of one of Altinn's own components, which since
+ * text resource bindings and other texts of one of Altinn's own components, which since
  * Dibk.Ftpb.Common.AltinnApps 1.9.0 read the package's text resources too.
  *
  * @param {Object} component - The component object to check.
@@ -473,8 +512,8 @@ export function resourceIsUsedInComponent(component: LayoutComponent | undefined
 
 /**
  * The text resource bindings of a component: a custom component's resource bindings, text resource bindings and text
- * expressions, or the text resource bindings, option texts and text expressions of one of Altinn's own components. A
- * text resource binding can be literal text rather than an id (see isTextResourceId).
+ * expressions, or the text resource bindings, other texts (option labels, column headers, tab titles and so on) and text
+ * expressions of one of Altinn's own components. A text resource binding can be literal text rather than an id (see isTextResourceId).
  *
  * @param {Object} component - The component.
  * @returns {Set<unknown>} The bindings.
