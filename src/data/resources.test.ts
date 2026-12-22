@@ -45,6 +45,25 @@ describe("resources.json", () => {
         expect(marked.filter((id) => !new RegExp(`["'\`]${id.replaceAll(".", "\\.")}["'\`]`).test(code))).toEqual([]);
     });
 
+    it("uses only the field names that are read", () => {
+        // Nothing reports a misspelled field, so a mark such as replacedWithId would just never show on the statistics page.
+        const known = new Set(["id", "values", "usedByPackage", "replacedWithId"]);
+        const unknown = resources.flatMap((resource) =>
+            Object.keys(resource)
+                .filter((field) => !known.has(field))
+                .map((field) => `${field} (${resource.id})`)
+        );
+        expect(unknown).toEqual([]);
+    });
+
+    it("replaces a deprecated resource with another one that exists", () => {
+        const ids = new Set(resources.map((resource) => resource.id));
+        const wrong = resources.filter(
+            ({ id, replacedWithId }) => replacedWithId !== undefined && (replacedWithId === id || !ids.has(replacedWithId))
+        );
+        expect(wrong).toEqual([]);
+    });
+
     it("holds values in exactly the languages the loader asks apps for", () => {
         const languages = new Set(resources.flatMap((resource) => Object.keys(resource.values)));
         expect([...languages].sort()).toEqual([...defaultTextResourceLanguages].sort());

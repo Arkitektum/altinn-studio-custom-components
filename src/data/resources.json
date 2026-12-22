@@ -2399,7 +2399,7 @@
             "nn": "Privatperson",
             "en": "Private person"
         },
-        "replacedBy": "resource.privatperson.title"
+        "replacedWithId": "resource.privatperson.title"
     },
     {
         "id": "resource.privatperson.title",
