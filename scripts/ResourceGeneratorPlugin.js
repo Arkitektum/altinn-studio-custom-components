@@ -20,7 +20,8 @@ class ResourceGeneratorPlugin {
 
     /**
      * Generates language-specific resource files from an input JSON file.
-     * Reads the input file, parses resource entries, and organizes them by language.
+     * Reads the input file, sorts it by id, and organizes the entries by language. An entry without an id or values is
+     * skipped with a warning.
      * Writes each language's resources to a separate output file in the specified directory.
      * Logs a success message upon completion.
      *
@@ -49,25 +50,29 @@ class ResourceGeneratorPlugin {
 
         const sortById = (a, b) => a.id.localeCompare(b.id);
 
-        resources.sort(sortById);
-        const sortedInput = JSON.stringify(resources, null, 4);
-        if (sortedInput !== rawData.trimEnd()) {
+        const validResources = resources.filter((resource, index) => {
+            if (!resource || typeof resource.id !== "string" || resource.id.trim() === "") {
+                console.warn(`Skipping invalid resource at index ${index} in ${this.input}: missing or invalid "id"`);
+                return false;
+            }
+
+            if (!resource.values || typeof resource.values !== "object" || Array.isArray(resource.values)) {
+                console.warn(`Skipping invalid resource "${resource.id}" at index ${index} in ${this.input}: missing or invalid "values" object`);
+                return false;
+            }
+            return true;
+        });
+        validResources.sort(sortById);
+
+        // Left as it is while an entry is invalid: that entry has no place in the order, and the warning gives its index.
+        const sortedInput = JSON.stringify(validResources, null, 4);
+        if (validResources.length === resources.length && sortedInput !== rawData.trimEnd()) {
             fs.writeFileSync(this.input, sortedInput, "utf8");
         }
 
         const languageMap = {};
 
-        resources.forEach((resource, index) => {
-            if (!resource || typeof resource.id !== "string" || resource.id.trim() === "") {
-                console.warn(`Skipping invalid resource at index ${index} in ${this.input}: missing or invalid "id"`);
-                return;
-            }
-
-            if (!resource.values || typeof resource.values !== "object" || Array.isArray(resource.values)) {
-                console.warn(`Skipping invalid resource "${resource.id}" at index ${index} in ${this.input}: missing or invalid "values" object`);
-                return;
-            }
-
+        validResources.forEach((resource) => {
             Object.entries(resource.values).forEach(([lang, value]) => {
                 if (!languageMap[lang]) {
                     languageMap[lang] = [];
@@ -92,7 +97,7 @@ class ResourceGeneratorPlugin {
                 JSON.stringify(
                     {
                         language: lang,
-                        resources: languageMap[lang].sort(sortById)
+                        resources: languageMap[lang]
                     },
                     null,
                     4
