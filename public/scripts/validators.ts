@@ -12,9 +12,9 @@ import ValidationMessages from "../../src/classes/system-classes/ValidationMessa
 import { getDataModels, getLayoutCode, getTextResources } from "./localStorage.ts";
 
 // Global functions
-import { ALTINN_RESOURCE_BINDINGS, READ_BY_EVERY_APP, READ_WHEN_PRESENT, getAltinnAnsweredTextIds } from "../../src/functions/textUsageRules.ts";
+import { ALTINN_RESOURCE_BINDINGS, READ_BY_EVERY_APP, getAltinnAnsweredTextIds } from "../../src/functions/textUsageRules.ts";
+import { getFormDataResourceIdPatternsByTagName, instantiateComponent } from "../../src/functions/componentHelpers.ts";
 import { getDefaultValueForResource } from "./textResourceGetters.ts";
-import { instantiateComponent } from "../../src/functions/componentHelpers.ts";
 
 // The keys app-frontend has texts of its own for, at the version src/data/altinn/app-frontend-text-keys.json was read from.
 const APP_FRONTEND_TEXT_KEYS: Set<string> = new Set(appFrontendTextKeys.keys);
@@ -191,20 +191,36 @@ function addResourceBindingsFromAltinnComponent(componentProps: ApiValue, allRes
 }
 
 /**
+ * The patterns of the text ids the given components build from the form data, such as the header of each utfall type in
+ * custom-grouplist-utfall-svar-type. No layout names those ids, since they depend on the answers.
+ *
+ * @param {Array<Object>} components - The components to read.
+ * @returns {RegExp[]} The patterns.
+ */
+function getFormDataResourceIdPatterns(components: ApiValue[]): RegExp[] {
+    const patterns = getFormDataResourceIdPatternsByTagName();
+    return Object.entries(patterns)
+        .filter(([tagName]) => components.some((component) => String(component?.tagName).toLowerCase() === tagName))
+        .map(([, pattern]) => pattern);
+}
+
+/**
  * Returns an array of text resource IDs that are present in the provided text resources
- * but not used in the given set of resource bindings.
+ * but not used in the given set of resource bindings, built from the form data or answered by Altinn itself.
  *
  * @param {Set<string>} allResourceBindings - A set containing all used resource binding IDs.
  * @param {Object} textResources - An object containing text resources, expected to have a `resources` array.
  * @param {Array<{id: string}>} [textResources.resources] - Array of text resource objects, each with an `id` property.
+ * @param {RegExp[]} [formDataResourceIdPatterns] - The patterns of the ids the components build from the form data.
  * @returns {string[]} An array of unused text resource IDs.
  */
-export function getUnusedResourceBindings(allResourceBindings: ApiValue, textResources: ApiValue) {
+export function getUnusedResourceBindings(allResourceBindings: ApiValue, textResources: ApiValue, formDataResourceIdPatterns: RegExp[] = []) {
     const unusedResourceBindings = [];
     const textResourceIds = textResources?.resources?.map((res: ApiValue) => res.id) || [];
     for (const resId of textResourceIds) {
-        // Altinn reads the altinn.* ids and the logo's texts itself
-        if (!allResourceBindings.has(resId) && !resId.startsWith("altinn.") && !READ_WHEN_PRESENT.has(resId)) {
+        const readByAltinn = resId.startsWith("altinn.") || isAltinnAnsweredTextId(resId);
+        const builtFromFormData = formDataResourceIdPatterns.some((pattern) => pattern.test(resId));
+        if (!allResourceBindings.has(resId) && !readByAltinn && !builtFromFormData) {
             unusedResourceBindings.push(resId);
         }
     }
@@ -391,7 +407,10 @@ export function validateResources() {
     const resourceBindingsSet = new Set(ALTINN_RESOURCE_BINDINGS);
     const allResourceBindings = getResourceBindingsFromComponents(resourceBindingsSet, components, "all", getDataModels());
 
-    const unusedResourceBindings = getUnusedResourceBindings(allResourceBindings, textResources);
+    // app-frontend looks up a text expression whatever component it sits on, so a custom component's count as used too.
+    const usedTextIds = new Set(allResourceBindings);
+    components.forEach((component) => addTextExpressionBindings(component, usedTextIds));
+    const unusedResourceBindings = getUnusedResourceBindings(usedTextIds, textResources, getFormDataResourceIdPatterns(components));
     const { missingResourceBindings, literalValues } = getMissingResourceBindings(
         allResourceBindings,
         textResources,

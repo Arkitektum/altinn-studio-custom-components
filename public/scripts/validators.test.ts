@@ -21,6 +21,47 @@ describe("getUnusedResourceBindings", () => {
         };
         expect(validators.getUnusedResourceBindings(new Set(["bound"]), textResources)).toEqual(["loose"]);
     });
+
+    it("leaves out app-frontend's own text keys, which an app has a text for to replace app-frontend's", () => {
+        const textResources = { resources: [{ id: "general.accessibility" }, { id: "general.loose" }] };
+        expect(validators.getUnusedResourceBindings(new Set(), textResources)).toEqual(["general.loose"]);
+    });
+});
+
+describe("validateResources", () => {
+    const headerId = "resource.utfallBesvarelse.utfallSvar.annet.header";
+    const unusedWith = (layout: ApiValue, ...ids: string[]) => {
+        localStorage.setItem("code", JSON.stringify(layout));
+        localStorage.setItem("textResources", JSON.stringify({ language: "nb", resources: ids.map((id) => ({ id, value: "Tekst" })) }));
+        return validators.validateResources().unusedResourceBindings;
+    };
+
+    afterEach(() => localStorage.clear());
+
+    it("counts a text a placed component builds the id of from the form data as used", () => {
+        const layout = [
+            { id: "f", type: "Custom", tagName: "custom-field-data" },
+            { id: "u", type: "Custom", tagName: "custom-grouplist-utfall-svar-type" }
+        ];
+        expect(unusedWith(layout, headerId, "app.loose")).toEqual(["app.loose"]);
+    });
+
+    it("lists that text as unused when no placed component builds it", () => {
+        expect(unusedWith([{ id: "f", type: "Custom", tagName: "custom-field-data" }], headerId)).toEqual([headerId]);
+        expect(unusedWith({}, headerId)).toEqual([headerId]);
+    });
+
+    it("counts a text named by a text expression on a custom component as used", () => {
+        const layout = [
+            {
+                id: "p",
+                type: "Custom",
+                tagName: "custom-paragraph-text",
+                textResourceBindings: { title: ["concat", ["text", "app.expression"], "!"] }
+            }
+        ];
+        expect(unusedWith(layout, "app.expression", "app.loose")).toEqual(["app.loose"]);
+    });
 });
 
 describe("getResourceBindingsFromComponent", () => {
