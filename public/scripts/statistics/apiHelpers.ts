@@ -9,16 +9,6 @@ import defaultTextResources from "../../../src/data/resources.json";
 declare const process: { env: Record<string, string | undefined> };
 const API_PORT = process.env.API_PORT || 9001;
 
-/**
- * Fetches one of the local API's endpoints and answers its JSON.
- *
- * A failure is logged and thrown again, with the message the sync progress panel shows for that request.
- *
- * @param {string} path - The path under `/api/`, with its query if it has one.
- * @param {string} what - What the endpoint answers with, as the error message names it.
- * @returns {Promise<any>} The parsed JSON.
- * @throws {Error} If the request fails or the response is not OK.
- */
 /** Where -api is, which the upgrade preview loads a published version of the package from. */
 export const API_ORIGIN = `http://localhost:${API_PORT}`;
 
@@ -33,6 +23,16 @@ export function getPackageFileUrl(version: string, fileName: string) {
     return `${API_ORIGIN}/api/packageFiles/${encodeURIComponent(version)}/${encodeURIComponent(fileName)}`;
 }
 
+/**
+ * Fetches one of the local API's endpoints and answers its JSON.
+ *
+ * A failure is logged and thrown again, with the message the sync progress panel shows for that request.
+ *
+ * @param {string} path - The path under `/api/`, with its query if it has one.
+ * @param {string} what - What the endpoint answers with, as the error message names it.
+ * @returns {Promise<any>} The parsed JSON.
+ * @throws {Error} If the request fails or the response is not OK.
+ */
 async function fetchApiJson(path: string, what: string) {
     try {
         const response = await fetch(`http://localhost:${API_PORT}/api/${path}`);

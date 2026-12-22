@@ -507,7 +507,7 @@ export function getDataModelsForApp(exampleData: ApiValue, displayLayout: Flatte
  *
  * @param {HTMLElement} containerElement - The DOM element to which the filter form will be appended.
  * @param {Object} displayLayout - The current display layout object, expected to have a `dataType` property.
- * @param {Object} selectedFileNames - An object mapping data types to the filenames that should be selected by default in the dropdown.
+ * @param {Object} selectedOptions - An object containing the selected options for the display layouts page, of which the file name for the data type is selected in the dropdown.
  * @param {Array<Object>} appData - The /api/exampleData payload: one entry per app and one per subform each app declares, each with a `dataType`, the app it belongs to, and an ordered `files` array.
  * @param {Object} applicationMetadata - The metadata for the application, including information about the application's structure and configuration.
  * @returns {void}
@@ -1149,10 +1149,9 @@ export function renderOpenInDevToolsButton(displayLayout: DisplayLayoutForDevToo
 }
 
 /**
- * Renders the admin sidebar with navigation buttons for different admin pages.
+ * Renders the statistics sidebar, with a button for the overview and one for each page.
  *
- * The sidebar has a button for each page: Resource usage, Component usage, Data model bindings, Subform data models,
- * Package versions, Display layouts, Render health, Unshown data and Upgrade check. A click renders that page in the main admin area, and puts it in the address.
+ * A click renders that page in the main area, and puts it in the address.
  * A filter changed on the open page is put in the address too.
  *
  * Expects elements with the ids "admin-main" and "sidebar" in the DOM.

@@ -18,13 +18,12 @@ function addUsageToGroup(tagName: string, usageInfo: ApiValue, groupedUsage: Api
 }
 
 /**
- * Recursively collects component usage information for a given component and its sub-components, grouping the results by tagName.
+ * Collects the usage of the components a component says it uses, through its `getComponentUsage`, each with that component as its parent.
  *
- * @param {Object} component - The component instance to analyze for usage.
- * @param {Object} layoutInfo - Information about the layout the component is part of, including appOwner and appName.
- * @param {Object|null} parentInfo - Information about the parent component, including tagName and id, or null if it's a top-level component.
- * @param {Object} groupedUsage - An object that accumulates usage information grouped by tagName.
- * @param {string|number|null} [explicitId] - An optional explicit ID to use for the usage information instead of the component's own ID.
+ * @param {Object} component - The component whose sub-components are collected. One without `getComponentUsage` adds nothing.
+ * @param {Object} layoutInfo - The layout the component is part of: appOwner, appName and layoutName.
+ * @param {Object} usageInfo - The component's own usage, whose id its sub-components are credited to.
+ * @param {Object} groupedUsage - The usage collected so far, grouped by tagName, which is added to.
  */
 function handleSubComponentUsages(component: LayoutComponent | undefined, layoutInfo: ApiValue, usageInfo: ApiValue, groupedUsage: ApiValue) {
     if (typeof component!.getComponentUsage !== "function") return;
