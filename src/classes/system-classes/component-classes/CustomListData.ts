@@ -1,5 +1,6 @@
 import type { ComponentProps } from "../../../types.ts";
 // Dependencies
+import { getValueFromDataKey, hasValue } from "@arkitektum/altinn-studio-custom-components-utils";
 
 // Classes
 import CustomComponent from "../CustomComponent.ts";
@@ -48,25 +49,27 @@ export default class CustomListData extends CustomComponent {
      * Extracts values from a list of objects based on a specified key.
      *
      * @param {Array<Object>} items - The list of objects to extract values from.
-     * @param {string} itemKey - The key whose values need to be extracted.
+     * @param {string} itemKey - The key whose values need to be extracted, as a dot-separated path (e.g. "type.kodebeskrivelse").
      * @returns {Array<*>} An array of values corresponding to the specified key from each object in the list.
      */
     getListItemsFromKey(items: unknown, itemKey: string): unknown[] {
-        return Array.isArray(items) && items.length ? items.map((item: Record<string, unknown> | undefined) => item?.[itemKey]) : [];
+        return Array.isArray(items) && items.length ? items.map((item) => getValueFromDataKey(item, itemKey)) : [];
     }
 
     /**
      * Retrieves a value from the form data based on the provided props.
      * If an item key is present in props, it returns the list items corresponding to that key.
-     * Otherwise, it returns the entire component data value.
+     * Otherwise, it returns the entire component data value. Items without a value are left out of a list, since each
+     * would be drawn as an empty bullet.
      *
      * @param {Object} props - The properties containing form data and optional item key.
-     * @param {*} [props.itemKey] - Optional key to retrieve specific list items.
-     * @returns {*} The value from the form data, either filtered by item key or the entire data.
+     * @param {string} [props.itemKey] - Optional key to retrieve specific list items.
+     * @returns {*} The value from the form data, with the items' values when there is an item key.
      */
     getValueFromFormData(props: ComponentProps): unknown {
         const data = getComponentDataValue(props);
-        return props?.itemKey ? this.getListItemsFromKey(data, props?.itemKey) : data;
+        const items = props?.itemKey ? this.getListItemsFromKey(data, props.itemKey) : data;
+        return Array.isArray(items) ? items.filter((item) => hasValue(item)) : items;
     }
 
     /**

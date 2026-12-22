@@ -21,13 +21,17 @@ jest.mock("../../../functions/helpers.ts", () => ({
     getComponentDataValue: jest.fn(),
     getComponentResourceValue: jest.fn()
 }));
-jest.mock("@arkitektum/altinn-studio-custom-components-utils", () => ({
-    hasValue: jest.fn()
-}));
+jest.mock("@arkitektum/altinn-studio-custom-components-utils", () => {
+    const { getValueFromDataKey }: { getValueFromDataKey: unknown } = jest.requireActual("@arkitektum/altinn-studio-custom-components-utils");
+    return { getValueFromDataKey, hasValue: jest.fn() };
+});
+
+const actualUtils: { hasValue: (value: unknown) => boolean } = jest.requireActual("@arkitektum/altinn-studio-custom-components-utils");
 
 describe("CustomListData", () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        (hasValue as unknown as jest.Mock).mockImplementation(actualUtils.hasValue);
     });
 
     describe("constructor", () => {
@@ -42,7 +46,7 @@ describe("CustomListData", () => {
 
             expect(instance.isEmpty).toBe(false);
             expect(instance.resourceValues.title).toBe("MyTitle");
-            expect(instance.resourceValues.data).toBe(data);
+            expect(instance.resourceValues.data).toEqual(data);
         });
 
         it("sets isEmpty and resourceValues when data is empty", () => {
@@ -91,6 +95,12 @@ describe("CustomListData", () => {
             expect(instance.getListItemsFromKey([], "a")).toEqual([]);
         });
 
+        it("reads a dot-separated key", () => {
+            const items = [{ type: { kodebeskrivelse: "Nybygg" } }, { type: null }, null];
+            const instance = new CustomListData({});
+            expect(instance.getListItemsFromKey(items, "type.kodebeskrivelse")).toEqual(["Nybygg", undefined, undefined]);
+        });
+
         it("returns undefined for missing key", () => {
             const items = [{ b: 1 }];
             const instance = new CustomListData({});
@@ -110,15 +120,20 @@ describe("CustomListData", () => {
             expect(result).toEqual([1, 2]);
         });
 
-        it("returns data if itemKey is not present or hasValue returns false", () => {
-            const props = {};
-            const data = [1, 2, 3];
-            (getComponentDataValue as unknown as jest.Mock).mockReturnValue(data);
-            (hasValue as unknown as jest.Mock).mockReturnValue(false);
-
+        it("returns the data itself without an itemKey", () => {
             const instance = new CustomListData({});
-            const result = instance.getValueFromFormData(props) as unknown[];
-            expect(result).toBe(data);
+            for (const data of [[1, 2, 3], "Tekst", undefined]) {
+                (getComponentDataValue as unknown as jest.Mock).mockReturnValue(data);
+                expect(instance.getValueFromFormData({})).toEqual(data);
+            }
+        });
+
+        it("leaves out items without a value, which would be drawn as empty bullets, but not 0 and false", () => {
+            const instance = new CustomListData({});
+            (getComponentDataValue as unknown as jest.Mock).mockReturnValue(["Første", "", null, undefined, 0, false]);
+            expect(instance.getValueFromFormData({})).toEqual(["Første", 0, false]);
+            (getComponentDataValue as unknown as jest.Mock).mockReturnValue([{ foo: "Første" }, { bar: "Annet" }, { foo: "" }]);
+            expect(instance.getValueFromFormData({ itemKey: "foo" })).toEqual(["Første"]);
         });
     });
 });
