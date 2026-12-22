@@ -307,7 +307,7 @@
         "id": "resource.arbeidsplasser.title",
         "values": {
             "nb": "Hvilke arbeidsplasser er berørt av tiltaket",
-            "nn": "Kva arbeidsplassar er påverka av tiltaket?",
+            "nn": "Kva arbeidsplassar er påverka av tiltaket",
             "en": "Which workplaces are affected by the project"
         }
     },
@@ -378,7 +378,7 @@
     {
         "id": "resource.begrunnelse.hensynBakBestemmelsen.title",
         "values": {
-            "nb": "Hensynet bak bestemmelse",
+            "nb": "Hensynet bak bestemmelsen",
             "nn": "Omsynet bak føresegna",
             "en": "Purpose of the provision"
         }
@@ -524,7 +524,7 @@
         "values": {
             "nb": "Bruksareal (BRA)",
             "nn": "Bruksareal (BRA)",
-            "en": "Gross floor area (GFA)"
+            "en": "Usable floor area (BRA)"
         }
     },
     {
@@ -756,8 +756,8 @@
         "id": "resource.eierFester.title",
         "values": {
             "nb": "Eier/fester",
-            "nn": "Eigar/leigetakar",
-            "en": "Owner/tenant"
+            "nn": "Eigar/festar",
+            "en": "Owner/leaseholder"
         }
     },
     {
@@ -979,7 +979,7 @@
     {
         "id": "resource.faseSamsvarKontroll.titleKontroll",
         "values": {
-            "nb": "Planlagt kontrollerklæringer",
+            "nb": "Planlagte kontrollerklæringer",
             "nn": "Planlagde kontrollerklæringar",
             "en": "Planned declarations of inspection"
         }
@@ -987,7 +987,7 @@
     {
         "id": "resource.faseSamsvarKontroll.titleMix",
         "values": {
-            "nb": "Planlagt samsvars-/kontrollerklæringer",
+            "nb": "Planlagte samsvars-/kontrollerklæringer",
             "nn": "Planlagde samsvars-/kontrollerklæringar",
             "en": "Planned declarations of conformity/inspection"
         }
@@ -1132,7 +1132,7 @@
         "id": "resource.forslagsstillerPlankonsulentVilStarteReguleringsplanarbeidVed.title",
         "values": {
             "nb": "Forslagsstiller/plankonsulent vil starte reguleringsplanarbeid ved",
-            "nn": "Føreslått/plankonsulent vil starte reguleringsplanarbeid ved",
+            "nn": "Forslagsstillar/plankonsulent vil starte reguleringsplanarbeid ved",
             "en": "The proposer/consultant will start the zoning plan work at"
         }
     },
@@ -1140,7 +1140,7 @@
         "id": "resource.forslagTilPlanprogram.title",
         "values": {
             "nb": "Forslag til planprogram",
-            "nn": "Førespurnad til planprogram",
+            "nn": "Forslag til planprogram",
             "en": "Proposal for the planning program"
         }
     },
@@ -1692,7 +1692,7 @@
         "id": "resource.kommunensSaksnummer.title",
         "values": {
             "nb": "Kommunens saksnummer",
-            "nn": "Kommune sitt saksnummer",
+            "nn": "Kommunen sitt saksnummer",
             "en": "Municipality's case number"
         }
     },
@@ -2100,7 +2100,7 @@
         "id": "resource.navnPaaAnsvarligSoeker.title",
         "values": {
             "nb": "Navn på ansvarlig søker",
-            "nn": "Namn på ansvarleg søkjar",
+            "nn": "Namn på ansvarleg søkar",
             "en": "Name of responsible applicant"
         }
     },
@@ -2398,6 +2398,15 @@
             "nb": "Privatperson",
             "nn": "Privatperson",
             "en": "Private person"
+        },
+        "replacedBy": "resource.privatperson.title"
+    },
+    {
+        "id": "resource.privatperson.title",
+        "values": {
+            "nb": "Privatperson",
+            "nn": "Privatperson",
+            "en": "Private person"
         }
     },
     {
@@ -2611,7 +2620,7 @@
     {
         "id": "resource.rammebetingelser.generellInformasjon.erAvhengigAvTillatelse.title",
         "values": {
-            "nb": "Er tiltaket avhenging av tillatelse fra annen myndighet?",
+            "nb": "Er tiltaket avhengig av tillatelse fra annen myndighet?",
             "nn": "Er tiltaket avhengig av løyve frå anna styresmakt?",
             "en": "Does the project depend on permission from another authority?"
         }
@@ -3003,7 +3012,7 @@
     {
         "id": "resource.samsvarPROTekst.title",
         "values": {
-            "nb": "Ansvarlig prosjekterende bekrefter at prosjekteringen er i samsvar med ytelser i TEK17 og preaksepterte ytelser (VTEK), eller ved analyse som viser at forskriftens (TEK17) funksjonkrav er oppfylt.",
+            "nb": "Ansvarlig prosjekterende bekrefter at prosjekteringen er i samsvar med ytelser i TEK17 og preaksepterte ytelser (VTEK), eller ved analyse som viser at forskriftens (TEK17) funksjonskrav er oppfylt.",
             "nn": "Ansvarleg prosjekterande stadfestar at prosjekteringa er i samsvar med ytingar i TEK17 og preaksepterte ytingar (VTEK), eller ved analyse som viser at funksjonskrava i forskrifta (TEK17) er oppfylte.",
             "en": "The responsible designer confirms that the design complies with the performance requirements in TEK17 and pre-accepted performance levels (VTEK), or by analysis demonstrating that the functional requirements of the regulations (TEK17) are met."
         }
@@ -3725,7 +3734,7 @@
     {
         "id": "resource.viForplikterKompetanse.title",
         "values": {
-            "nb": "Vi forplikter oss til å stille med nødvendig kompentanse i tiltaket, jf. byggesaksforskriften kapittel 10 og 11.",
+            "nb": "Vi forplikter oss til å stille med nødvendig kompetanse i tiltaket, jf. byggesaksforskriften kapittel 10 og 11.",
             "nn": "Vi forpliktar oss til å stille med naudsynt kompetanse i tiltaket, jf. byggesaksforskrifta kapittel 10 og 11.",
             "en": "We commit to providing the necessary competence in the project, cf. the Planning and Building Regulations chapters 10 and 11."
         }

@@ -155,7 +155,7 @@
         },
         {
             "id": "resource.arbeidsplasser.title",
-            "value": "Kva arbeidsplassar er påverka av tiltaket?"
+            "value": "Kva arbeidsplassar er påverka av tiltaket"
         },
         {
             "id": "resource.arbeidsplasser.utleieBygg.title",
@@ -379,7 +379,7 @@
         },
         {
             "id": "resource.eierFester.title",
-            "value": "Eigar/leigetakar"
+            "value": "Eigar/festar"
         },
         {
             "id": "resource.eierFesterAvNaboeiendom.title",
@@ -567,11 +567,11 @@
         },
         {
             "id": "resource.forslagsstillerPlankonsulentVilStarteReguleringsplanarbeidVed.title",
-            "value": "Føreslått/plankonsulent vil starte reguleringsplanarbeid ved"
+            "value": "Forslagsstillar/plankonsulent vil starte reguleringsplanarbeid ved"
         },
         {
             "id": "resource.forslagTilPlanprogram.title",
-            "value": "Førespurnad til planprogram"
+            "value": "Forslag til planprogram"
         },
         {
             "id": "resource.fraSluttbrukersystem.title",
@@ -847,7 +847,7 @@
         },
         {
             "id": "resource.kommunensSaksnummer.title",
-            "value": "Kommune sitt saksnummer"
+            "value": "Kommunen sitt saksnummer"
         },
         {
             "id": "resource.kommunenummer.title",
@@ -1051,7 +1051,7 @@
         },
         {
             "id": "resource.navnPaaAnsvarligSoeker.title",
-            "value": "Namn på ansvarleg søkjar"
+            "value": "Namn på ansvarleg søkar"
         },
         {
             "id": "resource.navnPaaPlan.title",
@@ -1199,6 +1199,10 @@
         },
         {
             "id": "resource.privatpersjon.title",
+            "value": "Privatperson"
+        },
+        {
+            "id": "resource.privatperson.title",
             "value": "Privatperson"
         },
         {

@@ -263,7 +263,7 @@
         },
         {
             "id": "resource.bruksareal-bra.title",
-            "value": "Gross floor area (GFA)"
+            "value": "Usable floor area (BRA)"
         },
         {
             "id": "resource.bruksenhets-nummer.title",
@@ -379,7 +379,7 @@
         },
         {
             "id": "resource.eierFester.title",
-            "value": "Owner/tenant"
+            "value": "Owner/leaseholder"
         },
         {
             "id": "resource.eierFesterAvNaboeiendom.title",
@@ -1199,6 +1199,10 @@
         },
         {
             "id": "resource.privatpersjon.title",
+            "value": "Private person"
+        },
+        {
+            "id": "resource.privatperson.title",
             "value": "Private person"
         },
         {

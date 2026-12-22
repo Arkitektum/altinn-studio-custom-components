@@ -191,7 +191,7 @@
         },
         {
             "id": "resource.begrunnelse.hensynBakBestemmelsen.title",
-            "value": "Hensynet bak bestemmelse"
+            "value": "Hensynet bak bestemmelsen"
         },
         {
             "id": "resource.begrunnelse.samletBegrunnelse.title",
@@ -491,11 +491,11 @@
         },
         {
             "id": "resource.faseSamsvarKontroll.titleKontroll",
-            "value": "Planlagt kontrollerklæringer"
+            "value": "Planlagte kontrollerklæringer"
         },
         {
             "id": "resource.faseSamsvarKontroll.titleMix",
-            "value": "Planlagt samsvars-/kontrollerklæringer"
+            "value": "Planlagte samsvars-/kontrollerklæringer"
         },
         {
             "id": "resource.faseSamsvarKontroll.titleProUtf",
@@ -1202,6 +1202,10 @@
             "value": "Privatperson"
         },
         {
+            "id": "resource.privatperson.title",
+            "value": "Privatperson"
+        },
+        {
             "id": "resource.proevIgjen.title",
             "value": "Prøv igjen"
         },
@@ -1307,7 +1311,7 @@
         },
         {
             "id": "resource.rammebetingelser.generellInformasjon.erAvhengigAvTillatelse.title",
-            "value": "Er tiltaket avhenging av tillatelse fra annen myndighet?"
+            "value": "Er tiltaket avhengig av tillatelse fra annen myndighet?"
         },
         {
             "id": "resource.rammebetingelser.generellInformasjon.erForhaandskonferanseAvholdt.title",
@@ -1503,7 +1507,7 @@
         },
         {
             "id": "resource.samsvarPROTekst.title",
-            "value": "Ansvarlig prosjekterende bekrefter at prosjekteringen er i samsvar med ytelser i TEK17 og preaksepterte ytelser (VTEK), eller ved analyse som viser at forskriftens (TEK17) funksjonkrav er oppfylt."
+            "value": "Ansvarlig prosjekterende bekrefter at prosjekteringen er i samsvar med ytelser i TEK17 og preaksepterte ytelser (VTEK), eller ved analyse som viser at forskriftens (TEK17) funksjonskrav er oppfylt."
         },
         {
             "id": "resource.samsvarUTFTekst.title",
@@ -1863,7 +1867,7 @@
         },
         {
             "id": "resource.viForplikterKompetanse.title",
-            "value": "Vi forplikter oss til å stille med nødvendig kompentanse i tiltaket, jf. byggesaksforskriften kapittel 10 og 11."
+            "value": "Vi forplikter oss til å stille med nødvendig kompetanse i tiltaket, jf. byggesaksforskriften kapittel 10 og 11."
         }
     ]
 }
