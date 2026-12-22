@@ -10,6 +10,19 @@ import {
 
 import type { ApiValue } from "./types.ts";
 
+/** Opens a row the way the browser does, which tells it so with a toggle event. */
+function openRow(row: HTMLDetailsElement) {
+    row.open = true;
+    row.dispatchEvent(new Event("toggle"));
+}
+
+/** Renders a text resource's row and opens it, so what it holds is there to read. */
+function renderOpenRow(textResource: ApiValue, allTextResources: ApiValue) {
+    const row = renderDefaultTextResourceListItem(textResource, allTextResources);
+    openRow(row);
+    return row;
+}
+
 describe("renderDefaultTextResourceListItem", () => {
     it("renders a resource with usage and values", () => {
         const textResource = {
@@ -35,7 +48,7 @@ describe("renderDefaultTextResourceListItem", () => {
             presence: ""
         };
         const allTextResources = [textResource];
-        const el = renderDefaultTextResourceListItem(textResource, allTextResources);
+        const el = renderOpenRow(textResource, allTextResources);
         expect(el).toBeInstanceOf(HTMLElement);
         expect(el.querySelector(".resource-id")!.textContent!).toContain("greeting");
         expect(el.querySelector(".resource-values-list")).not.toBeNull();
@@ -60,7 +73,7 @@ describe("renderDefaultTextResourceListItem", () => {
             resource: { id: "greeting", values: { nb: "Hei" } },
             presence: ""
         };
-        const el = renderDefaultTextResourceListItem(textResource, [textResource]);
+        const el = renderOpenRow(textResource, [textResource]);
         expect(el.querySelector(".component-summary-title")!.textContent).toBe("g1 (Group)");
         expect(el.querySelector(".layout-usage-summary-title")!.textContent).toBe("form/<b>skjema</b>");
         expect(el.querySelector("b")).toBeNull();
@@ -74,7 +87,7 @@ describe("renderDefaultTextResourceListItem", () => {
             presence: ""
         };
         const allTextResources = [textResource];
-        const el = renderDefaultTextResourceListItem(textResource, allTextResources);
+        const el = renderOpenRow(textResource, allTextResources);
         expect(el.querySelector(".indicator-unused")).not.toBeNull();
         expect(el.textContent).toContain("Unused");
         expect(el.querySelector(".indicator-used-by-package")).toBeNull();
@@ -86,14 +99,14 @@ describe("renderDefaultTextResourceListItem", () => {
             resource: { id: "resource.componentRenderError", values: { nb: "Feil" }, usedByPackage: true },
             presence: ""
         };
-        const el = renderDefaultTextResourceListItem(textResource, [textResource]);
+        const el = renderOpenRow(textResource, [textResource]);
         expect(el.querySelector(".resource-id .indicator-used-by-package")!.textContent).toBe("Used by the package");
         expect(el.querySelector(".indicator-used-by-package")!.getAttribute("title")).toContain("not through a component");
         expect(el.querySelector(".indicator-unused")).toBeNull();
 
         // An app layout naming it as well makes it plain used, with no badge.
         const alsoInLayout = { ...textResource, usage: [{ appOwner: "owner", appName: "app1", layouts: [] }] };
-        const layoutEl = renderDefaultTextResourceListItem(alsoInLayout, [alsoInLayout]);
+        const layoutEl = renderOpenRow(alsoInLayout, [alsoInLayout]);
         expect(layoutEl.querySelector(".indicator-used-by-package")).toBeNull();
         expect(layoutEl.querySelector(".indicator-unused")).toBeNull();
     });
@@ -110,12 +123,12 @@ describe("renderDefaultTextResourceListItem", () => {
             resource: { id: "overridden", values: { nb: "Overstyrt" } },
             overriddenEverywhere: true
         };
-        const el = renderDefaultTextResourceListItem(overridden, [overridden]);
+        const el = renderOpenRow(overridden, [overridden]);
         expect(el.querySelector(".resource-id .indicator-overridden")!.textContent).toBe("Overridden");
         expect(el.querySelectorAll(".app-usage-summary-title .indicator-overridden")).toHaveLength(2);
 
         const partly = { ...overridden, usage: [appUsage("app1", true), appUsage("app2")], overriddenEverywhere: false };
-        const partlyEl = renderDefaultTextResourceListItem(partly, [partly]);
+        const partlyEl = renderOpenRow(partly, [partly]);
         expect(partlyEl.querySelector(".resource-id .indicator-overridden")).toBeNull();
         expect(partlyEl.querySelectorAll(".app-usage-summary-title .indicator-overridden")).toHaveLength(1);
     });
@@ -133,12 +146,12 @@ describe("renderDefaultTextResourceListItem", () => {
             resource: { id: "repeated", values: { nb: "Gjentatt" } },
             overriddenWithSameValue: true
         };
-        const el = renderDefaultTextResourceListItem(repeated, [repeated]);
+        const el = renderOpenRow(repeated, [repeated]);
         expect(el.querySelector(".resource-id .indicator-same-value")!.textContent).toBe("Same value");
         expect(el.querySelectorAll(".app-usage-summary-title .indicator-same-value")).toHaveLength(1);
 
         const own = { ...repeated, usage: [appUsage("app1"), appUsage("app2")], overriddenWithSameValue: false };
-        const ownEl = renderDefaultTextResourceListItem(own, [own]);
+        const ownEl = renderOpenRow(own, [own]);
         expect(ownEl.querySelector(".indicator-same-value")).toBeNull();
     });
 
@@ -149,9 +162,36 @@ describe("renderDefaultTextResourceListItem", () => {
             presence: "missing"
         };
         const allTextResources = [textResource];
-        const el = renderDefaultTextResourceListItem(textResource, allTextResources);
+        const el = renderOpenRow(textResource, allTextResources);
         expect(el.querySelector(".indicator-missing")).not.toBeNull();
         expect(el.textContent).toContain("Missing");
+    });
+});
+
+describe("what a text resource's row holds", () => {
+    const textResource = {
+        usage: [{ appOwner: "o", appName: "a", layouts: [{ layoutName: "p", componentsUsingResource: [{ id: "c", tagName: "custom-field" }] }] }],
+        resource: { id: "greeting", values: { nb: "Hei" } }
+    };
+
+    it("is added when the row is opened, and not before", () => {
+        const row = renderDefaultTextResourceListItem(textResource, [textResource]);
+        expect(row.children).toHaveLength(1);
+        expect(row.querySelector(".component-usage")!.textContent).toContain("Components: 1");
+        openRow(row);
+        expect(row.querySelector(".usage-details .app-usage-summary-title")!.textContent).toBe("o/a");
+    });
+
+    it("is added only once, however often the row is opened and closed", () => {
+        const row = renderDefaultTextResourceListItem(textResource, [textResource]);
+        row.dispatchEvent(new Event("toggle"));
+        expect(row.querySelector(".usage-details")).toBeNull();
+        openRow(row);
+        const details = row.querySelector(".usage-details");
+        row.open = false;
+        row.dispatchEvent(new Event("toggle"));
+        openRow(row);
+        expect([...row.querySelectorAll(".usage-details")]).toEqual([details]);
     });
 });
 
@@ -470,7 +510,7 @@ describe("a text an app has on its own", () => {
     };
 
     it("is marked local only, with the shared resources it could be replaced with", () => {
-        const el = renderDefaultTextResourceListItem(local, [shared, local]);
+        const el = renderOpenRow(local, [shared, local]);
         expect(el.querySelector(".resource-id .indicator-local")!.textContent).toBe("Local only");
         expect(el.querySelector(".duplicate-usage .usage-count")!.textContent).toBe("1");
         expect(el.querySelector(".duplicate-resources-container h4")!.textContent).toBe("Shared resources with the same value");
@@ -478,7 +518,7 @@ describe("a text an app has on its own", () => {
     });
 
     it("marks each app that does not name the id", () => {
-        const el = renderDefaultTextResourceListItem(local, [local]);
+        const el = renderOpenRow(local, [local]);
         const markers = Array.from(el.querySelectorAll(".app-usage-details-list > details")).map((app) =>
             Array.from(app.querySelectorAll(":scope > summary .indicator")).map((indicator) => indicator.textContent)
         );
@@ -486,8 +526,7 @@ describe("a text an app has on its own", () => {
     });
 
     it("tells on its row how many of the apps leave their copy unused", () => {
-        const rowMarker = (entry: ApiValue) =>
-            renderDefaultTextResourceListItem(entry, [entry]).querySelector(".resource-id .indicator-unused")?.textContent;
+        const rowMarker = (entry: ApiValue) => renderOpenRow(entry, [entry]).querySelector(".resource-id .indicator-unused")?.textContent;
         expect(rowMarker(local)).toBe("Unused in 1 of 3 apps");
         expect(rowMarker({ ...local, usage: [local.usage[1]] })).toBe("Unused");
         expect(rowMarker({ ...local, usage: [local.usage[0], local.usage[2]] })).toBeUndefined();
@@ -508,7 +547,7 @@ describe("a text an app has on its own", () => {
     });
 
     it("shows an id, a value, an app name and a duplicate's id as text, never as markup", () => {
-        const el = renderDefaultTextResourceListItem(
+        const el = renderOpenRow(
             {
                 resource: { id: "<i>id</i>", values: { nb: "<b>fet</b>" } },
                 usage: [{ appOwner: "<u>o</u>", appName: "a", layouts: [] }],
@@ -524,7 +563,7 @@ describe("a text an app has on its own", () => {
     it("lists only the package's resources as resources with the same value, with no marker", () => {
         const missingWithLocalValue = { resource: { id: "custom.saksaar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
         const otherMissing = { resource: { id: "custom.aar", values: { nb: "Saksår" } }, usage: [], presence: "localValue" };
-        const el = renderDefaultTextResourceListItem(missingWithLocalValue, [shared, missingWithLocalValue, otherMissing, local]);
+        const el = renderOpenRow(missingWithLocalValue, [shared, missingWithLocalValue, otherMissing, local]);
         const items = Array.from(el.querySelectorAll(".duplicate-resource-item"));
         expect(items.map((item) => item.textContent)).toEqual(["resource.pakke.saksaar"]);
         expect(el.querySelector(".duplicate-resource-item .indicator")).toBeNull();
@@ -533,7 +572,7 @@ describe("a text an app has on its own", () => {
 
     it("keeps the package's duplicates title for a package resource", () => {
         const twin = { resource: { id: "resource.pakke.aar", values: { nb: "Saksår" } }, usage: [] };
-        const el = renderDefaultTextResourceListItem(shared, [shared, twin, local]);
+        const el = renderOpenRow(shared, [shared, twin, local]);
         expect(el.querySelector(".duplicate-resources-container h4")!.textContent).toBe("Resources with same value");
     });
 

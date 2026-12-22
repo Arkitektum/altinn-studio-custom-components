@@ -231,8 +231,51 @@ function getPresenceLabel(presence: ApiValue) {
 }
 
 /**
+ * Renders what a text resource's row holds when it is open: the apps using the resource, and the resources with the same value.
+ *
+ * @param {Object} textResource - The text resource object, with its `usage`.
+ * @param {Array<Object>} resourcesWithSameValue - The package's resources with the same value.
+ * @returns {HTMLDivElement} The usage details.
+ */
+function renderUsageDetails(textResource: ApiValue, resourcesWithSameValue: ApiValue[]) {
+    const usageDetailsElement = document.createElement("div");
+    usageDetailsElement.classList.add("usage-details");
+
+    const appUsageDetailsListElement = document.createElement("div");
+    appUsageDetailsListElement.classList.add("app-usage-details-list");
+
+    if (textResource?.usage?.length > 0) {
+        const appUsageTitleElement = document.createElement("h4");
+        appUsageTitleElement.innerHTML = "Apps using this resource";
+        appUsageDetailsListElement.appendChild(appUsageTitleElement);
+
+        textResource?.usage?.forEach((appUsage: ApiValue) => {
+            const appUsageListItemElement = renderAppUsageDetailsListItem(appUsage);
+            appUsageDetailsListElement.appendChild(appUsageListItemElement);
+        });
+        usageDetailsElement.appendChild(appUsageDetailsListElement);
+    } else {
+        const noUsageElement = document.createElement("span");
+        noUsageElement.classList.add("message");
+        noUsageElement.innerHTML = "This resource is not used in any app.";
+        usageDetailsElement.appendChild(noUsageElement);
+    }
+
+    if (resourcesWithSameValue.length > 0) {
+        const duplicateResourcesContainerElement = renderDuplicateResourcesList(
+            resourcesWithSameValue,
+            textResource?.presence === "local" ? "Shared resources with the same value" : undefined
+        );
+        usageDetailsElement.appendChild(duplicateResourcesContainerElement);
+    }
+
+    return usageDetailsElement;
+}
+
+/**
  * Renders a default list item element for a text resource, displaying its usage across apps and components,
  * as well as any duplicate resources with the same value.
+ * What the row holds is added the first time it is opened.
  *
  * @param {Object} textResource - The text resource object to render.
  * @param {Object[]} textResource.usage - Array of app usage objects, each representing an app using the resource.
@@ -354,38 +397,12 @@ export function renderDefaultTextResourceListItem(textResource: ApiValue, allTex
 
     listItemElement.appendChild(summaryElement);
 
-    const usageDetailsElement = document.createElement("div");
-    usageDetailsElement.classList.add("usage-details");
-
-    const appUsageDetailsListElement = document.createElement("div");
-    appUsageDetailsListElement.classList.add("app-usage-details-list");
-
-    if (textResource?.usage?.length > 0) {
-        const appUsageTitleElement = document.createElement("h4");
-        appUsageTitleElement.innerHTML = "Apps using this resource";
-        appUsageDetailsListElement.appendChild(appUsageTitleElement);
-
-        textResource?.usage?.forEach((appUsage: ApiValue) => {
-            const appUsageListItemElement = renderAppUsageDetailsListItem(appUsage);
-            appUsageDetailsListElement.appendChild(appUsageListItemElement);
-        });
-        usageDetailsElement.appendChild(appUsageDetailsListElement);
-    } else {
-        const noUsageElement = document.createElement("span");
-        noUsageElement.classList.add("message");
-        noUsageElement.innerHTML = "This resource is not used in any app.";
-        usageDetailsElement.appendChild(noUsageElement);
-    }
-
-    if (resourcesWithSameValue.length > 0) {
-        const duplicateResourcesContainerElement = renderDuplicateResourcesList(
-            resourcesWithSameValue,
-            textResource?.presence === "local" ? "Shared resources with the same value" : undefined
-        );
-        usageDetailsElement.appendChild(duplicateResourcesContainerElement);
-    }
-
-    listItemElement.appendChild(usageDetailsElement);
+    // Most rows are never opened, and the list is drawn again for every key typed in the text filter, so what a row holds waits until it is opened.
+    listItemElement.addEventListener("toggle", () => {
+        if (listItemElement.open && !listItemElement.querySelector(":scope > .usage-details")) {
+            listItemElement.appendChild(renderUsageDetails(textResource, resourcesWithSameValue));
+        }
+    });
 
     return listItemElement;
 }
