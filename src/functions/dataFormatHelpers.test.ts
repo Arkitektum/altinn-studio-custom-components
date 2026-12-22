@@ -10,6 +10,13 @@ import {
     toDate
 } from "./dataFormatHelpers.ts";
 
+beforeAll(() => {
+    globalThis.defaultTextResources = { resources: [{ id: "resource.ugyldigDatoformat", value: "Ugyldig datoformat" }] };
+});
+afterAll(() => {
+    globalThis.defaultTextResources = undefined;
+});
+
 // Mocks for constants and helpers
 jest.mock("../constants/dateTimeFormats.ts", () => ({
     availableDateTimeLanguages: ["en", "no", "default"],
@@ -190,6 +197,15 @@ describe("formatTime", () => {
         expect(formatTime("25:00", "no")).toBe("Ugyldig datoformat");
         expect(formatTime("12:60", "no")).toBe("Ugyldig datoformat");
         expect(formatTime("foo", "no")).toBe("Ugyldig datoformat");
+    });
+    it("says a date or time cannot be read in the reader's language", () => {
+        const norwegian = globalThis.defaultTextResources;
+        globalThis.defaultTextResources = { resources: [{ id: "resource.ugyldigDatoformat", value: "Invalid date format" }] };
+        try {
+            expect([formatDateTime("foo"), formatDate("foo"), formatTime("foo")]).toEqual(Array(3).fill("Invalid date format"));
+        } finally {
+            globalThis.defaultTextResources = norwegian;
+        }
     });
     it("returns empty string for empty/undefined input without throwing", () => {
         expect(formatTime("")).toBe("");

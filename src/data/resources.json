@@ -3417,6 +3417,15 @@
         }
     },
     {
+        "id": "resource.ugyldigDatoformat",
+        "values": {
+            "nb": "Ugyldig datoformat",
+            "nn": "Ugyldig datoformat",
+            "en": "Invalid date format"
+        },
+        "usedByPackage": true
+    },
+    {
         "id": "resource.unit.meterSquared",
         "values": {
             "nb": "m²",

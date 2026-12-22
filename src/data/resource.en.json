@@ -1710,6 +1710,10 @@
             "value": "Plan type"
         },
         {
+            "id": "resource.ugyldigDatoformat",
+            "value": "Invalid date format"
+        },
+        {
             "id": "resource.unit.meterSquared",
             "value": "m²"
         },

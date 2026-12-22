@@ -1,3 +1,6 @@
+// Dependencies
+import { getTextResourceFromResourceBinding } from "@arkitektum/altinn-studio-custom-components-utils";
+
 // Constants
 import { availableDateTimeLanguages, dateTimeFormat, dateTimeLocale, dateTimeZone } from "../constants/dateTimeFormats.ts";
 
@@ -18,8 +21,10 @@ export function getAvailableDateTimeLanguageOrDefault(language: string): string 
     return "default";
 }
 
-/** The message shown in place of a date or time that cannot be read. */
-const invalidDateText = "Ugyldig datoformat";
+/** The message shown in place of a date or time that cannot be read, in the reader's language. */
+function getInvalidDateText(): string {
+    return getTextResourceFromResourceBinding("resource.ugyldigDatoformat")!;
+}
 
 /** A date written day first, with or without a time after it. */
 const dottedDatePattern = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:[T,\s]\s*(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?$/;
@@ -113,7 +118,7 @@ export function formatDateTime(dateTime?: string | null, language = "default"): 
     }
     const date = toDate(dateTime);
     if (!date) {
-        return invalidDateText;
+        return getInvalidDateText();
     }
     language = getAvailableDateTimeLanguageOrDefault(language);
     const locale = dateTimeLocale.dateTime[language]!;
@@ -134,7 +139,7 @@ export function formatDate(date?: string | Date | null, language = "default"): s
     }
     const parsed = toDate(date);
     if (!parsed) {
-        return invalidDateText;
+        return getInvalidDateText();
     }
     language = getAvailableDateTimeLanguageOrDefault(language);
     const locale = dateTimeLocale.date[language]!;
@@ -158,7 +163,7 @@ export function formatTime(time?: string | null, language = "default"): string {
     const bareTime = timePattern.exec(time.trim());
     const date = bareTime ? localDate(1970, 1, 1, Number(bareTime[1]), Number(bareTime[2]), Number(bareTime[3] ?? 0)) : toDate(time);
     if (!date) {
-        return invalidDateText;
+        return getInvalidDateText();
     }
     language = getAvailableDateTimeLanguageOrDefault(language);
     const locale = dateTimeLocale.time[language]!;
