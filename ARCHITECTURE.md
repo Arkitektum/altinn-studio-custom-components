@@ -8,7 +8,7 @@ For installation and usage, see the [README](./README.md). For how to contribute
 
 A collection of **custom HTML elements** (Web Components) for **Altinn Studio** apps. They present domain data for digital public services, following standards from **Direktoratet for byggkvalitet (DiBK)** on the **Fellestjenester BYGG** platform.
 
-The package is distributed as static assets (`main.js`, `main.css` with the fonts embedded, generated resource files and two generated JSON files for tooling) that an Altinn app copies into its `wwwroot` and loads in the browser. Everything runs client-side, both in the interactive form and in the generated PDF.
+The package is distributed as static assets (`main.js`, `main.css` with the fonts embedded, generated resource files and four generated JSON files for tooling) that an Altinn app copies into its `wwwroot` and loads in the browser. Everything runs client-side, both in the interactive form and in the generated PDF.
 
 ## 2. Related repositories
 
@@ -185,7 +185,7 @@ Browser-side logging goes through `@arkitektum/client-logger`, wrapped in `src/f
 
 ## 9. Build and release pipeline
 
-The `build` script runs five steps:
+The `build` script runs seven steps:
 
 ```text
 yarn symlinks                            # create-symlinks.js   → link generated resources into public/data
@@ -193,6 +193,7 @@ NODE_ENV=production webpack              # bundle to dist/  (uses webpack.config
 yarn copy-dist-resources                 # copy src/data/resource.*.json + resources.json into dist/
 yarn generate-data-model-binding-keys    # write dist/dataModelBindingKeys.json
 yarn generate-resource-binding-defaults  # write dist/resourceBindingDefaults.json
+yarn generate-text-usage-rules           # write dist/textUsageRules.json
 yarn generate-layout-schema              # write dist/layout.schema.json
 ```
 
