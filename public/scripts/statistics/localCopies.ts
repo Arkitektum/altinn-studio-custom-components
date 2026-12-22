@@ -93,8 +93,21 @@ function escapeRegExp(text: string): string {
 }
 
 /**
+ * Parses a resource file as stored, which can start with a byte order mark and have `//` comments. JSON allows neither,
+ * but Altinn Studio's files can have them.
+ *
+ * @param {string} text - The file's text.
+ * @returns {ApiValue} The parsed file.
+ * @throws {SyntaxError} When the rest is not JSON.
+ */
+function parseStoredJson(text: string): ApiValue {
+    // Strings are matched too, and put back, so "//" in one, as in an address, is not taken for a comment.
+    return JSON.parse(text.replace(/^\uFEFF/, "").replace(/("(?:[^"\\\n]|\\.)*")|\/\/.*/g, (_match, quoted?: string) => quoted ?? ""));
+}
+
+/**
  * A resource file with the entries that repeat the package's value taken out of its text, so the rest of the file,
- * formatting and all, stays as the app has it.
+ * formatting, comments and all, stays as the app has it.
  *
  * Read again from the file rather than from the synchronized data, so a file changed since is cleaned as it is now. An
  * entry is taken out only when it is a plain `{ "id", "value" }` pair whose value is exactly the package's: an entry
@@ -108,7 +121,7 @@ function escapeRegExp(text: string): string {
  * @throws {Error} When the file is not a resource file, or cleaning it would change anything but the removed entries.
  */
 export function cleanResourceFile(fileText: string, defaultTextResources: ApiValue[], language: string): CleanedResourceFile {
-    const parsed = JSON.parse(fileText);
+    const parsed = parseStoredJson(fileText);
     if (!Array.isArray(parsed?.resources)) {
         throw new Error("The file has no resources list");
     }
@@ -138,7 +151,7 @@ export function cleanResourceFile(fileText: string, defaultTextResources: ApiVal
     const expected = parsed.resources.filter((entry: ApiValue) => !removed.includes(entry?.id));
     let result;
     try {
-        result = JSON.parse(text);
+        result = parseStoredJson(text);
     } catch {
         throw new Error("Taking the copies out left a file that is not JSON, so nothing was changed");
     }
@@ -164,7 +177,9 @@ export async function downloadCleanedResourceFile(appOwner: string, appName: str
     if (!response.ok) {
         throw new Error(`The API answered ${response.status} for resource.${language}.json`);
     }
-    const cleaned = cleanResourceFile(await response.text(), defaultTextResources, language);
+    // Read as bytes, since a response read as text leaves out a byte order mark.
+    const fileText = new TextDecoder("utf-8", { ignoreBOM: true }).decode(await response.arrayBuffer());
+    const cleaned = cleanResourceFile(fileText, defaultTextResources, language);
     const url = URL.createObjectURL(new Blob([cleaned.text], { type: "application/json" }));
     const linkElement = document.createElement("a");
     linkElement.href = url;

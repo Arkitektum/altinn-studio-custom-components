@@ -76,6 +76,9 @@ describe("servesPackageTexts", () => {
     });
 });
 
+/** An answer from the API with the file as its body, the way a browser gives it. */
+const fileResponse = (file: string) => ({ ok: true, status: 200, arrayBuffer: async () => new TextEncoder().encode(file) });
+
 describe("cleanResourceFile", () => {
     const own = { id: "appName", value: "Planforslag" };
     const copyA = { id: "resource.a.title", value: "Tittel A" };
@@ -130,6 +133,24 @@ describe("cleanResourceFile", () => {
         expect(() => cleanResourceFile(file, packageTexts, "nb")).toThrow("changed more than those entries");
     });
 
+    it("keeps the file's comments, and does not take an address for one", () => {
+        const file = [
+            "{",
+            "    // Tekster for skjemaet",
+            '    "language": "nb",',
+            '    "resources": [',
+            '        { "id": "resource.a.title", "value": "Tittel A" },',
+            '        { "id": "app.link", "value": "Se \\"https://dibk.no\\" // nå" }, // "Egen" lenke',
+            '        { "id": "appName", "value": "Planforslag" }',
+            "    ]",
+            "}",
+            ""
+        ];
+        const cleaned = cleanResourceFile(file.join("\n"), packageTexts, "nb");
+        expect(cleaned.removed).toEqual(["resource.a.title"]);
+        expect(cleaned.text).toBe(file.filter((_line, index) => index !== 4).join("\n"));
+    });
+
     it("refuses a file that is not a resource file", () => {
         expect(() => cleanResourceFile('{"language":"nb"}', packageTexts, "nb")).toThrow("The file has no resources list");
     });
@@ -173,15 +194,12 @@ describe("downloadCleanedResourceFile", () => {
         const asked: string[] = [];
         globalThis.fetch = (async (url: string) => {
             asked.push(String(url));
-            return {
-                ok: true,
-                status: 200,
-                text: async () =>
-                    studioFile([
-                        { id: "resource.a.title", value: "Tittel A" },
-                        { id: "appName", value: "A" }
-                    ])
-            };
+            return fileResponse(
+                studioFile([
+                    { id: "resource.a.title", value: "Tittel A" },
+                    { id: "appName", value: "A" }
+                ])
+            );
         }) as unknown as typeof fetch;
         const cleaned = await downloadCleanedResourceFile("dibk", "a-v1", "nb", packageTexts);
         expect(asked).toEqual(["http://localhost:9001/api/appResourceFile/dibk/a-v1/nb"]);
@@ -193,6 +211,15 @@ describe("downloadCleanedResourceFile", () => {
         expect(downloads).toEqual(["resource.nb.json"]);
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(revoked).toEqual(["blob:test"]);
+    });
+
+    it("keeps a byte order mark the file starts with", async () => {
+        const own = { id: "appName", value: "Søknad" };
+        globalThis.fetch = (async () =>
+            fileResponse(`\uFEFF${studioFile([{ id: "resource.a.title", value: "Tittel A" }, own])}`)) as unknown as typeof fetch;
+        const cleaned = await downloadCleanedResourceFile("dibk", "a-v1", "nb", packageTexts);
+        expect(cleaned.text).toBe(`\uFEFF${studioFile([own])}`);
+        expect(saved[0]!.size).toBe(new TextEncoder().encode(cleaned.text).length);
     });
 
     it("saves nothing when the API cannot give the file", async () => {
@@ -253,11 +280,7 @@ describe("renderLocalCopiesPage", () => {
         URL.revokeObjectURL = () => {};
         HTMLAnchorElement.prototype.click = () => {};
         try {
-            globalThis.fetch = (async () => ({
-                ok: true,
-                status: 200,
-                text: async () => studioFile([{ id: "resource.a.title", value: "Tittel A" }])
-            })) as unknown as typeof fetch;
+            globalThis.fetch = (async () => fileResponse(studioFile([{ id: "resource.a.title", value: "Tittel A" }]))) as unknown as typeof fetch;
             const page = document.createElement("div");
             renderLocalCopiesPage(page, data);
             const button = page.querySelector("tbody button") as HTMLButtonElement;
