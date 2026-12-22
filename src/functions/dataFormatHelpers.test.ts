@@ -67,6 +67,21 @@ describe("toDate", () => {
         expect(toDate("2024-01-15T10:00:00")).toEqual(new Date(2024, 0, 15, 10, 0, 0));
         expect(toDate("2024-01-15 10:00")).toEqual(new Date(2024, 0, 15, 10, 0, 0));
     });
+    it("reads a dotted date with a time day first", () => {
+        expect(toDate("05.01.2024 13:45")).toEqual(new Date(2024, 0, 5, 13, 45));
+        expect(toDate("05.01.2024 13:45:30.123")).toEqual(new Date(2024, 0, 5, 13, 45, 30));
+        expect(toDate("05.01.2024, 13:45")).toEqual(new Date(2024, 0, 5, 13, 45));
+        expect(toDate("05.01.2024T09:05")).toEqual(new Date(2024, 0, 5, 9, 5));
+    });
+    it("answers null for a dotted date followed by anything else, rather than reading it month first", () => {
+        expect(toDate("05.01.2024 13:45Z")).toBeNull();
+        expect(toDate("05.01.2024 1:45 PM")).toBeNull();
+        expect(toDate("05.01.2024 25:00")).toBeNull();
+    });
+    it("reads an XML date with an offset as the day it names", () => {
+        expect(toDate("2024-05-01+02:00")).toEqual(new Date(2024, 4, 1));
+        expect(toDate("2024-05-01Z")).toEqual(new Date(2024, 4, 1));
+    });
     it("answers a valid Date as it is", () => {
         const date = new Date(2024, 0, 5);
         expect(toDate(date)).toBe(date);
@@ -75,6 +90,10 @@ describe("toDate", () => {
         expect(toDate("31.02.2024")).toBeNull();
         expect(toDate("2024-02-30")).toBeNull();
         expect(toDate("01.13.2024")).toBeNull();
+        expect(toDate("2024-02-31T00:00:00")).toBeNull();
+        expect(toDate("2024-02-31 10:00")).toBeNull();
+        expect(toDate("2024-02-31T00:00:00Z")).toBeNull();
+        expect(toDate("2024-02-29T10:00:00")).toEqual(new Date(2024, 1, 29, 10));
     });
     it("answers null for anything that is not a date", () => {
         expect(toDate("foo")).toBeNull();
@@ -123,6 +142,10 @@ describe("formatDate", () => {
         expect(formatDate("05.01.2024", "no")).toBe("05.01.2024");
         expect(formatDate("01.02.2023", "no")).toBe("01.02.2023");
     });
+    it("shows the day of a dotted date with a time, and of an XML date with an offset", () => {
+        expect(formatDate("05.01.2024 13:45", "no")).toBe("05.01.2024");
+        expect(formatDate("2024-05-01+02:00", "no")).toBe("01.05.2024");
+    });
     it("shows the day a timestamp with an offset falls on in Norway", () => {
         expect(formatDate("2024-04-30T22:30:00Z", "no")).toBe("01.05.2024");
         expect(formatDate("2024-12-31T23:30:00+01:00", "no")).toBe("31.12.2024");
@@ -153,6 +176,15 @@ describe("formatTime", () => {
     });
     it("formats a bare time without seconds", () => {
         expect(formatTime("13:45", "no")).toBe("13:45:00");
+    });
+    it("shows a bare time with fractions or a Norwegian offset as written", () => {
+        expect(formatTime("13:45:30.0000000", "no")).toBe("13:45:30");
+        expect(formatTime("13:45:30+01:00", "no")).toBe("13:45:30");
+        expect(formatTime("13:45:30.5+02:00", "no")).toBe("13:45:30");
+    });
+    it("returns error message for a bare time whose Norwegian time depends on the date", () => {
+        expect(formatTime("13:45:00Z", "no")).toBe("Ugyldig datoformat");
+        expect(formatTime("13:45:00-05:00", "no")).toBe("Ugyldig datoformat");
     });
     it("returns error message for a time that does not exist instead of rolling it over", () => {
         expect(formatTime("25:00", "no")).toBe("Ugyldig datoformat");

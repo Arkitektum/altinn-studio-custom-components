@@ -21,9 +21,15 @@ export function getAvailableDateTimeLanguageOrDefault(language: string): string 
 /** The message shown in place of a date or time that cannot be read. */
 const invalidDateText = "Ugyldig datoformat";
 
-const dottedDatePattern = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
-const isoDatePattern = /^(\d{4})-(\d{2})-(\d{2})$/;
-const timePattern = /^(\d{2}):(\d{2})(?::(\d{2}))?$/;
+/** A date written day first, with or without a time after it. */
+const dottedDatePattern = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:[T,\s]\s*(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?$/;
+/** The start of any dotted date, whatever follows it. */
+const dottedDateStartPattern = /^\d{1,2}\.\d{1,2}\.\d{4}/;
+/** A date with no time. An XML date may carry an offset, which does not change the day it names. */
+const isoDatePattern = /^(\d{4})-(\d{2})-(\d{2})(?:Z|[+-]\d{2}:\d{2})?$/;
+const isoDateTimeStartPattern = /^(\d{4})-(\d{2})-(\d{2})[T\s]/;
+/** A time with no date. Norway's own offsets are accepted, since the time then already reads as it does in Norway. */
+const timePattern = /^(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:\+0[12]:00)?$/;
 /** A time of day followed by `Z` or a UTC offset, which makes the value a moment in time rather than a wall-clock value. */
 const zonedTimePattern = /\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:Z|[+-]\d{2}(?::?\d{2})?)$/i;
 
@@ -60,7 +66,7 @@ function localDate(year: number, month: number, day: number, hours = 0, minutes 
 /**
  * Reads a date, a date and time, or a Date, and answers null for anything that cannot be read.
  *
- * A dotted date is always read day first, as Norwegian dates are written. It has to be matched before the Date constructor sees it, because V8 reads "05.01.2024" month first, as 1 May. A date with no time is read as local midnight rather than UTC midnight, so it is the same day in every time zone.
+ * A dotted date is always read day first, as Norwegian dates are written, with or without a time. It never reaches the Date constructor, because V8 reads "05.01.2024" month first, as 1 May. A date with no time is read as local midnight rather than UTC midnight, so it is the same day in every time zone.
  *
  * @param {string|Date|null|undefined} value - The value to read.
  * @returns {Date|null} The date, or null if the value is not one.
@@ -75,11 +81,20 @@ export function toDate(value?: string | Date | null): Date | null {
     }
     const dotted = dottedDatePattern.exec(text);
     if (dotted) {
-        return localDate(Number(dotted[3]), Number(dotted[2]), Number(dotted[1]));
+        const [, day, month, year, hours = 0, minutes = 0, seconds = 0] = dotted;
+        return localDate(Number(year), Number(month), Number(day), Number(hours), Number(minutes), Number(seconds));
+    }
+    if (dottedDateStartPattern.test(text)) {
+        return null;
     }
     const isoDate = isoDatePattern.exec(text);
     if (isoDate) {
         return localDate(Number(isoDate[1]), Number(isoDate[2]), Number(isoDate[3]));
+    }
+    // The Date constructor rolls 31 February over into March, so the day is checked on its own first.
+    const isoDateTime = isoDateTimeStartPattern.exec(text);
+    if (isoDateTime && !localDate(Number(isoDateTime[1]), Number(isoDateTime[2]), Number(isoDateTime[3]))) {
+        return null;
     }
     const date = new Date(text);
     return Number.isNaN(date.getTime()) ? null : date;
@@ -130,7 +145,7 @@ export function formatDate(date?: string | Date | null, language = "default"): s
 /**
  * Formats a time string according to the specified language/locale.
  *
- * A bare time ("13:45" or "13:45:30") is read as a local time. Anything else is read as a date and time. A value that cannot be read answers the invalid-date message.
+ * A bare time ("13:45", "13:45:30" or "13:45:30.000+01:00") is shown as written. One in UTC or another country's offset cannot be read, since Norway's own offset depends on a date it does not have. Anything else is read as a date and time. A value that cannot be read answers the invalid-date message.
  *
  * @param {string} time - The time string to format (e.g., "12:34:56" or "1970-01-01T12:34:56").
  * @param {string} [language="default"] - The language/locale to use for formatting.
@@ -148,7 +163,7 @@ export function formatTime(time?: string | null, language = "default"): string {
     language = getAvailableDateTimeLanguageOrDefault(language);
     const locale = dateTimeLocale.time[language]!;
     const options = dateTimeFormat.time[locale] || dateTimeFormat.time.default;
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone: timeZoneOf(time) }).format(date);
+    return new Intl.DateTimeFormat(locale, { ...options, timeZone: bareTime ? undefined : timeZoneOf(time) }).format(date);
 }
 
 /**
