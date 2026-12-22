@@ -108,9 +108,6 @@ export function renderLanguagePicker() {
         if (activeItemId === "text-resources-code") {
             updateDataInputElement(getCodeInputElementForTextResources());
         }
-        if (activeItemId) {
-            setActiveSidebarElement(activeItemId);
-        }
         document.getElementById("devtools-language")?.focus();
     };
     containerElement.append(labelElement, selectElement);
@@ -250,9 +247,11 @@ export function renderTextResourceStatusIndicators(validationResults: ApiValue) 
  * - Data model list and button to add new data models.
  *
  * This function manipulates the DOM directly to construct the sidebar and attaches event handlers for user interactions.
+ * The item whose editor is open stays marked as active.
  */
 export function renderSidebar() {
     const sidebarElement = document.getElementById("sidebar");
+    const activeItemId = document.getElementById("code-input") ? sidebarElement!.querySelector("li.active")?.id : undefined;
     sidebarElement!.innerHTML = "";
 
     sidebarElement!.appendChild(renderLanguagePicker());
@@ -435,6 +434,7 @@ export function renderSidebar() {
     };
     sidebarElement!.appendChild(addDataModelButtonElement);
     sidebarElement!.appendChild(renderWorkspaceButtons());
+    if (activeItemId) setActiveSidebarElement(activeItemId);
     renderLayoutFindings();
 }
 
