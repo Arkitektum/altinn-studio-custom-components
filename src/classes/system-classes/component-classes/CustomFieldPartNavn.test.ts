@@ -17,6 +17,7 @@ jest.mock("@arkitektum/altinn-studio-custom-components-utils", () => ({
 describe("CustomFieldPartNavn", () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        (getTextResourceFromResourceBinding as unknown as jest.Mock).mockImplementation((key) => `resource:${key}`);
     });
 
     describe("constructor", () => {
@@ -28,7 +29,6 @@ describe("CustomFieldPartNavn", () => {
                 }
             };
             (getComponentDataValue as unknown as jest.Mock).mockReturnValue({ navn: "Test Name", organisasjonsnummer: "123456789" });
-            (getTextResourceFromResourceBinding as unknown as jest.Mock).mockImplementation((key) => `resource:${key}`);
             (hasValue as unknown as jest.Mock).mockReturnValue(true);
 
             const instance = new CustomFieldPartNavn(props);
@@ -36,7 +36,7 @@ describe("CustomFieldPartNavn", () => {
             expect(instance.isEmpty).toBe(false);
             expect(instance.resourceValues.title).toBe("resource:titleKey");
             expect(instance.resourceValues.data).toContain("Test Name");
-            expect(instance.resourceValues.data).toContain("Organisasjonsnummer: 123456789");
+            expect(instance.resourceValues.data).toContain("resource:resource.organisasjonsnummer.title: 123456789");
         });
 
         it("should set isEmpty and resourceValues when data is empty", () => {
@@ -47,7 +47,6 @@ describe("CustomFieldPartNavn", () => {
                 }
             };
             (getComponentDataValue as unknown as jest.Mock).mockReturnValue({});
-            (getTextResourceFromResourceBinding as unknown as jest.Mock).mockImplementation((key) => `resource:${key}`);
             (hasValue as unknown as jest.Mock).mockReturnValue(false);
 
             const instance = new CustomFieldPartNavn(props);
@@ -74,7 +73,7 @@ describe("CustomFieldPartNavn", () => {
         it("should return name and org number if hideOrgNr is false and org number exists", () => {
             const instance = new CustomFieldPartNavn({});
             const part = { navn: "Test Name", organisasjonsnummer: "123456789" };
-            expect(instance.formatName(part, false)).toBe("Test Name\nOrganisasjonsnummer: 123456789");
+            expect(instance.formatName(part, false)).toBe("Test Name\nresource:resource.organisasjonsnummer.title: 123456789");
         });
 
         it("should return name only if org number does not exist", () => {
@@ -90,7 +89,7 @@ describe("CustomFieldPartNavn", () => {
             (getComponentDataValue as unknown as jest.Mock).mockReturnValue({ navn: "Test Name", organisasjonsnummer: "987654321" });
             const instance = new CustomFieldPartNavn(props);
             instance.hideOrgNr = false;
-            expect(instance.getValueFromFormData(props)).toBe("Test Name\nOrganisasjonsnummer: 987654321");
+            expect(instance.getValueFromFormData(props)).toBe("Test Name\nresource:resource.organisasjonsnummer.title: 987654321");
             instance.hideOrgNr = true;
             expect(instance.getValueFromFormData(props)).toBe("Test Name");
         });

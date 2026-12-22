@@ -44,7 +44,7 @@ export default class CustomFieldPartNavn extends CustomComponent {
     }
 
     /**
-     * Formats the name of a part and optionally includes the organization number.
+     * Formats the name of a part and optionally includes the organization number, on a line of its own after its label.
      *
      * @param {Object} part - The part object containing the name and organization number.
      * @param {string} part.navn - The name of the part.
@@ -60,7 +60,7 @@ export default class CustomFieldPartNavn extends CustomComponent {
         let result = part.navn;
 
         if (!hideOrgNr && part.organisasjonsnummer) {
-            result += `\nOrganisasjonsnummer: ${part.organisasjonsnummer}`;
+            result += `\n${getTextResourceFromResourceBinding("resource.organisasjonsnummer.title")}: ${part.organisasjonsnummer}`;
         }
 
         return result;
